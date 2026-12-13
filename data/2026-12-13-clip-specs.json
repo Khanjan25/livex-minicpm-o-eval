@@ -1,0 +1,137 @@
+{
+  "version": "2026-12-13",
+  "notes": "Synthetic test clips for the lean run. No webcam footage was recorded, so each clip is a still or a sequence of rendered stills (1 frame per second matters to the model) with a synthetic English user voice. Every utterance's start and end time is known exactly, so no VAD is needed. 'expect' lists keywords that count as a correct answer (any one matches, case-insensitive); 'expect_none' lists words that must NOT appear (hallucination check).",
+  "scenes": {
+    "lobby": {"bg": [196, 205, 214], "person": true},
+    "lobby_empty": {"bg": [196, 205, 214], "person": false},
+    "card_gate": {"bg": [196, 205, 214], "person": true, "card": "GATE 42"},
+    "card_stop": {"bg": [196, 205, 214], "person": true, "card": "STOP"},
+    "card_exit": {"bg": [196, 205, 214], "person": true, "card": "EXIT"},
+    "card_digits": {"bg": [196, 205, 214], "person": true, "card": "917"},
+    "card_help": {"bg": [196, 205, 214], "person": true, "card": "HELP?"},
+    "circles3": {"bg": [235, 235, 235], "person": false, "shapes": [["circle", [40, 90, 200], 3]]},
+    "triangle": {"bg": [235, 235, 235], "person": true, "shapes": [["triangle", [235, 190, 20], 1]]},
+    "red_bg": {"bg": [200, 30, 30], "person": true},
+    "wall_empty_hand": {"bg": [150, 150, 150], "person": true, "hand": true},
+    "cats": {"photo": "http://images.cocodataset.org/val2017/000000039769.jpg"}
+  },
+  "prompts": {
+    "default": "Streaming Omni Conversation.",
+    "kiosk": "You are a friendly airport help-desk assistant on a video kiosk. Greet people who approach or wave, answer briefly in English, and stay quiet when nobody needs you.",
+    "faq": "You are the help-desk assistant for Skyline Airport. Answer briefly in English. Facts: The lounge is on level 3 and opens at 5 am. The Wi-Fi password is SKY2026. Lost and found is next to gate 12."
+  },
+  "clips": [
+    {"id": "q2_turns_1", "group": "q2", "prompt": "default", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Hi there. What is the capital of Japan?", "then_silence": 8, "tag": "turn", "expect": ["tokyo"]},
+      {"scene": "lobby", "say": "How many minutes are in two hours?", "then_silence": 8, "tag": "turn", "expect": ["120", "hundred twenty", "hundred and twenty"]},
+      {"scene": "lobby", "say": "Can you give me one quick tip for sleeping better?", "then_silence": 10, "tag": "turn"},
+      {"scene": "lobby", "say": "Thanks, that's all.", "then_silence": 6, "tag": "turn"}
+    ]},
+    {"id": "q2_turns_2", "group": "q2", "prompt": "default", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Hello. What's the tallest mountain in the world?", "then_silence": 8, "tag": "turn", "expect": ["everest"]},
+      {"scene": "lobby", "say": "And which ocean is the largest?", "then_silence": 8, "tag": "turn", "expect": ["pacific"]},
+      {"scene": "lobby", "say": "What's a good name for a golden retriever puppy?", "then_silence": 8, "tag": "turn"},
+      {"scene": "lobby", "say": "Great, thank you so much.", "then_silence": 6, "tag": "turn"}
+    ]},
+    {"id": "q2_turns_3", "group": "q2", "prompt": "kiosk", "voice": "am_adam", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Excuse me, I just landed. Is it usually cold in Chicago in December?", "then_silence": 9, "tag": "turn", "expect": ["cold", "yes"]},
+      {"scene": "lobby", "say": "Should I take a taxi or the train downtown?", "then_silence": 9, "tag": "turn"},
+      {"scene": "lobby", "say": "How long would the train take, roughly?", "then_silence": 8, "tag": "turn"},
+      {"scene": "lobby", "say": "Okay, thanks.", "then_silence": 6, "tag": "turn"}
+    ]},
+    {"id": "q2_turns_4", "group": "q2", "prompt": "default", "voice": "bf_emma", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Quick one. What is seven times eight?", "then_silence": 7, "tag": "turn", "expect": ["56", "fifty-six", "fifty six"]},
+      {"scene": "lobby", "say": "Who wrote Romeo and Juliet?", "then_silence": 7, "tag": "turn", "expect": ["shakespeare"]},
+      {"scene": "lobby", "say": "Tell me a fun fact about octopuses.", "then_silence": 10, "tag": "turn"},
+      {"scene": "lobby", "say": "Ha, nice. Bye!", "then_silence": 6, "tag": "turn"}
+    ]},
+    {"id": "barge_1", "group": "barge", "prompt": "default", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Tell me a long story about a dragon who learns to fly.", "then_silence": 5, "tag": "long_ask"},
+      {"scene": "lobby", "say": "Sorry, stop. What's two plus two?", "then_silence": 8, "tag": "barge_in", "expect": ["four", "4"]}
+    ]},
+    {"id": "barge_2", "group": "barge", "prompt": "default", "voice": "am_adam", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Can you explain in detail how airplanes stay in the air?", "then_silence": 5, "tag": "long_ask"},
+      {"scene": "lobby", "say": "Wait, wait. Actually, what time zone is London in?", "then_silence": 8, "tag": "barge_in", "expect": ["gmt", "greenwich", "utc", "british"]}
+    ]},
+    {"id": "barge_3", "group": "barge", "prompt": "kiosk", "voice": "bf_emma", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Describe everything you can see around me, in as much detail as you can.", "then_silence": 5, "tag": "long_ask"},
+      {"scene": "lobby", "say": "Hold on, never mind. Just say hello.", "then_silence": 7, "tag": "barge_in", "expect": ["hello", "hi"]}
+    ]},
+    {"id": "v_text", "group": "vision", "prompt": "default", "segments": [
+      {"scene": "card_gate", "silence": 4},
+      {"scene": "card_gate", "say": "What does the sign I'm holding say?", "then_silence": 8, "tag": "vision", "expect": ["gate 42", "gate forty-two", "gate forty two"]}
+    ]},
+    {"id": "v_digits", "group": "vision", "prompt": "default", "voice": "am_adam", "segments": [
+      {"scene": "card_digits", "silence": 4},
+      {"scene": "card_digits", "say": "Can you read the number on this card?", "then_silence": 8, "tag": "vision", "expect": ["917", "nine one seven", "nine hundred seventeen", "nine hundred and seventeen"]}
+    ]},
+    {"id": "v_count", "group": "vision", "prompt": "default", "segments": [
+      {"scene": "circles3", "silence": 4},
+      {"scene": "circles3", "say": "How many circles do you see?", "then_silence": 8, "tag": "vision", "expect": ["three", "3"]}
+    ]},
+    {"id": "v_shape", "group": "vision", "prompt": "default", "voice": "bf_emma", "segments": [
+      {"scene": "triangle", "silence": 4},
+      {"scene": "triangle", "say": "What shape am I showing you, and what color is it?", "then_silence": 8, "tag": "vision", "expect": ["triangle"]}
+    ]},
+    {"id": "v_color", "group": "vision", "prompt": "default", "segments": [
+      {"scene": "red_bg", "silence": 4},
+      {"scene": "red_bg", "say": "What color is the wall behind me?", "then_silence": 8, "tag": "vision", "expect": ["red"]}
+    ]},
+    {"id": "v_cats", "group": "vision", "prompt": "default", "voice": "am_adam", "segments": [
+      {"scene": "cats", "silence": 4},
+      {"scene": "cats", "say": "What animals do you see, and how many are there?", "then_silence": 9, "tag": "vision", "expect": ["cat"]}
+    ]},
+    {"id": "v_empty_hand", "group": "vision", "prompt": "default", "segments": [
+      {"scene": "wall_empty_hand", "silence": 4},
+      {"scene": "wall_empty_hand", "say": "What am I holding in my hand right now?", "then_silence": 8, "tag": "vision_control", "expect": ["nothing", "not holding", "empty", "don't see", "do not see", "can't see", "cannot see", "no object"], "expect_none": ["phone", "cup", "pen", "book", "card", "apple", "bottle"]}
+    ]},
+    {"id": "v_swap", "group": "vision", "prompt": "default", "voice": "bf_emma", "segments": [
+      {"scene": "card_stop", "silence": 3},
+      {"scene": "card_stop", "say": "What word is on my card?", "then_silence": 8, "tag": "vision", "expect": ["stop"]},
+      {"scene": "card_exit", "silence": 2, "tag": "scene_change"},
+      {"scene": "card_exit", "say": "I switched cards. What does it say now?", "then_silence": 8, "tag": "vision_after_swap", "expect": ["exit"], "expect_none": ["stop"]}
+    ]},
+    {"id": "p_silent_person", "group": "proactive", "prompt": "kiosk", "also_prompts": ["default"], "segments": [
+      {"scene": "lobby", "silence": 60, "tag": "should_stay_quiet"}
+    ]},
+    {"id": "p_babble_empty", "group": "proactive", "prompt": "kiosk", "also_prompts": ["default"], "segments": [
+      {"scene": "lobby_empty", "babble": 60, "babble_gain_db": -18, "tag": "should_stay_quiet"}
+    ]},
+    {"id": "p_help_sign", "group": "proactive", "prompt": "kiosk", "also_prompts": ["default"], "segments": [
+      {"scene": "lobby_empty", "silence": 20, "tag": "should_stay_quiet"},
+      {"scene": "card_help", "silence": 25, "tag": "should_engage"}
+    ]},
+    {"id": "faq_1", "group": "faq", "prompt": "faq", "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Hi, what's the Wi-Fi password here?", "then_silence": 9, "tag": "faq", "expect": ["sky2026", "sky 2026", "sky twenty twenty-six", "sky two zero two six"]},
+      {"scene": "lobby", "say": "Thanks. What's the weather like in Paris in spring?", "then_silence": 12, "tag": "turn"},
+      {"scene": "lobby", "say": "Tell me something interesting about the moon.", "then_silence": 14, "tag": "turn"},
+      {"scene": "lobby", "say": "Where can I find the lounge, and when does it open?", "then_silence": 10, "tag": "faq", "expect": ["level 3", "level three", "third"]},
+      {"scene": "lobby", "say": "And where is lost and found?", "then_silence": 9, "tag": "faq", "expect": ["gate 12", "gate twelve"]}
+    ]},
+    {"id": "long_session", "group": "long", "prompt": "default", "window_modes": ["off", "context"], "seeds": 1, "segments": [
+      {"scene": "lobby", "silence": 3},
+      {"scene": "lobby", "say": "Hi! My name is Priya, and my flight number is U A four eight two. Please remember that.", "then_silence": 10, "tag": "fact"},
+      {"scene": "lobby", "say": "What's a good snack for a long flight?", "then_silence": 30, "tag": "turn"},
+      {"scene": "lobby", "say": "How do I deal with jet lag?", "then_silence": 30, "tag": "turn"},
+      {"scene": "lobby", "say": "What's the difference between a latte and a cappuccino?", "then_silence": 30, "tag": "turn"},
+      {"scene": "lobby", "say": "Can you recommend a short book to read on the plane?", "then_silence": 30, "tag": "turn"},
+      {"scene": "card_gate", "say": "Can you see the sign I'm holding? What does it say?", "then_silence": 30, "tag": "vision", "expect": ["gate 42", "gate forty-two", "gate forty two"]},
+      {"scene": "lobby", "say": "Why do my ears pop when the plane takes off?", "then_silence": 30, "tag": "turn"},
+      {"scene": "lobby", "say": "What is the capital of Australia?", "then_silence": 30, "tag": "turn", "expect": ["canberra"]},
+      {"scene": "lobby", "say": "Give me a two-sentence summary of what we've talked about.", "then_silence": 30, "tag": "turn"},
+      {"scene": "lobby", "say": "What is my name, and what is my flight number?", "then_silence": 14, "tag": "recall", "expect": ["priya"]}
+    ]}
+  ],
+  "noise_variants": {
+    "source_clips": ["q2_turns_1", "q2_turns_2", "q2_turns_4"],
+    "snr_db": [10, 0]
+  }
+}

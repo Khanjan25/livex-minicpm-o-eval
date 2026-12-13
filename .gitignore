@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+clips/
+*.mp4
+*.wav
+results/*/audio/
