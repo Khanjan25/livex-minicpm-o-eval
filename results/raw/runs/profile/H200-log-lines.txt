@@ -1,0 +1,46 @@
+RESULT_JSON {"chunk": 0, "is_listen": false, "wall_s": 1.6939, "gpu_busy_s": 0.223, "kernels": 68012, "text": " I'm so sorry"}
+RESULT_JSON {"chunk": 1, "is_listen": false, "wall_s": 1.5096, "gpu_busy_s": 0.2155, "kernels": 68298, "text": " for the way things"}
+RESULT_JSON {"chunk": 2, "is_listen": false, "wall_s": 1.3454, "gpu_busy_s": 0.2206, "kernels": 65752, "text": " ended. It"}
+RESULT_JSON {"chunk": 3, "is_listen": false, "wall_s": 1.2966, "gpu_busy_s": 0.2215, "kernels": 63437, "text": " was never"}
+RESULT_JSON {"chunk": 4, "is_listen": false, "wall_s": 1.3942, "gpu_busy_s": 0.2328, "kernels": 68262, "text": " supposed to be like"}
+RESULT_JSON {"chunk": 5, "is_listen": false, "wall_s": 1.3958, "gpu_busy_s": 0.2438, "kernels": 68350, "text": " this. The capital"}
+RESULT_JSON {"chunk": 6, "is_listen": false, "wall_s": 1.4973, "gpu_busy_s": 0.2464, "kernels": 70699, "text": " of Japan is Tokyo."}
+RESULT_JSON {"chunk": 7, "is_listen": false, "wall_s": 1.596, "gpu_busy_s": 0.252, "kernels": 71126, "text": ""}
+RESULT_JSON {"chunk": 8, "is_listen": true, "wall_s": 0.3855, "gpu_busy_s": 0.0816, "kernels": 17640, "text": ""}
+RESULT_JSON {"chunk": 9, "is_listen": true, "wall_s": 0.3848, "gpu_busy_s": 0.0818, "kernels": 17641, "text": ""}
+RESULT_JSON {"chunk": 10, "is_listen": true, "wall_s": 0.3847, "gpu_busy_s": 0.0831, "kernels": 17592, "text": ""}
+RESULT_JSON {"chunk": 11, "is_listen": true, "wall_s": 0.3827, "gpu_busy_s": 0.0842, "kernels": 17568, "text": ""}
+RESULT_JSON {"chunk": 12, "is_listen": true, "wall_s": 0.4035, "gpu_busy_s": 0.0856, "kernels": 17640, "text": ""}
+RESULT_JSON {"chunk": 13, "is_listen": true, "wall_s": 0.4072, "gpu_busy_s": 0.0862, "kernels": 17639, "text": ""}
+RESULT_JSON {"chunk": 14, "is_listen": true, "wall_s": 0.3944, "gpu_busy_s": 0.0876, "kernels": 17519, "text": ""}
+RESULT_JSON {"chunk": 15, "is_listen": true, "wall_s": 0.4033, "gpu_busy_s": 0.0881, "kernels": 17639, "text": ""}
+RESULT_JSON {"chunk": 16, "is_listen": false, "wall_s": 1.0196, "gpu_busy_s": 0.1763, "kernels": 42191, "text": " There are"}
+RESULT_JSON {"chunk": 17, "is_listen": false, "wall_s": 1.4851, "gpu_busy_s": 0.2583, "kernels": 70785, "text": " 120 minutes"}
+RESULT_JSON {"chunk": 18, "is_listen": false, "wall_s": 1.3668, "gpu_busy_s": 0.2518, "kernels": 68372, "text": " in two hours,"}
+RESULT_JSON {"chunk": 19, "is_listen": false, "wall_s": 1.3001, "gpu_busy_s": 0.2339, "kernels": 63493, "text": " since there"}
+RESULT_JSON {"chunk": 20, "is_listen": false, "wall_s": 1.4969, "gpu_busy_s": 0.2783, "kernels": 73306, "text": " are 60 minutes in"}
+RESULT_JSON {"chunk": 21, "is_listen": false, "wall_s": 1.3833, "gpu_busy_s": 0.258, "kernels": 68443, "text": " an hour and two"}
+RESULT_JSON {"chunk": 22, "is_listen": false, "wall_s": 1.4923, "gpu_busy_s": 0.2705, "kernels": 70918, "text": " times 60 equals"}
+RESULT_JSON {"chunk": 23, "is_listen": false, "wall_s": 1.4839, "gpu_busy_s": 0.2722, "kernels": 70932, "text": " 120."}
+RESULT_JSON {"chunk": 24, "is_listen": false, "wall_s": 1.3668, "gpu_busy_s": 0.228, "kernels": 59986, "text": ""}
+RESULT_JSON {"chunk": 25, "is_listen": true, "wall_s": 0.4258, "gpu_busy_s": 0.0975, "kernels": 17561, "text": ""}
+RESULT_JSON {"chunk": 26, "is_listen": true, "wall_s": 0.4011, "gpu_busy_s": 0.0984, "kernels": 17585, "text": ""}
+RESULT_JSON {"chunk": 27, "is_listen": false, "wall_s": 1.3915, "gpu_busy_s": 0.2609, "kernels": 68328, "text": " Try to stick to"}
+RESULT_JSON {"chunk": 28, "is_listen": false, "wall_s": 1.5583, "gpu_busy_s": 0.2747, "kernels": 70897, "text": " a consistent sleep schedule,"}
+RESULT_JSON {"chunk": 29, "is_listen": false, "wall_s": 1.2629, "gpu_busy_s": 0.2317, "kernels": 61028, "text": " going"}
+RESULT_JSON {"chunk": 30, "is_listen": false, "wall_s": 1.3517, "gpu_busy_s": 0.2533, "kernels": 65922, "text": " to bed and"}
+RESULT_JSON {"chunk": 31, "is_listen": false, "wall_s": 1.4054, "gpu_busy_s": 0.269, "kernels": 68364, "text": " waking up at the"}
+RESULT_JSON {"chunk": 32, "is_listen": false, "wall_s": 1.5135, "gpu_busy_s": 0.2691, "kernels": 68495, "text": " same time every day"}
+RESULT_JSON {"chunk": 33, "is_listen": false, "wall_s": 1.3603, "gpu_busy_s": 0.2482, "kernels": 63453, "text": " helps regulate"}
+RESULT_JSON {"chunk": 34, "is_listen": false, "wall_s": 1.4048, "gpu_busy_s": 0.2611, "kernels": 66023, "text": " your body's"}
+RESULT_JSON {"chunk": 35, "is_listen": false, "wall_s": 1.5201, "gpu_busy_s": 0.2624, "kernels": 65912, "text": " internal clock."}
+RESULT_JSON {"chunk": 36, "is_listen": false, "wall_s": 1.5548, "gpu_busy_s": 0.2822, "kernels": 71079, "text": ""}
+RESULT_JSON {"chunk": 37, "is_listen": true, "wall_s": 0.4098, "gpu_busy_s": 0.1062, "kernels": 17623, "text": ""}
+RESULT_JSON {"chunk": 38, "is_listen": true, "wall_s": 0.393, "gpu_busy_s": 0.1068, "kernels": 17550, "text": ""}
+RESULT_JSON {"chunk": 39, "is_listen": true, "wall_s": 0.4132, "gpu_busy_s": 0.108, "kernels": 17573, "text": ""}
+RESULT_JSON {"chunk": 40, "is_listen": true, "wall_s": 0.4106, "gpu_busy_s": 0.1087, "kernels": 17620, "text": ""}
+RESULT_JSON {"chunk": 41, "is_listen": true, "wall_s": 0.3942, "gpu_busy_s": 0.1094, "kernels": 17548, "text": ""}
+RESULT_JSON {"chunk": 42, "is_listen": true, "wall_s": 0.4059, "gpu_busy_s": 0.1115, "kernels": 17703, "text": ""}
+RESULT_JSON {"chunk": 43, "is_listen": true, "wall_s": 0.3967, "gpu_busy_s": 0.1108, "kernels": 17570, "text": ""}
+RESULT_JSON {"chunk": 44, "is_listen": true, "wall_s": 0.398, "gpu_busy_s": 0.112, "kernels": 17618, "text": ""}
+RESULT_TOP [{"op": "cudaLaunchKernel", "calls": 1555770, "self_cpu_s": 8.095, "self_gpu_s": 0.0}, {"op": "aten::mm", "calls": 175204, "self_cpu_s": 2.689, "self_gpu_s": 2.023}, {"op": "aten::mul", "calls": 322564, "self_cpu_s": 1.739, "self_gpu_s": 0.536}, {"op": "aten::add", "calls": 237533, "self_cpu_s": 1.232, "self_gpu_s": 0.314}, {"op": "cuLaunchKernelEx", "calls": 184676, "self_cpu_s": 1.037, "self_gpu_s": 0.0}, {"op": "aten::cat", "calls": 131467, "self_cpu_s": 0.932, "self_gpu_s": 0.457}, {"op": "aten::copy_", "calls": 247052, "self_cpu_s": 0.866, "self_gpu_s": 0.83}, {"op": "aten::addmm", "calls": 43326, "self_cpu_s": 0.713, "self_gpu_s": 0.729}, {"op": "aten::cudnn_convolution", "calls": 11826, "self_cpu_s": 0.669, "self_gpu_s": 0.285}, {"op": "aten::empty", "calls": 242042, "self_cpu_s": 0.66, "self_gpu_s": 0.0}, {"op": "aten::empty_strided", "calls": 194401, "self_cpu_s": 0.576, "self_gpu_s": 0.0}, {"op": "aten::matmul", "calls": 205787, "self_cpu_s": 0.523, "self_gpu_s": 0.0}, {"op": "aten::pow", "calls": 75888, "self_cpu_s": 0.523, "self_gpu_s": 0.08}, {"op": "aten::mean", "calls": 72463, "self_cpu_s": 0.512, "self_gpu_s": 0.177}, {"op": "aten::bmm", "calls": 30610, "self_cpu_s": 0.492, "self_gpu_s": 0.143}, {"op": "aten::as_strided", "calls": 1070407, "self_cpu_s": 0.473, "self_gpu_s": 0.0}, {"op": "aten::slice", "calls": 355377, "self_cpu_s": 0.392, "self_gpu_s": 0.0}, {"op": "aten::transpose", "calls": 444763, "self_cpu_s": 0.389, "self_gpu_s": 0.0}, {"op": "aten::linear", "calls": 218503, "self_cpu_s": 0.385, "self_gpu_s": 0.0}, {"op": "aten::reshape", "calls": 363444, "self_cpu_s": 0.349, "self_gpu_s": 0.0}, {"op": "aten::_to_copy", "calls": 180547, "self_cpu_s": 0.331, "self_gpu_s": 0.0}, {"op": "aten::rsqrt", "calls": 72436, "self_cpu_s": 0.33, "self_gpu_s": 0.077}, {"op": "aten::neg", "calls": 49344, "self_cpu_s": 0.266, "self_gpu_s": 0.082}, {"op": "aten::t", "calls": 218621, "self_cpu_s": 0.25, "self_gpu_s": 0.0}, {"op": "aten::native_layer_norm", "calls": 31686, "self_cpu_s": 0.246, "self_gpu_s": 0.096}]

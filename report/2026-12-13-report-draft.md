@@ -1,6 +1,6 @@
 # Should LiveX build its avatars on MiniCPM-o 4.5?
 
-DRAFT for Khanjan to edit. Numbers come from `results/tables/summary.md` and `results/tables/compare.md`. The stage timings, memory use and Modal spend come from the run logs in `results/raw/`.
+DRAFT for Khanjan to edit. Numbers come from `results/tables/summary.md` and `results/tables/compare.md`. The profile is in `results/tables/profile.md`. The stage timings, memory use and Modal spend come from the run logs in `results/raw/`.
 
 ## Recommendation
 
@@ -93,7 +93,7 @@ The A100 nearly does. Listening to a 1 second chunk takes about 0.2 seconds on a
 
 The model reports where a speaking chunk's time goes. On the A100, about 0.15 seconds goes to reading in the new audio and frame, 0.15 to the language model writing its tokens, 0.23 to generating speech tokens and 0.12 to turning those into a waveform. So the speech side takes more than half the time, and that's where optimization should start, not the 8B language model.
 
-The H100 was no faster, at 0.75 seconds per speaking chunk, and every one of those four stages was slightly slower on it than on the A100. When a GPU with far more compute doesn't help, the time is probably going to many small sequential steps, such as Python overhead and kernel launches in the speech decoder's token-by-token loop, rather than to the math. I didn't profile it, so that's my reading, not a measurement. torch.compile made it worse. The first chunk took 511 seconds to compile, and after that speaking chunks took 0.98 seconds, with 11 of 79 chunks over a second.
+The H100 was no faster, at 0.75 seconds per speaking chunk, and every one of those four stages was slightly slower on it than on the A100. When a GPU with far more compute doesn't help, the time is going somewhere other than the math, so I profiled it. I asked Modal for an H100 and it placed the run on an H200, an even faster card. A median speaking chunk launched about 68,000 GPU kernels, and the GPU was actually running them for only 0.25 seconds. Against the 0.75 seconds a speaking chunk took unprofiled on the H100, the GPU sits idle about two thirds of the time while Python decides what to launch next. Listening chunks look the same, about 17,600 kernels and 0.10 seconds of GPU work. So a faster GPU can't help much. What would help is launching less, by capturing the per-token loops in CUDA graphs or fusing the small ops, and the floor is the 0.25 seconds of real GPU work. torch.compile was the obvious first try, and it made things worse. The first chunk took 511 seconds to compile, and after that speaking chunks took 0.98 seconds, with 11 of 79 chunks over a second.
 
 One conversation used 23 to 24 GB of GPU memory, rising to 26 GB by the end of the five-minute session with the window off, so a 40 GB card would also fit one.
 
@@ -197,7 +197,7 @@ At Modal's list price an A100 80GB costs $2.69 an hour, about $3 with CPU and me
 
 The cascade also used one A100 in my test, and I didn't measure how many conversations it can serve. Its parts are ordinary request-and-response models, which serving engines like vLLM batch across users, so I'd expect more than one per GPU. Until that's measured, cost doesn't decide between them.
 
-Everything in this report, both systems and all the reruns, cost about $6.40 of Modal credit.
+Everything in this report, both systems and all the reruns, cost about $8.40 of Modal credit.
 
 ## License
 
@@ -205,7 +205,7 @@ MiniCPM-o's weights and code are Apache-2.0, so LiveX could use it commercially 
 
 ## What I'd do next
 
-First, record real webcam sessions at a LiveX-like kiosk and rerun both systems through the same harness, because synthetic voices over still images are the easiest possible input. Second, put noise suppression in front of the cascade's voice detector, since noise is the one place it failed. Third, profile MiniCPM-o's speech decoder, which takes more than half of each speaking chunk, and try CUDA graphs on its token loop and the int4 llama.cpp build, which I didn't run. After that, run 20-minute sessions in context mode, give MiniCPM-o the same English prompt the cascade had, and check whether the English reference voice stops the Chinese openers on the vision clips too.
+First, record real webcam sessions at a LiveX-like kiosk and rerun both systems through the same harness, because synthetic voices over still images are the easiest possible input. Second, put noise suppression in front of the cascade's voice detector, since noise is the one place it failed. Third, capture MiniCPM-o's per-token loops in CUDA graphs, since the profile shows the GPU idle most of each chunk, and try the int4 llama.cpp build, which I didn't run. After that, run 20-minute sessions in context mode, give MiniCPM-o the same English prompt the cascade had, and check whether the English reference voice stops the Chinese openers on the vision clips too.
 
 ## Appendix
 

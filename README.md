@@ -20,7 +20,7 @@ The full report is [report/2026-12-13-report-draft.md](report/2026-12-13-report-
 | Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
 | Conversations per GPU in real time | at most 1 | not tested |
 
-MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s on an H100 and 1.17 s on an L40S, so the L40S can't keep up. All GPU runs together cost about $6.40 of Modal credit.
+MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s on an H100 and 1.17 s on an L40S, so the L40S can't keep up. A torch.profiler trace shows why a faster GPU doesn't help. A speaking chunk launches about 68,000 kernels and the GPU is busy for only 0.25 s of it, so the time goes to launch overhead, not math. All GPU runs together cost about $8.40 of Modal credit.
 
 ![Cascade vs MiniCPM-o](report/figures/2026-12-13-cascade-vs-minicpm.png)
 
@@ -34,6 +34,7 @@ MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s o
 | `modal/2026-12-13-lean-run.py` | Builds the clips and replays them through the model chunk by chunk on Modal, with a budget guard |
 | `modal/2026-12-13-cascade-baseline.py` | The comparison: voice detection, Whisper, Qwen3-VL-8B and Kokoro TTS on the same clips |
 | `modal/2026-12-13-concurrency.py` | One, two and three conversations on one GPU |
+| `modal/2026-12-13-profile.py` | torch.profiler trace of every chunk, GPU busy time against wall time |
 | `eval/2026-12-13-metrics.py` | Turns the raw per-chunk logs into the tables. Standard library only |
 | `eval/2026-12-13-charts.py` | Draws the report's charts |
 | `eval/2026-12-13-compare.py` | Scores the cascade against MiniCPM-o and summarises the concurrency runs |
@@ -50,6 +51,7 @@ Scoring and charts run anywhere from the raw logs in this repo, with no GPU:
 python eval/2026-12-13-metrics.py results/raw --out results/tables
 python eval/2026-12-13-charts.py results/raw results/tables report/figures
 python eval/2026-12-13-compare.py results/raw results/tables
+python eval/2026-12-13-profile-summary.py results/raw/runs/profile/H200.json results/tables
 ```
 
 The GPU runs spend Modal credit:
@@ -60,6 +62,7 @@ modal run --detach modal/2026-12-13-lean-run.py::lean
 modal volume get minicpm-o-45-results / results/raw
 modal run modal/2026-12-13-cascade-baseline.py::main
 modal run modal/2026-12-13-concurrency.py::main
+modal run modal/2026-12-13-profile.py
 ```
 
 Library versions and the exact model revision are recorded in every run's `summary.json`.
