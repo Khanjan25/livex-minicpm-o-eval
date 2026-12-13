@@ -1,0 +1,84 @@
+{
+  "run_id": "q2_turns_2_snr0__default__off__s1",
+  "batch": "suite-L40S",
+  "job": {
+    "clip": "q2_turns_2_snr0",
+    "prompt": "Streaming Omni Conversation.",
+    "prompt_key": "default",
+    "seed": 1,
+    "window": "off",
+    "run_id": "q2_turns_2_snr0__default__off__s1"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 17.5,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 44,
+  "playback": [],
+  "clip_meta": {
+    "id": "q2_turns_2_snr0",
+    "group": "noise",
+    "duration_s": 44,
+    "wav": "q2_turns_2_snr0.wav",
+    "mp4": "q2_turns_2_snr0.mp4",
+    "utterances": [
+      {
+        "tag": "turn",
+        "text": "Hello. What's the tallest mountain in the world?",
+        "start": 3.0,
+        "end": 6.0,
+        "expect": [
+          "everest"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "And which ocean is the largest?",
+        "start": 14.0,
+        "end": 16.3,
+        "expect": [
+          "pacific"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "What's a good name for a golden retriever puppy?",
+        "start": 24.3,
+        "end": 27.4,
+        "expect": [],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "Great, thank you so much.",
+        "start": 35.4,
+        "end": 37.3,
+        "expect": [],
+        "expect_none": []
+      }
+    ],
+    "scene_changes": [
+      {
+        "t": 0.0,
+        "scene": "lobby"
+      }
+    ],
+    "windows": [],
+    "tts_engine": "kokoro",
+    "synthetic": true,
+    "prompt": "default",
+    "noise_of": "q2_turns_2",
+    "snr_db": 0
+  },
+  "vram_peak_gb": 22.88,
+  "finished_utc": "2026-12-13T05:19:51Z"
+}

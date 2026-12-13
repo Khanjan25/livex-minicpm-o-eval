@@ -1,0 +1,230 @@
+{
+  "run_id": "q2_turns_2_snr10__default__off__s0",
+  "batch": "suite-L40S",
+  "job": {
+    "clip": "q2_turns_2_snr10",
+    "prompt": "Streaming Omni Conversation.",
+    "prompt_key": "default",
+    "seed": 0,
+    "window": "off",
+    "run_id": "q2_turns_2_snr10__default__off__s0"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 17.5,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 44,
+  "playback": [
+    [
+      6.0,
+      7.0,
+      5
+    ],
+    [
+      7.0,
+      8.0,
+      6
+    ],
+    [
+      8.0,
+      9.0,
+      7
+    ],
+    [
+      9.0,
+      10.0,
+      8
+    ],
+    [
+      10.0,
+      11.0,
+      9
+    ],
+    [
+      11.0,
+      12.0,
+      10
+    ],
+    [
+      12.0,
+      13.0,
+      11
+    ],
+    [
+      13.0,
+      14.0,
+      12
+    ],
+    [
+      14.0,
+      15.0,
+      13
+    ],
+    [
+      15.0,
+      16.0,
+      14
+    ],
+    [
+      16.0,
+      17.0,
+      15
+    ],
+    [
+      17.0,
+      18.0,
+      16
+    ],
+    [
+      18.0,
+      19.0,
+      17
+    ],
+    [
+      19.0,
+      20.08,
+      18
+    ],
+    [
+      24.0,
+      25.0,
+      23
+    ],
+    [
+      25.0,
+      26.0,
+      24
+    ],
+    [
+      26.0,
+      27.0,
+      25
+    ],
+    [
+      27.0,
+      27.6,
+      26
+    ],
+    [
+      29.0,
+      30.0,
+      28
+    ],
+    [
+      30.0,
+      31.0,
+      29
+    ],
+    [
+      31.0,
+      32.0,
+      30
+    ],
+    [
+      32.0,
+      33.0,
+      31
+    ],
+    [
+      33.0,
+      34.0,
+      32
+    ],
+    [
+      34.0,
+      35.0,
+      33
+    ],
+    [
+      35.0,
+      36.0,
+      34
+    ],
+    [
+      36.0,
+      37.0,
+      35
+    ],
+    [
+      37.0,
+      38.28,
+      36
+    ],
+    [
+      39.0,
+      40.0,
+      38
+    ],
+    [
+      40.0,
+      41.28,
+      39
+    ]
+  ],
+  "clip_meta": {
+    "id": "q2_turns_2_snr10",
+    "group": "noise",
+    "duration_s": 44,
+    "wav": "q2_turns_2_snr10.wav",
+    "mp4": "q2_turns_2_snr10.mp4",
+    "utterances": [
+      {
+        "tag": "turn",
+        "text": "Hello. What's the tallest mountain in the world?",
+        "start": 3.0,
+        "end": 6.0,
+        "expect": [
+          "everest"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "And which ocean is the largest?",
+        "start": 14.0,
+        "end": 16.3,
+        "expect": [
+          "pacific"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "What's a good name for a golden retriever puppy?",
+        "start": 24.3,
+        "end": 27.4,
+        "expect": [],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "Great, thank you so much.",
+        "start": 35.4,
+        "end": 37.3,
+        "expect": [],
+        "expect_none": []
+      }
+    ],
+    "scene_changes": [
+      {
+        "t": 0.0,
+        "scene": "lobby"
+      }
+    ],
+    "windows": [],
+    "tts_engine": "kokoro",
+    "synthetic": true,
+    "prompt": "default",
+    "noise_of": "q2_turns_2",
+    "snr_db": 10
+  },
+  "vram_peak_gb": 23.48,
+  "finished_utc": "2026-12-13T05:18:31Z"
+}

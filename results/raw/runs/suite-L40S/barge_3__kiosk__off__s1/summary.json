@@ -1,0 +1,161 @@
+{
+  "run_id": "barge_3__kiosk__off__s1",
+  "batch": "suite-L40S",
+  "job": {
+    "clip": "barge_3",
+    "prompt": "You are a friendly airport help-desk assistant on a video kiosk. Greet people who approach or wave, answer briefly in English, and stay quiet when nobody needs you.",
+    "prompt_key": "kiosk",
+    "seed": 1,
+    "window": "off",
+    "run_id": "barge_3__kiosk__off__s1"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 17.5,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 23,
+  "playback": [
+    [
+      1.0,
+      2.0,
+      0
+    ],
+    [
+      2.0,
+      3.0,
+      1
+    ],
+    [
+      3.0,
+      3.56,
+      2
+    ],
+    [
+      8.0,
+      9.0,
+      7
+    ],
+    [
+      9.0,
+      10.0,
+      8
+    ],
+    [
+      10.0,
+      11.0,
+      9
+    ],
+    [
+      11.0,
+      12.0,
+      10
+    ],
+    [
+      12.0,
+      13.0,
+      11
+    ],
+    [
+      13.0,
+      14.0,
+      12
+    ],
+    [
+      14.0,
+      15.0,
+      13
+    ],
+    [
+      15.0,
+      16.0,
+      14
+    ],
+    [
+      16.0,
+      17.0,
+      15
+    ],
+    [
+      17.0,
+      18.0,
+      16
+    ],
+    [
+      18.0,
+      19.0,
+      17
+    ],
+    [
+      19.0,
+      20.0,
+      18
+    ],
+    [
+      20.0,
+      21.0,
+      19
+    ],
+    [
+      21.0,
+      22.0,
+      20
+    ],
+    [
+      22.0,
+      23.0,
+      21
+    ],
+    [
+      23.0,
+      24.0,
+      22
+    ]
+  ],
+  "clip_meta": {
+    "id": "barge_3",
+    "group": "barge",
+    "duration_s": 23,
+    "wav": "barge_3.wav",
+    "mp4": "barge_3.mp4",
+    "utterances": [
+      {
+        "tag": "long_ask",
+        "text": "Describe everything you can see around me, in as much detail as you can.",
+        "start": 3.0,
+        "end": 7.85,
+        "expect": [],
+        "expect_none": []
+      },
+      {
+        "tag": "barge_in",
+        "text": "Hold on, never mind. Just say hello.",
+        "start": 12.85,
+        "end": 15.775,
+        "expect": [
+          "hello",
+          "hi"
+        ],
+        "expect_none": []
+      }
+    ],
+    "scene_changes": [
+      {
+        "t": 0.0,
+        "scene": "lobby"
+      }
+    ],
+    "windows": [],
+    "tts_engine": "kokoro",
+    "synthetic": true,
+    "prompt": "kiosk"
+  },
+  "vram_peak_gb": 23.08,
+  "finished_utc": "2026-12-13T04:56:12Z"
+}

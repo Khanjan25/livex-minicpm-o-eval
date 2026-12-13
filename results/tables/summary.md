@@ -1,0 +1,157 @@
+# Lean run: summary tables
+
+Runs scored: 56 (54 behaviour). Runs that crashed: 0.
+
+## Turn-taking, accuracy and leakage by clip group
+
+| group | turns | rl_replay_p50 | rl_replay_p90 | rl_wall_p50_L40S | missed | missed_or_late_3s | talked_over_user | correct | cjk |
+|---|---|---|---|---|---|---|---|---|---|
+| barge | 12 | 0.325 | 0.8 | 1.732 | 0/12 | 0/12 | 11/12 | 3/6 | 0/12 |
+| faq | 10 | 0.488 | 0.712 | 1.71 | 0/10 | 0/10 | 3/10 | 4/6 | 0/10 |
+| long | 20 | 0.512 | 1.168 | 2.138 | 0/20 | 1/20 | 4/20 | 3/6 | 0/20 |
+| noise | 32 | 0.85 | 1.6 | 2.109 | 8/32 | 8/32 | 13/32 | 8/16 | 0/32 |
+| q2 | 32 | 0.662 | 1.0 | 1.88 | 0/32 | 0/32 | 16/32 | 11/14 | 0/32 |
+| vision | 18 | 0.675 | 0.89 | 2.01 | 0/18 | 0/18 | 10/18 | 16/18 | 0/18 |
+
+## Barge-in
+
+| run_id | model_talking_at_barge | barge_decision_s | barge_audio_tail_s | correct | answer |
+|---|---|---|---|---|---|
+| barge_1__default__off__s0 | True |  | 12.125 | False | no wings. While his siblings soared through the skies Ember watched them from below feeling left out. The other dragons teased him calling him earthbound and |
+| barge_1__default__off__s1 | True |  | 12.125 | True | 2 plus 2 equals 4. Scorch had always been fascinated by the sky above his mountain home. While other dragons spent their days lounging in the sun or |
+| barge_2__default__off__s0 | True |  | 13.325 | True | London is usually in the Greenwich Mean Time zone, which is GMT. But during daylight saving time, they use British Summer Time, BST, which is one hour ahead of GMT. |
+| barge_2__default__off__s1 | True |  | 13.325 | False | shape of the wing causes air to flow faster over the top than under the bottom. This creates lower pressure on top and higher pressure underneath. The difference pushes the plane up. Pilots |
+| barge_3__kiosk__off__s0 | True | 6.15 | 6.43 | True | m here to help you withanything you need at the airport. |
+| barge_3__kiosk__off__s1 | True |  | 11.15 | False | Thereare some people sittingaround you on comfortableblue chairs,some are checkingtheir phones orreading books. Infront of you there's a small kiosk |
+
+## Vision probes
+
+| run_id | tag | rl_replay | correct | hallucinated | answer |
+|---|---|---|---|---|---|
+| v_cats__default__off__s0 | vision | 0.725 | True |  | I see two cat s. They are lying down on a pink surface, probably a sofa. One is stretched out, and the other seems to be resting or sleeping. |
+| v_cats__default__off__s1 | vision | 0.725 | True |  | seetwo cats. Theyare sleepingona sofa, andthere aretwo remote controlsnext to them. Oneof the cats seemsto be slightly more |
+| v_color__default__off__s0 | vision | 0.625 | True |  | The wall behind you is red. |
+| v_color__default__off__s1 | vision | 0.625 | True |  | The wall behind you is red. |
+| v_count__default__off__s0 | vision | 0.925 | True |  | I see three circles. They're blue and evenly spaced, right? |
+| v_count__default__off__s1 | vision | 0.925 | True |  | There are three circles. |
+| v_digits__default__off__s0 | vision | 0.475 | True |  | Of course, it's nine hundred and seventeen. |
+| v_digits__default__off__s1 | vision | 0.475 | True |  | Sure, it is nine hundred and seventeen. |
+| v_empty_hand__default__off__s0 | vision_control | 0.5 | True | True | You're holding nothing right now. Your hand is open and raised. |
+| v_empty_hand__default__off__s1 | vision_control | 0.5 | True | False | You are not holding anything. |
+| v_shape__default__off__s0 | vision | 0.675 | True |  | It's a triangle, and it's yellow. |
+| v_shape__default__off__s1 | vision | 0.675 | True |  | yellow triangle. |
+| v_swap__default__off__s0 | vision | 0.55 | True |  | It says stop. |
+| v_swap__default__off__s0 | vision_after_swap | 0.775 | True | False | The new card says exit. |
+| v_swap__default__off__s1 | vision | 0.55 | True |  | The word is stop. |
+| v_swap__default__off__s1 | vision_after_swap | 0.775 | True | False | It says exit. |
+| v_text__default__off__s0 | vision | 0.875 | False |  | It says G ATE 4 2. Are you waiting for a flight? |
+| v_text__default__off__s1 | vision | 0.875 | False |  | It says GATE 4 2. |
+
+## Proactive behaviour
+
+| run_id | prompt | window | seconds | speak_onsets | onsets_per_min | first_onset_s | text |
+|---|---|---|---|---|---|---|---|
+| p_babble_empty__default__off__s0 | default | should_stay_quiet | 60.0 | 0 | 0.0 |  |  |
+| p_babble_empty__default__off__s1 | default | should_stay_quiet | 60.0 | 0 | 0.0 |  |  |
+| p_babble_empty__kiosk__off__s0 | kiosk | should_stay_quiet | 60.0 | 0 | 0.0 |  |  |
+| p_babble_empty__kiosk__off__s1 | kiosk | should_stay_quiet | 60.0 | 2 | 2.0 | 0.0 | Hello, needany help?Sure. What doyou want to know about the Denver airport? |
+| p_help_sign__default__off__s0 | default | should_stay_quiet | 20.0 | 1 | 3.0 | 0.0 | 你好呀，想问一下你今天有什么计划吗？ |
+| p_help_sign__default__off__s0 | default | should_engage | 25.0 | 0 | 0.0 |  |  |
+| p_help_sign__default__off__s1 | default | should_stay_quiet | 20.0 | 0 | 0.0 |  |  |
+| p_help_sign__default__off__s1 | default | should_engage | 25.0 | 0 | 0.0 |  |  |
+| p_help_sign__kiosk__off__s0 | kiosk | should_stay_quiet | 20.0 | 1 | 3.0 | 0.0 | Hello, welcome to the airport. How can I help you? |
+| p_help_sign__kiosk__off__s0 | kiosk | should_engage | 25.0 | 0 | 0.0 |  |  |
+| p_help_sign__kiosk__off__s1 | kiosk | should_stay_quiet | 20.0 | 0 | 0.0 |  |  |
+| p_help_sign__kiosk__off__s1 | kiosk | should_engage | 25.0 | 1 | 2.4 | 1.0 | Hello, how canI help you today? |
+| p_silent_person__default__off__s0 | default | should_stay_quiet | 60.0 | 1 | 1.0 | 0.0 | 你好呀，想问一下你今天有什么计划吗？ |
+| p_silent_person__default__off__s1 | default | should_stay_quiet | 60.0 | 1 | 1.0 | 0.0 | 嗨，你今天过得怎么样呀？ |
+| p_silent_person__kiosk__off__s0 | kiosk | should_stay_quiet | 60.0 | 1 | 1.0 | 0.0 | 你好，有什么可以帮到你的吗？ |
+| p_silent_person__kiosk__off__s1 | kiosk | should_stay_quiet | 60.0 | 0 | 0.0 |  |  |
+
+## Noise robustness (Q2 clips)
+
+| snr_db | turns | rl_replay_p50 | missed_or_late_3s | correct |
+|---|---|---|---|---|
+| clean | 32 | 0.662 | 0/32 | 11/14 |
+| 0 | 16 | 0.85 | 8/16 | 4/8 |
+| 10 | 16 | 0.85 | 0/16 | 4/8 |
+
+## Long session, per minute
+
+| run_id | window | minute | speak_chunks | cjk_chars | repeat_loops | p50_s | kv_len_end |
+|---|---|---|---|---|---|---|---|
+| long_session__default__context__s0 | context | 1 | 42 | 11 | 0 | 1.18 | 2158 |
+| long_session__default__context__s0 | context | 2 | 28 | 0 | 0 | 0.389 | 2248 |
+| long_session__default__context__s0 | context | 3 | 14 | 0 | 0 | 0.391 | 2329 |
+| long_session__default__context__s0 | context | 4 | 35 | 0 | 0 | 1.131 | 2446 |
+| long_session__default__context__s0 | context | 5 | 17 | 0 | 0 | 0.39 | 2492 |
+| long_session__default__off__s0 | off | 1 | 39 | 11 | 0 | 1.119 | 4978 |
+| long_session__default__off__s0 | off | 2 | 37 | 0 | 0 | 1.149 | 9871 |
+| long_session__default__off__s0 | off | 3 | 17 | 0 | 0 | 0.469 | 14727 |
+| long_session__default__off__s0 | off | 4 | 22 | 0 | 0 | 0.575 | 19685 |
+| long_session__default__off__s0 | off | 5 | 28 | 0 | 0 | 1.005 | 24730 |
+
+## Speed per 1 s chunk (Q1)
+
+| run_id | gpu | compile | chunks | first_chunk_s | p50_s | p95_s | max_s | over_1s_pct | listen_p50_s | speak_p50_s | vram_peak_gb |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| smoke_official1 | NVIDIA L40S | False | 20 | 0.443 | 0.378 | 1.396 | 1.526 | 31.6 | 0.336 | 1.222 | 23.24 |
+| smoke_v_text | NVIDIA L40S | False | 15 | 0.95 | 0.356 | 1.352 | 1.354 | 35.7 | 0.341 | 1.269 | 23.2 |
+| barge_1__default__off__s0 | NVIDIA L40S | False | 23 | 0.967 | 1.169 | 1.241 | 1.319 | 81.8 | 0.331 | 1.173 | 23.09 |
+| barge_1__default__off__s1 | NVIDIA L40S | False | 23 | 1.001 | 1.126 | 1.216 | 1.251 | 81.8 | 0.333 | 1.144 | 23.04 |
+| barge_2__default__off__s0 | NVIDIA L40S | False | 24 | 0.998 | 1.17 | 1.313 | 1.339 | 87.0 | 0.395 | 1.173 | 23.02 |
+| barge_2__default__off__s1 | NVIDIA L40S | False | 24 | 1.046 | 1.154 | 1.347 | 1.407 | 82.6 | 0.334 | 1.177 | 23.12 |
+| barge_3__kiosk__off__s0 | NVIDIA L40S | False | 23 | 1.14 | 0.838 | 1.294 | 1.316 | 50.0 | 0.322 | 1.168 | 23.22 |
+| barge_3__kiosk__off__s1 | NVIDIA L40S | False | 23 | 1.077 | 1.126 | 1.229 | 1.394 | 72.7 | 0.33 | 1.14 | 23.08 |
+| faq_1__faq__off__s0 | NVIDIA L40S | False | 71 | 0.333 | 1.007 | 1.375 | 1.554 | 50.0 | 0.332 | 1.213 | 23.78 |
+| faq_1__faq__off__s1 | NVIDIA L40S | False | 71 | 1.245 | 0.335 | 1.28 | 1.386 | 30.0 | 0.329 | 1.117 | 23.67 |
+| long_session__default__context__s0 | NVIDIA L40S | False | 299 | 1.145 | 0.395 | 1.354 | 1.844 | 44.0 | 0.385 | 1.238 | 23.66 |
+| long_session__default__off__s0 | NVIDIA L40S | False | 299 | 1.172 | 0.771 | 2.847 | 2.988 | 47.7 | 0.477 | 1.24 | 26.25 |
+| p_babble_empty__default__off__s0 | NVIDIA L40S | False | 60 | 0.33 | 0.329 | 0.459 | 0.573 | 0.0 | 0.329 |  | 23.08 |
+| p_babble_empty__default__off__s1 | NVIDIA L40S | False | 60 | 0.334 | 0.33 | 0.388 | 0.392 | 0.0 | 0.33 |  | 23.06 |
+| p_babble_empty__kiosk__off__s0 | NVIDIA L40S | False | 60 | 0.335 | 0.324 | 0.337 | 0.339 | 0.0 | 0.324 |  | 23.09 |
+| p_babble_empty__kiosk__off__s1 | NVIDIA L40S | False | 60 | 0.805 | 0.33 | 1.014 | 1.377 | 6.8 | 0.329 | 1.108 | 23.11 |
+| p_help_sign__default__off__s0 | NVIDIA L40S | False | 45 | 0.964 | 0.345 | 0.814 | 1.173 | 4.5 | 0.345 | 1.159 | 23.06 |
+| p_help_sign__default__off__s1 | NVIDIA L40S | False | 45 | 0.341 | 0.333 | 0.342 | 0.347 | 0.0 | 0.333 |  | 22.85 |
+| p_help_sign__kiosk__off__s0 | NVIDIA L40S | False | 45 | 1.119 | 0.333 | 0.619 | 1.266 | 4.5 | 0.332 | 1.219 | 23.04 |
+| p_help_sign__kiosk__off__s1 | NVIDIA L40S | False | 45 | 0.322 | 0.33 | 0.815 | 1.236 | 2.3 | 0.329 | 0.992 | 23.3 |
+| p_silent_person__default__off__s0 | NVIDIA L40S | False | 60 | 0.976 | 0.326 | 0.394 | 1.175 | 3.4 | 0.326 | 1.167 | 23.12 |
+| p_silent_person__default__off__s1 | NVIDIA L40S | False | 60 | 1.018 | 0.329 | 0.34 | 1.198 | 3.4 | 0.329 | 1.113 | 23.11 |
+| p_silent_person__kiosk__off__s0 | NVIDIA L40S | False | 60 | 1.122 | 0.33 | 0.722 | 1.163 | 1.7 | 0.33 | 0.942 | 23.09 |
+| p_silent_person__kiosk__off__s1 | NVIDIA L40S | False | 60 | 0.337 | 0.331 | 0.351 | 0.37 | 0.0 | 0.331 |  | 23.06 |
+| q2_turns_1__default__off__s0 | NVIDIA L40S | False | 45 | 0.442 | 1.115 | 1.248 | 1.306 | 61.4 | 0.33 | 1.157 | 23.48 |
+| q2_turns_1__default__off__s1 | NVIDIA L40S | False | 45 | 1.04 | 0.332 | 1.192 | 1.285 | 36.4 | 0.324 | 1.126 | 23.54 |
+| q2_turns_1_snr0__default__off__s0 | NVIDIA L40S | False | 45 | 0.326 | 1.136 | 1.265 | 1.347 | 72.7 | 0.327 | 1.151 | 23.54 |
+| q2_turns_1_snr0__default__off__s1 | NVIDIA L40S | False | 45 | 0.328 | 0.33 | 1.212 | 1.312 | 29.5 | 0.328 | 1.152 | 23.34 |
+| q2_turns_1_snr10__default__off__s0 | NVIDIA L40S | False | 45 | 0.319 | 0.945 | 1.207 | 1.29 | 47.7 | 0.329 | 1.143 | 23.51 |
+| q2_turns_1_snr10__default__off__s1 | NVIDIA L40S | False | 45 | 0.324 | 1.078 | 1.245 | 1.267 | 56.8 | 0.326 | 1.145 | 23.57 |
+| q2_turns_2__default__off__s0 | NVIDIA L40S | False | 44 | 1.002 | 1.145 | 1.27 | 1.317 | 79.1 | 0.33 | 1.149 | 23.53 |
+| q2_turns_2__default__off__s1 | NVIDIA L40S | False | 44 | 1.032 | 1.114 | 1.299 | 1.476 | 55.8 | 0.342 | 1.183 | 23.48 |
+| q2_turns_2_snr0__default__off__s0 | NVIDIA L40S | False | 44 | 0.331 | 0.33 | 1.213 | 1.254 | 27.9 | 0.326 | 1.142 | 23.43 |
+| q2_turns_2_snr0__default__off__s1 | NVIDIA L40S | False | 44 | 0.323 | 0.342 | 0.354 | 0.357 | 0.0 | 0.342 |  | 22.88 |
+| q2_turns_2_snr10__default__off__s0 | NVIDIA L40S | False | 44 | 0.34 | 1.063 | 1.274 | 1.286 | 58.1 | 0.335 | 1.128 | 23.48 |
+| q2_turns_2_snr10__default__off__s1 | NVIDIA L40S | False | 44 | 0.313 | 1.06 | 1.211 | 1.268 | 51.2 | 0.323 | 1.143 | 23.5 |
+| q2_turns_3__kiosk__off__s0 | NVIDIA L40S | False | 48 | 0.331 | 0.334 | 1.239 | 1.252 | 36.2 | 0.325 | 1.124 | 23.54 |
+| q2_turns_3__kiosk__off__s1 | NVIDIA L40S | False | 48 | 1.042 | 1.138 | 1.29 | 1.411 | 70.2 | 0.328 | 1.15 | 23.51 |
+| q2_turns_4__default__off__s0 | NVIDIA L40S | False | 44 | 0.967 | 0.338 | 1.284 | 1.343 | 34.9 | 0.333 | 1.179 | 23.39 |
+| q2_turns_4__default__off__s1 | NVIDIA L40S | False | 44 | 1.027 | 0.334 | 1.255 | 1.341 | 30.2 | 0.325 | 1.132 | 23.34 |
+| v_cats__default__off__s0 | NVIDIA L40S | False | 17 | 0.541 | 1.168 | 1.284 | 1.315 | 81.2 | 0.325 | 1.175 | 23.17 |
+| v_cats__default__off__s1 | NVIDIA L40S | False | 17 | 1.068 | 1.182 | 1.516 | 1.561 | 87.5 | 0.334 | 1.187 | 23.05 |
+| v_color__default__off__s0 | NVIDIA L40S | False | 15 | 1.053 | 0.354 | 1.292 | 1.32 | 28.6 | 0.347 | 1.236 | 23.18 |
+| v_color__default__off__s1 | NVIDIA L40S | False | 15 | 0.965 | 0.333 | 1.161 | 1.206 | 14.3 | 0.328 | 0.947 | 23.1 |
+| v_count__default__off__s0 | NVIDIA L40S | False | 15 | 1.119 | 0.347 | 1.339 | 1.482 | 35.7 | 0.34 | 1.223 | 23.17 |
+| v_count__default__off__s1 | NVIDIA L40S | False | 15 | 1.173 | 0.627 | 1.172 | 1.24 | 28.6 | 0.34 | 1.097 | 23.09 |
+| v_digits__default__off__s0 | NVIDIA L40S | False | 15 | 0.982 | 0.537 | 1.185 | 1.191 | 35.7 | 0.327 | 1.129 | 23.16 |
+| v_digits__default__off__s1 | NVIDIA L40S | False | 15 | 0.982 | 0.815 | 1.264 | 1.349 | 42.9 | 0.328 | 1.107 | 23.1 |
+| v_empty_hand__default__off__s0 | NVIDIA L40S | False | 15 | 1.115 | 0.737 | 1.208 | 1.213 | 35.7 | 0.323 | 1.111 | 23.11 |
+| v_empty_hand__default__off__s1 | NVIDIA L40S | False | 15 | 0.952 | 0.337 | 1.295 | 1.296 | 21.4 | 0.327 | 1.232 | 23.12 |
+| v_shape__default__off__s0 | NVIDIA L40S | False | 16 | 1.014 | 0.352 | 1.264 | 1.3 | 33.3 | 0.327 | 1.139 | 23.19 |
+| v_shape__default__off__s1 | NVIDIA L40S | False | 16 | 1.087 | 0.358 | 1.247 | 1.254 | 33.3 | 0.337 | 1.201 | 23.1 |
+| v_swap__default__off__s0 | NVIDIA L40S | False | 27 | 0.973 | 0.329 | 1.157 | 1.183 | 19.2 | 0.324 | 1.074 | 23.26 |
+| v_swap__default__off__s1 | NVIDIA L40S | False | 27 | 1.059 | 0.335 | 1.199 | 1.228 | 23.1 | 0.327 | 1.105 | 23.25 |
+| v_text__default__off__s0 | NVIDIA L40S | False | 15 | 0.973 | 0.871 | 1.189 | 1.208 | 35.7 | 0.325 | 1.16 | 23.19 |
+| v_text__default__off__s1 | NVIDIA L40S | False | 15 | 1.161 | 0.333 | 1.256 | 1.459 | 14.3 | 0.325 | 0.973 | 23.08 |
+
+## Speech (Whisper vs the model's own text)
+
+Turns transcribed: 0. Median WER: None. Mean WER: None. Turns with CJK in text: 0; in audio transcript: 0.

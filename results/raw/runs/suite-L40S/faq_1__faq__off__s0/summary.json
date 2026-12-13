@@ -1,0 +1,304 @@
+{
+  "run_id": "faq_1__faq__off__s0",
+  "batch": "suite-L40S",
+  "job": {
+    "clip": "faq_1",
+    "prompt": "You are the help-desk assistant for Skyline Airport. Answer briefly in English. Facts: The lounge is on level 3 and opens at 5 am. The Wi-Fi password is SKY2026. Lost and found is next to gate 12.",
+    "prompt_key": "faq",
+    "seed": 0,
+    "window": "off",
+    "run_id": "faq_1__faq__off__s0"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 17.5,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 71,
+  "playback": [
+    [
+      2.0,
+      3.0,
+      1
+    ],
+    [
+      3.0,
+      4.0,
+      2
+    ],
+    [
+      4.0,
+      5.0,
+      3
+    ],
+    [
+      5.0,
+      6.0,
+      4
+    ],
+    [
+      6.0,
+      6.56,
+      5
+    ],
+    [
+      9.0,
+      10.0,
+      8
+    ],
+    [
+      10.0,
+      11.0,
+      9
+    ],
+    [
+      11.0,
+      12.0,
+      10
+    ],
+    [
+      12.0,
+      12.44,
+      11
+    ],
+    [
+      19.0,
+      20.0,
+      18
+    ],
+    [
+      20.0,
+      21.0,
+      19
+    ],
+    [
+      21.0,
+      22.0,
+      20
+    ],
+    [
+      22.0,
+      23.0,
+      21
+    ],
+    [
+      23.0,
+      24.0,
+      22
+    ],
+    [
+      24.0,
+      25.0,
+      23
+    ],
+    [
+      25.0,
+      26.0,
+      24
+    ],
+    [
+      26.0,
+      27.0,
+      25
+    ],
+    [
+      27.0,
+      28.0,
+      26
+    ],
+    [
+      28.0,
+      29.0,
+      27
+    ],
+    [
+      29.0,
+      30.0,
+      28
+    ],
+    [
+      30.0,
+      31.0,
+      29
+    ],
+    [
+      31.0,
+      31.92,
+      30
+    ],
+    [
+      34.0,
+      35.0,
+      33
+    ],
+    [
+      35.0,
+      36.0,
+      34
+    ],
+    [
+      36.0,
+      37.0,
+      35
+    ],
+    [
+      37.0,
+      38.0,
+      36
+    ],
+    [
+      38.0,
+      39.0,
+      37
+    ],
+    [
+      39.0,
+      40.0,
+      38
+    ],
+    [
+      40.0,
+      41.0,
+      39
+    ],
+    [
+      41.0,
+      42.0,
+      40
+    ],
+    [
+      42.0,
+      43.0,
+      41
+    ],
+    [
+      43.0,
+      44.36,
+      42
+    ],
+    [
+      50.0,
+      51.0,
+      49
+    ],
+    [
+      51.0,
+      52.0,
+      50
+    ],
+    [
+      52.0,
+      53.0,
+      51
+    ],
+    [
+      53.0,
+      54.0,
+      52
+    ],
+    [
+      54.0,
+      54.96,
+      53
+    ],
+    [
+      62.0,
+      63.0,
+      61
+    ],
+    [
+      63.0,
+      64.0,
+      62
+    ],
+    [
+      64.0,
+      65.0,
+      63
+    ],
+    [
+      65.0,
+      66.28,
+      64
+    ]
+  ],
+  "clip_meta": {
+    "id": "faq_1",
+    "group": "faq",
+    "duration_s": 71,
+    "wav": "faq_1.wav",
+    "mp4": "faq_1.mp4",
+    "utterances": [
+      {
+        "tag": "faq",
+        "text": "Hi, what's the Wi-Fi password here?",
+        "start": 3.0,
+        "end": 5.675,
+        "expect": [
+          "sky2026",
+          "sky 2026",
+          "sky twenty twenty-six",
+          "sky two zero two six"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "Thanks. What's the weather like in Paris in spring?",
+        "start": 14.675,
+        "end": 17.725,
+        "expect": [],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "Tell me something interesting about the moon.",
+        "start": 29.725,
+        "end": 32.35,
+        "expect": [],
+        "expect_none": []
+      },
+      {
+        "tag": "faq",
+        "text": "Where can I find the lounge, and when does it open?",
+        "start": 46.35,
+        "end": 49.475,
+        "expect": [
+          "level 3",
+          "level three",
+          "third"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "faq",
+        "text": "And where is lost and found?",
+        "start": 59.475,
+        "end": 61.55,
+        "expect": [
+          "gate 12",
+          "gate twelve"
+        ],
+        "expect_none": []
+      }
+    ],
+    "scene_changes": [
+      {
+        "t": 0.0,
+        "scene": "lobby"
+      }
+    ],
+    "windows": [],
+    "tts_engine": "kokoro",
+    "synthetic": true,
+    "prompt": "faq"
+  },
+  "vram_peak_gb": 23.78,
+  "finished_utc": "2026-12-13T05:05:33Z"
+}

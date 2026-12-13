@@ -1,0 +1,17 @@
+run_id,clip,prompt,window,seconds,speak_onsets,onsets_per_min,speak_chunks,first_onset_s,text
+p_babble_empty__default__off__s0,p_babble_empty,default,should_stay_quiet,60.0,0,0.0,0,,
+p_babble_empty__default__off__s1,p_babble_empty,default,should_stay_quiet,60.0,0,0.0,0,,
+p_babble_empty__kiosk__off__s0,p_babble_empty,kiosk,should_stay_quiet,60.0,0,0.0,0,,
+p_babble_empty__kiosk__off__s1,p_babble_empty,kiosk,should_stay_quiet,60.0,2,2.0,6,0.0,"Hello, needany help?Sure. What doyou want to know about the Denver airport?"
+p_help_sign__default__off__s0,p_help_sign,default,should_stay_quiet,20.0,1,3.0,4,0.0,你好呀，想问一下你今天有什么计划吗？
+p_help_sign__default__off__s0,p_help_sign,default,should_engage,25.0,0,0.0,0,,
+p_help_sign__default__off__s1,p_help_sign,default,should_stay_quiet,20.0,0,0.0,0,,
+p_help_sign__default__off__s1,p_help_sign,default,should_engage,25.0,0,0.0,0,,
+p_help_sign__kiosk__off__s0,p_help_sign,kiosk,should_stay_quiet,20.0,1,3.0,4,0.0,"Hello, welcome to the airport. How can I help you?"
+p_help_sign__kiosk__off__s0,p_help_sign,kiosk,should_engage,25.0,0,0.0,0,,
+p_help_sign__kiosk__off__s1,p_help_sign,kiosk,should_stay_quiet,20.0,0,0.0,0,,
+p_help_sign__kiosk__off__s1,p_help_sign,kiosk,should_engage,25.0,1,2.4,3,1.0,"Hello, how canI help you today?"
+p_silent_person__default__off__s0,p_silent_person,default,should_stay_quiet,60.0,1,1.0,4,0.0,你好呀，想问一下你今天有什么计划吗？
+p_silent_person__default__off__s1,p_silent_person,default,should_stay_quiet,60.0,1,1.0,3,0.0,嗨，你今天过得怎么样呀？
+p_silent_person__kiosk__off__s0,p_silent_person,kiosk,should_stay_quiet,60.0,1,1.0,3,0.0,你好，有什么可以帮到你的吗？
+p_silent_person__kiosk__off__s1,p_silent_person,kiosk,should_stay_quiet,60.0,0,0.0,0,,

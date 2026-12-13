@@ -1,0 +1,84 @@
+{
+  "run_id": "v_text__default__off__s1",
+  "batch": "suite-L40S",
+  "job": {
+    "clip": "v_text",
+    "prompt": "Streaming Omni Conversation.",
+    "prompt_key": "default",
+    "seed": 1,
+    "window": "off",
+    "run_id": "v_text__default__off__s1"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 17.5,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 15,
+  "playback": [
+    [
+      1.0,
+      2.0,
+      0
+    ],
+    [
+      2.0,
+      2.44,
+      1
+    ],
+    [
+      7.0,
+      8.0,
+      6
+    ],
+    [
+      8.0,
+      9.0,
+      7
+    ],
+    [
+      9.0,
+      9.6,
+      8
+    ]
+  ],
+  "clip_meta": {
+    "id": "v_text",
+    "group": "vision",
+    "duration_s": 15,
+    "wav": "v_text.wav",
+    "mp4": "v_text.mp4",
+    "utterances": [
+      {
+        "tag": "vision",
+        "text": "What does the sign I'm holding say?",
+        "start": 4.0,
+        "end": 6.125,
+        "expect": [
+          "gate 42",
+          "gate forty-two",
+          "gate forty two"
+        ],
+        "expect_none": []
+      }
+    ],
+    "scene_changes": [
+      {
+        "t": 0.0,
+        "scene": "card_gate"
+      }
+    ],
+    "windows": [],
+    "tts_engine": "kokoro",
+    "synthetic": true,
+    "prompt": "default"
+  },
+  "vram_peak_gb": 23.08,
+  "finished_utc": "2026-12-13T04:56:36Z"
+}
