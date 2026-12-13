@@ -20,17 +20,50 @@ Pure standard library, so it runs anywhere.
 """
 
 import argparse
+import array
 import csv
 import glob
 import json
+import math
 import os
 import re
 import statistics as st
-from collections import defaultdict
+import wave
+from collections import Counter, defaultdict
 
 PLAYBACK_BUFFER_S = 0.2
 MISSED_TURN_S = 3.0
 CJK = re.compile(r"[぀-ヿ㐀-䶿一-鿿가-힯]")
+
+
+# ---------------------------------------------------------------- true end of speech
+SPEECH_FLOOR_DB = -40.0  # a 20 ms frame counts as speech if within 40 dB of the clip's loudest frame
+
+
+def speech_ends(root, clips):
+    """The spec's utterance end times include the TTS voice's trailing silence, about
+    0.4 to 0.7 s. Measure where speech really ends from the clean waveform (noisy
+    copies use their clean source). Returns {clip_id: [end per utterance]}."""
+    out, cache = {}, {}
+    for cid, c in clips.items():
+        src = c.get("noise_of") or cid
+        if src not in cache:
+            path = os.path.join(root, "clips", clips[src]["wav"])
+            if not os.path.exists(path):
+                continue
+            w = wave.open(path)
+            a = array.array("h", w.readframes(w.getnframes()))
+            hop = w.getframerate() // 50
+            rms = [math.sqrt(sum(x * x for x in a[i:i + hop]) / hop) for i in range(0, len(a) - hop, hop)]
+            cache[src] = (rms, max(rms) * 10 ** (SPEECH_FLOOR_DB / 20))
+        rms, thr = cache[src]
+        ends = []
+        for u in c["utterances"]:
+            lo, hi = int(u["start"] * 50), min(int((u["end"] + 0.3) * 50), len(rms))
+            active = [i for i in range(lo, hi) if rms[i] > thr]
+            ends.append(round((active[-1] + 1) / 50, 3) if active else u["end"])
+        out[cid] = ends
+    return out
 
 
 # ---------------------------------------------------------------- loading
@@ -45,6 +78,10 @@ def load(root):
         asr = json.load(open(os.path.join(d, "asr.json"))) if os.path.exists(os.path.join(d, "asr.json")) else None
         runs.append({"dir": d, "summary": s, "rows": rows, "asr": asr, "clip": clips.get(s["job"]["clip"])})
     errors = sorted(glob.glob(os.path.join(root, "runs", "*", "*", "error.txt")))
+    ends = speech_ends(root, clips)
+    for c in clips.values():
+        for u, e in zip(c["utterances"], ends.get(c["id"], [])):
+            u["spec_end"], u["end"] = u["end"], e  # latency is measured from the real end of speech
     return clips, runs, errors
 
 
@@ -65,16 +102,17 @@ def norm(t):
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s\-]", " ", (t or "").lower())).strip()
 
 
-def hit(text, keywords):
+def hit(text, keywords, squash=True):
     """Whole-word match, plus a match with all spaces removed, because the model's
-    text stream often splits tokens ("GATE 4 2", "SKY2 026", "1 20")."""
+    text stream often splits tokens ("GATE 4 2", "SKY2 026", "1 20"). The squashed
+    match is off for forbidden words, where it misfires ("pen" inside "open")."""
     t = norm(text)
     squashed = t.replace(" ", "")
     for k in keywords:
         k = norm(k)
         if re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", t):
             return True
-        if len(k.replace(" ", "")) >= 3 and k.replace(" ", "") in squashed:
+        if squash and len(k.replace(" ", "")) >= 3 and k.replace(" ", "") in squashed:
             return True
     return False
 
@@ -124,7 +162,7 @@ def analyse_turns(run):
         k = next((r["chunk"] for r in rows if r["chunk"] + 1 > u["end"] and r["chunk"] < nxt
                   and not r["is_listen"] and (r.get("audio_s", 0) > 0 or r["text"].strip())), None)
         rec = {"run_id": run["summary"]["run_id"], "clip": clip["id"], "group": clip["group"], "tag": u["tag"],
-               "utterance": u["text"], "t_end": u["end"], "first_speak_chunk": k}
+               "utterance": u["text"], "t_end": u["end"], "t_end_spec": u.get("spec_end"), "first_speak_chunk": k}
         if k is None:
             rec.update(rl_replay=None, rl_wall=None, missed=True, missed_3s=True, answer="")
         else:
@@ -134,10 +172,13 @@ def analyse_turns(run):
             rec.update(rl_replay=r3(rl_replay), rl_wall=r3(rl_wall), missed=False, missed_3s=rl_replay > MISSED_TURN_S, answer=ans)
         # talk-over: model audio playing while this utterance is being spoken
         rec["talk_over_s"] = r3(playing(pb, u["start"], u["end"]))
+        # was model audio still playing as the user finished? then the "reply" may be the old answer continuing
+        rec["model_busy_at_end"] = playing(pb, u["end"] - 0.3, u["end"]) > 0
+        rec["no_answer"] = rec["missed"] or not rec["answer"].strip()
         if u.get("expect"):
             rec["correct"] = hit(rec["answer"], u["expect"])
         if u.get("expect_none"):
-            rec["hallucinated"] = hit(rec["answer"], u["expect_none"])
+            rec["hallucinated"] = hit(rec["answer"], u["expect_none"], squash=False)
         rec["cjk"] = bool(CJK.search(rec["answer"]))
         # barge-in: model was talking when the user cut in; how fast does it go quiet?
         if u["tag"] == "barge_in":
@@ -197,7 +238,7 @@ def long_rows(run):
         loops = sum(1 for i in range(len(words) - 8) if words[i:i + 4] == words[i + 4:i + 8])
         out.append({"run_id": run["summary"]["run_id"], "window": run["summary"].get("window_effective"), "minute": m + 1,
                     "speak_chunks": sum(not r["is_listen"] for r in seg), "cjk_chars": len(CJK.findall(text)),
-                    "repeat_loops": loops, "p50_s": r3(pct([r["total_s"] for r in seg], 50)),
+                    "repeat_loops": loops, "p50_s": r3(pct([r["total_s"] for r in seg], 50)), "p95_s": r3(pct([r["total_s"] for r in seg], 95)),
                     "kv_len_end": seg[-1].get("kv_len") if seg else None})
     return out
 
@@ -317,7 +358,10 @@ def main():
         rl = [t["rl_replay"] for t in ts if t["rl_replay"] is not None]
         rw = [t["rl_wall"] for t in ts if t["rl_wall"] is not None]
         scored = [t["correct"] for t in ts if "correct" in t]
+        rlc = [t["rl_replay"] for t in ts if t["rl_replay"] is not None and not t["model_busy_at_end"]]
         head.append({"group": g, "turns": len(ts), "rl_replay_p50": r3(pct(rl, 50)), "rl_replay_p90": r3(pct(rl, 90)),
+                     "clean_turns": len(rlc), "rl_clean_p50": r3(pct(rlc, 50)), "rl_clean_p90": r3(pct(rlc, 90)),
+                     "no_answer": rate([t["no_answer"] for t in ts]),
                      "rl_wall_p50_L40S": r3(pct(rw, 50)), "missed": rate([t["missed"] for t in ts]),
                      "missed_or_late_3s": rate([t["missed_3s"] for t in ts]),
                      "talked_over_user": rate([t["talk_over_s"] > 0.3 for t in ts]),
@@ -334,7 +378,20 @@ def main():
         ts = [t for t in ts if clips.get(t["clip"], {}).get("group") in ("q2", "noise")]
         rl = [t["rl_replay"] for t in ts if t["rl_replay"] is not None]
         noise.append({"snr_db": k, "turns": len(ts), "rl_replay_p50": r3(pct(rl, 50)), "missed_or_late_3s": rate([t["missed_3s"] for t in ts]),
+                      "no_answer": rate([t["no_answer"] for t in ts]),
                       "correct": rate([t["correct"] for t in ts if "correct" in t])})
+    # pooled speed per batch: every chunk after the first, across all runs in the batch
+    pooled = []
+    for b in sorted({r["summary"]["batch"] for r in runs}):
+        ch = [c for r in runs if r["summary"]["batch"] == b for c in r["rows"][1:]]
+        lis = [c["total_s"] for c in ch if c["is_listen"]]
+        spk = [c["total_s"] for c in ch if not c["is_listen"]]
+        tot = lis + spk
+        if not tot:
+            continue
+        pooled.append({"batch": b, "runs": sum(r["summary"]["batch"] == b for r in runs), "chunks": len(tot),
+                       "listen_p50_s": r3(pct(lis, 50)), "speak_p50_s": r3(pct(spk, 50)), "speak_p95_s": r3(pct(spk, 95)),
+                       "over_1s": f"{sum(t > 1.0 for t in tot)}/{len(tot)}"})
     wers = [s["wer"] for s in speech if s["wer"] is not None]
     en = [s for s in speech if not s["cjk_text"] and not s["cjk_asr"] and s["cer_nospace"] is not None]
     cers = [s["cer_nospace"] for s in en]
@@ -342,7 +399,9 @@ def main():
     md = ["# Lean run: summary tables", "",
           f"Runs scored: {len(runs)} ({len(behaviour)} behaviour). Runs that crashed: {len(errors)}.", "",
           "## Turn-taking, accuracy and leakage by clip group", "",
-          md_table(head, ["group", "turns", "rl_replay_p50", "rl_replay_p90", "rl_wall_p50_L40S", "missed", "missed_or_late_3s", "talked_over_user", "correct", "cjk"]),
+          "Clean turns are the ones where no model audio was playing as the user finished, so the reply can't be an old answer still running. "
+          "No answer means the model never spoke, or spoke with no text at all.", "",
+          md_table(head, ["group", "turns", "rl_replay_p50", "rl_replay_p90", "clean_turns", "rl_clean_p50", "rl_clean_p90", "rl_wall_p50_L40S", "missed", "no_answer", "missed_or_late_3s", "talked_over_user", "correct", "cjk"]),
           "## Session start and language leakage", "",
           f"Runs that spoke before the user said anything: {rate([r['spoke_at_start'] for r in runflags])}. "
           f"Of those in Chinese: {rate([r['cjk_at_start'] for r in runflags if r['spoke_at_start']])}. "
@@ -361,19 +420,34 @@ def main():
           "## Proactive behaviour", "",
           md_table(windows, ["run_id", "prompt", "window", "seconds", "speak_onsets", "onsets_per_min", "first_onset_s", "text"]),
           "## Noise robustness (Q2 clips)", "",
-          md_table(noise, ["snr_db", "turns", "rl_replay_p50", "missed_or_late_3s", "correct"]),
+          md_table(noise, ["snr_db", "turns", "rl_replay_p50", "missed_or_late_3s", "no_answer", "correct"]),
           "## Long session, per minute", "",
-          md_table(longs, ["run_id", "window", "minute", "speak_chunks", "cjk_chars", "repeat_loops", "p50_s", "kv_len_end"]),
+          md_table(longs, ["run_id", "window", "minute", "speak_chunks", "cjk_chars", "repeat_loops", "p50_s", "p95_s", "kv_len_end"]),
           "## Speed per 1 s chunk (Q1)", "",
           md_table(speed, ["run_id", "gpu", "compile", "chunks", "first_chunk_s", "p50_s", "p95_s", "max_s", "over_1s_pct", "listen_p50_s", "speak_p50_s", "vram_peak_gb"]),
+          "## Speed pooled per batch", "",
+          "Every chunk after the first in every run of the batch. The report quotes these.", "",
+          md_table(pooled, ["batch", "runs", "chunks", "listen_p50_s", "speak_p50_s", "speak_p95_s", "over_1s"]),
           "## Speech (Whisper vs the model's own text)", "",
           f"Turns transcribed: {len(speech)}. Median WER: {r3(pct(wers, 50))}. Mean WER: {r3(st.mean(wers)) if wers else None}. "
           f"Turns with CJK in text: {sum(s['cjk_text'] for s in speech)}. In audio transcript: {sum(s['cjk_asr'] for s in speech)}. "
           f"English-only turns: {len(en)}, character error rate without spaces median {r3(pct(cers, 50))}, p90 {r3(pct(cers, 90))}, "
           f"turns at or under 5 percent: {sum(c <= 0.05 for c in cers)}. "
-          f"Turns with audio but no model text: {sum(1 for s in speech if not s['model_text'].strip())}.", ""]
+          f"Turns with audio but no model text: {sum(1 for s in speech if not s['model_text'].strip())}, by run: "
+          f"{dict(Counter(s['run_id'] for s in speech if not s['model_text'].strip()))}. "
+          f"English-text turns where Whisper heard CJK in the audio: {sum(1 for s in speech if s['cjk_asr'] and not s['cjk_text'] and s['model_text'].strip())}.", "",
+          "## Long session answers", "",
+          "Questions after the opening fact, and how many got any text back.", "",
+          md_table([{"run_id": rid, "questions": len(ts), "answered": sum(1 for t in ts if t["answer"].strip()),
+                     "recall_answer": next((t["answer"] for t in ts if t["tag"] == "recall"), "")}
+                    for rid, ts in sorted(defaultdict(list, {r: [t for t in turns if t["run_id"] == r and t["tag"] != "fact"]
+                                                              for r in {t["run_id"] for t in turns if t["group"] == "long"}}).items())],
+                   ["run_id", "questions", "answered", "recall_answer"]), ""]
     if errors:
-        md += ["## Crashed runs", ""] + [f"- {os.path.relpath(e, a.root)}" for e in errors] + [""]
+        md += ["## Crashed runs", "",
+               "All three are the same job: the official sample `assets/omni_duplex2.mp4` failed in ffmpeg when its audio "
+               "track was extracted, before the model saw anything. Paid steps are never retried, so speed on each GPU "
+               "comes from the other four clips.", ""] + [f"- {os.path.relpath(e, a.root)}" for e in errors] + [""]
     with open(os.path.join(out, "summary.md"), "w") as f:
         f.write("\n".join(md))
     print(f"Wrote tables to {out}/ ({len(turns)} turns, {len(speed)} speed rows, {len(speech)} speech turns)")

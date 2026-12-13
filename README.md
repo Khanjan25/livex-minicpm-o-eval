@@ -1,21 +1,64 @@
 # Evaluating MiniCPM-o 4.5 for LiveX real-time avatars
 
-Take-home evaluation: is MiniCPM-o 4.5 (open-source, full-duplex vision + audio + speech) a good fit for real-time conversational avatars that can see the user?
+LiveX wants avatars that see the person they're talking to. MiniCPM-o 4.5 is an open 9B model that hears, sees and talks at the same time. I ran it on Modal GPUs against 26 synthetic clips, and ran a cascaded pipeline on the same clips for comparison, measuring what an avatar user would feel. That means how long they wait, whether it talks over them, whether it sees what they hold up, and how long a session lasts.
 
-**Status (2026-12-09):** research and plan done; no experiments run yet.
+**Verdict.** Not as the core of the avatar today. MiniCPM-o saw well, getting all 18 vision answers right, but on an A100 a user waits a median 1.95 seconds from the end of their question to the start of its reply. A plain cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro, run on the same A100 and the same clips, replied in 1.16 seconds with every scored answer right. Out of the box MiniCPM-o also greets most users in Chinese, keeps talking through interruptions, and breaks down from minute 2.5 with default settings. Its real advantages are crowd noise, where the cascade never answered, and speaking first. So build on a cascade and keep MiniCPM-o on watch.
 
-| File | What |
+The full report is [report/2026-12-13-report-draft.md](report/2026-12-13-report-draft.md).
+
+## Headline results
+
+| What I tested | MiniCPM-o 4.5 | Cascade |
+|---|---|---|
+| Median wait for a reply, A100 | 1.95 s | 1.16 s |
+| Scored answers right, clean audio | 38 of 44 | 22 of 22 |
+| Vision answers right, 9 questions | 18 of 18, run twice | 9 of 9 |
+| Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12 |
+| Stops when interrupted, no client help | 1 of 6 runs, 6 s late | not tested |
+| Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 8 with an English reference voice | can't speak first |
+| Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
+| Conversations per GPU in real time | 1 | not tested |
+
+MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s on an H100 and 1.17 s on an L40S, so the L40S can't keep up. All GPU runs together cost about $6.40 of Modal credit.
+
+![Cascade vs MiniCPM-o](report/figures/2026-12-13-cascade-vs-minicpm.png)
+
+![Compute per chunk](report/figures/2026-12-13-compute-per-chunk.png)
+
+## What's in the repo
+
+| Path | What |
 |---|---|
-| [docs/2026-12-09-research-summary.md](docs/2026-12-09-research-summary.md) | What the model is, how full-duplex and proactive modes work, published numbers and how they were measured, known issues, license, what matters for an avatar |
-| [docs/2026-12-09-test-plan.md](docs/2026-12-09-test-plan.md) | Questions, metrics, inputs, hardware, cost, repo layout, report outline, schedule |
-| [docs/2026-12-09-open-questions.md](docs/2026-12-09-open-questions.md) | Decisions pending, with recommendations |
-| [modal/2026-12-09-modal-setup.py](modal/2026-12-09-modal-setup.py) | Modal image (Python 3.10, transformers 4.51.0), weight download to a Volume, smoke test. **Draft, not run.** |
+| `report/` | The report and its three charts |
+| `modal/2026-12-13-lean-run.py` | Builds the clips and replays them through the model chunk by chunk on Modal, with a budget guard |
+| `modal/2026-12-13-cascade-baseline.py` | The comparison: voice detection, Whisper, Qwen3-VL-8B and Kokoro TTS on the same clips |
+| `modal/2026-12-13-concurrency.py` | One, two and three conversations on one GPU |
+| `eval/2026-12-13-metrics.py` | Turns the raw per-chunk logs into the tables. Standard library only |
+| `eval/2026-12-13-charts.py` | Draws the report's charts |
+| `eval/2026-12-13-compare.py` | Scores the cascade against MiniCPM-o and summarises the concurrency runs |
+| `data/2026-12-13-clip-specs.json` | Every clip, its script and the answers I scored against |
+| `results/tables/` | Summary tables. The report quotes `summary.md` and `compare.md` |
+| `results/raw/` | Every clip, every per-chunk log, the model's audio and Whisper transcripts |
+| `docs/` | Research notes and the test plan from before the run, plus metric definitions in `2026-12-13-lean-run.md` |
 
-Reproduce (spends Modal credit):
+## Reproduce
+
+Scoring and charts run anywhere from the raw logs in this repo, with no GPU:
+
+```bash
+python eval/2026-12-13-metrics.py results/raw --out results/tables
+python eval/2026-12-13-charts.py results/raw results/tables report/figures
+python eval/2026-12-13-compare.py results/raw results/tables
+```
+
+The GPU runs spend Modal credit:
 
 ```bash
 pip install modal==1.7.0 && modal setup
-modal run modal/2026-12-09-modal-setup.py::download
-modal run modal/2026-12-09-modal-setup.py::smoke            # L40S
-modal run modal/2026-12-09-modal-setup.py::smoke --gpu H100
+modal run --detach modal/2026-12-13-lean-run.py::lean
+modal volume get minicpm-o-45-results / results/raw
+modal run modal/2026-12-13-cascade-baseline.py::main
+modal run modal/2026-12-13-concurrency.py::main
 ```
+
+Library versions and the exact model revision are recorded in every run's `summary.json`.

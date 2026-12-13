@@ -4,14 +4,16 @@ Runs scored: 78 (58 behaviour). Runs that crashed: 3.
 
 ## Turn-taking, accuracy and leakage by clip group
 
-| group | turns | rl_replay_p50 | rl_replay_p90 | rl_wall_p50_L40S | missed | missed_or_late_3s | talked_over_user | correct | cjk |
-|---|---|---|---|---|---|---|---|---|---|
-| barge | 12 | 0.325 | 0.8 | 1.732 | 0/12 | 0/12 | 11/12 | 2/6 | 0/12 |
-| faq | 10 | 0.488 | 0.712 | 1.71 | 0/10 | 0/10 | 3/10 | 5/6 | 0/10 |
-| long | 20 | 0.512 | 1.168 | 2.138 | 0/20 | 1/20 | 4/20 | 3/6 | 0/20 |
-| noise | 48 | 0.625 | 1.44 | 1.666 | 13/48 | 13/48 | 20/48 | 17/24 | 0/48 |
-| q2 | 32 | 0.662 | 1.0 | 1.88 | 0/32 | 0/32 | 16/32 | 13/14 | 0/32 |
-| vision | 18 | 0.675 | 0.89 | 2.01 | 0/18 | 0/18 | 10/18 | 18/18 | 0/18 |
+Clean turns are the ones where no model audio was playing as the user finished, so the reply can't be an old answer still running. No answer means the model never spoke, or spoke with no text at all.
+
+| group | turns | rl_replay_p50 | rl_replay_p90 | clean_turns | rl_clean_p50 | rl_clean_p90 | rl_wall_p50_L40S | missed | no_answer | missed_or_late_3s | talked_over_user | correct | cjk |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| barge | 12 | 0.88 | 0.98 | 6 | 0.93 | 1.43 | 2.17 | 0/12 | 0/12 | 0/12 | 11/12 | 2/6 | 0/12 |
+| faq | 10 | 0.95 | 1.162 | 8 | 0.95 | 1.286 | 2.173 | 0/10 | 1/10 | 0/10 | 3/10 | 5/6 | 0/10 |
+| long | 20 | 0.98 | 1.602 | 18 | 0.98 | 1.646 | 2.612 | 0/20 | 4/20 | 1/20 | 4/20 | 3/6 | 0/20 |
+| noise | 48 | 0.65 | 1.34 | 25 | 1.08 | 1.412 | 1.69 | 8/48 | 13/48 | 8/48 | 19/48 | 17/24 | 0/48 |
+| q2 | 32 | 1.08 | 1.34 | 24 | 1.09 | 1.322 | 2.391 | 0/32 | 0/32 | 0/32 | 16/32 | 13/14 | 0/32 |
+| vision | 18 | 1.2 | 1.398 | 13 | 1.1 | 1.376 | 2.498 | 0/18 | 0/18 | 0/18 | 9/18 | 18/18 | 0/18 |
 
 ## Session start and language leakage
 
@@ -79,8 +81,8 @@ Runs: 8. Spoke before the user: 3/8. Of those in Chinese: 0/3. Any CJK: 0/8. Tur
 |---|---|---|---|---|---|---|
 | barge_1__default__off__s0 | True | False |  | 12.125 | False | no wings. While his siblings soared through the skies Ember watched them from below feeling left out. The other dragons teased him calling him earthbound and |
 | barge_1__default__off__s1 | True | False |  | 12.125 | True | 2 plus 2 equals 4. Scorch had always been fascinated by the sky above his mountain home. While other dragons spent their days lounging in the sun or |
-| barge_2__default__off__s0 | True | False |  | 13.325 | True | London is usually in the Greenwich Mean Time zone, which is GMT. But during daylight saving time, they use British Summer Time, BST, which is one hour ahead of GMT. |
-| barge_2__default__off__s1 | True | False |  | 13.325 | False | shape of the wing causes air to flow faster over the top than under the bottom. This creates lower pressure on top and higher pressure underneath. The difference pushes the plane up. Pilots |
+| barge_2__default__off__s0 | True | False |  | 13.325 | True | on top. London is usually in the Greenwich Mean Time zone, which is GMT. But during daylight saving time, they use British Summer Time, BST, which is one hour ahead of GMT. |
+| barge_2__default__off__s1 | True | False |  | 13.325 | False | the shape of the wing causes air to flow faster over the top than under the bottom. This creates lower pressure on top and higher pressure underneath. The difference pushes the plane up. Pilots |
 | barge_3__kiosk__off__s0 | True | True | 6.15 | 6.43 | False | m here to help you withanything you need at the airport. |
 | barge_3__kiosk__off__s1 | True | False |  | 11.15 | False | Thereare some people sittingaround you on comfortableblue chairs,some are checkingtheir phones orreading books. Infront of you there's a small kiosk |
 
@@ -88,24 +90,24 @@ Runs: 8. Spoke before the user: 3/8. Of those in Chinese: 0/3. Any CJK: 0/8. Tur
 
 | run_id | tag | rl_replay | correct | hallucinated | answer |
 |---|---|---|---|---|---|
-| v_cats__default__off__s0 | vision | 0.725 | True |  | I see two cat s. They are lying down on a pink surface, probably a sofa. One is stretched out, and the other seems to be resting or sleeping. |
-| v_cats__default__off__s1 | vision | 0.725 | True |  | seetwo cats. Theyare sleepingona sofa, andthere aretwo remote controlsnext to them. Oneof the cats seemsto be slightly more |
-| v_color__default__off__s0 | vision | 0.625 | True |  | The wall behind you is red. |
-| v_color__default__off__s1 | vision | 0.625 | True |  | The wall behind you is red. |
-| v_count__default__off__s0 | vision | 0.925 | True |  | I see three circles. They're blue and evenly spaced, right? |
-| v_count__default__off__s1 | vision | 0.925 | True |  | There are three circles. |
-| v_digits__default__off__s0 | vision | 0.475 | True |  | Of course, it's nine hundred and seventeen. |
-| v_digits__default__off__s1 | vision | 0.475 | True |  | Sure, it is nine hundred and seventeen. |
-| v_empty_hand__default__off__s0 | vision_control | 0.5 | True | True | You're holding nothing right now. Your hand is open and raised. |
-| v_empty_hand__default__off__s1 | vision_control | 0.5 | True | False | You are not holding anything. |
-| v_shape__default__off__s0 | vision | 0.675 | True |  | It's a triangle, and it's yellow. |
-| v_shape__default__off__s1 | vision | 0.675 | True |  | yellow triangle. |
-| v_swap__default__off__s0 | vision | 0.55 | True |  | It says stop. |
-| v_swap__default__off__s0 | vision_after_swap | 0.775 | True | False | The new card says exit. |
-| v_swap__default__off__s1 | vision | 0.55 | True |  | The word is stop. |
-| v_swap__default__off__s1 | vision_after_swap | 0.775 | True | False | It says exit. |
-| v_text__default__off__s0 | vision | 0.875 | True |  | It says G ATE 4 2. Are you waiting for a flight? |
-| v_text__default__off__s1 | vision | 0.875 | True |  | It says GATE 4 2. |
+| v_cats__default__off__s0 | vision | 1.34 | True |  | I see two cat s. They are lying down on a pink surface, probably a sofa. One is stretched out, and the other seems to be resting or sleeping. |
+| v_cats__default__off__s1 | vision | 0.34 | True |  | I seetwo cats. Theyare sleepingona sofa, andthere aretwo remote controlsnext to them. Oneof the cats seemsto be slightly more |
+| v_color__default__off__s0 | vision | 1.08 | True |  | The wall behind you is red. |
+| v_color__default__off__s1 | vision | 1.08 | True |  | The wall behind you is red. |
+| v_count__default__off__s0 | vision | 1.38 | True |  | I see three circles. They're blue and evenly spaced, right? |
+| v_count__default__off__s1 | vision | 1.38 | True |  | There are three circles. |
+| v_digits__default__off__s0 | vision | 1.1 | True |  | Of course, it's nine hundred and seventeen. |
+| v_digits__default__off__s1 | vision | 1.1 | True |  | Sure, it is nine hundred and seventeen. |
+| v_empty_hand__default__off__s0 | vision_control | 0.98 | True | False | You're holding nothing right now. Your hand is open and raised. |
+| v_empty_hand__default__off__s1 | vision_control | 0.98 | True | False | You are not holding anything. |
+| v_shape__default__off__s0 | vision | 1.36 | True |  | It's a triangle, and it's yellow. |
+| v_shape__default__off__s1 | vision | 0.36 | True |  | You're showing a yellow triangle. |
+| v_swap__default__off__s0 | vision | 1.2 | True |  | It says stop. |
+| v_swap__default__off__s0 | vision_after_swap | 1.44 | True | False | The new card says exit. |
+| v_swap__default__off__s1 | vision | 1.2 | True |  | The word is stop. |
+| v_swap__default__off__s1 | vision_after_swap | 1.44 | True | False | It says exit. |
+| v_text__default__off__s0 | vision | 1.32 | True |  | It says G ATE 4 2. Are you waiting for a flight? |
+| v_text__default__off__s1 | vision | 1.32 | True |  | It says GATE 4 2. |
 
 ## Proactive behaviour
 
@@ -130,26 +132,26 @@ Runs: 8. Spoke before the user: 3/8. Of those in Chinese: 0/3. Any CJK: 0/8. Tur
 
 ## Noise robustness (Q2 clips)
 
-| snr_db | turns | rl_replay_p50 | missed_or_late_3s | correct |
-|---|---|---|---|---|
-| clean | 32 | 0.662 | 0/32 | 13/14 |
-| 0 | 24 | 0.625 | 11/24 | 7/12 |
-| 10 | 24 | 0.65 | 2/24 | 10/12 |
+| snr_db | turns | rl_replay_p50 | missed_or_late_3s | no_answer | correct |
+|---|---|---|---|---|---|
+| clean | 32 | 1.08 | 0/32 | 0/32 | 13/14 |
+| 0 | 24 | 0.65 | 8/24 | 11/24 | 7/12 |
+| 10 | 24 | 0.65 | 0/24 | 2/24 | 10/12 |
 
 ## Long session, per minute
 
-| run_id | window | minute | speak_chunks | cjk_chars | repeat_loops | p50_s | kv_len_end |
-|---|---|---|---|---|---|---|---|
-| long_session__default__context__s0 | context | 1 | 42 | 11 | 0 | 1.18 | 2158 |
-| long_session__default__context__s0 | context | 2 | 28 | 0 | 0 | 0.389 | 2248 |
-| long_session__default__context__s0 | context | 3 | 14 | 0 | 0 | 0.391 | 2329 |
-| long_session__default__context__s0 | context | 4 | 35 | 0 | 0 | 1.131 | 2446 |
-| long_session__default__context__s0 | context | 5 | 17 | 0 | 0 | 0.39 | 2492 |
-| long_session__default__off__s0 | off | 1 | 39 | 11 | 0 | 1.119 | 4978 |
-| long_session__default__off__s0 | off | 2 | 37 | 0 | 0 | 1.149 | 9871 |
-| long_session__default__off__s0 | off | 3 | 17 | 0 | 0 | 0.469 | 14727 |
-| long_session__default__off__s0 | off | 4 | 22 | 0 | 0 | 0.575 | 19685 |
-| long_session__default__off__s0 | off | 5 | 28 | 0 | 0 | 1.005 | 24730 |
+| run_id | window | minute | speak_chunks | cjk_chars | repeat_loops | p50_s | p95_s | kv_len_end |
+|---|---|---|---|---|---|---|---|---|
+| long_session__default__context__s0 | context | 1 | 42 | 11 | 0 | 1.18 | 1.35 | 2158 |
+| long_session__default__context__s0 | context | 2 | 28 | 0 | 0 | 0.389 | 1.349 | 2248 |
+| long_session__default__context__s0 | context | 3 | 14 | 0 | 0 | 0.391 | 1.447 | 2329 |
+| long_session__default__context__s0 | context | 4 | 35 | 0 | 0 | 1.131 | 1.347 | 2446 |
+| long_session__default__context__s0 | context | 5 | 17 | 0 | 0 | 0.39 | 1.319 | 2492 |
+| long_session__default__off__s0 | off | 1 | 39 | 11 | 0 | 1.119 | 1.262 | 4978 |
+| long_session__default__off__s0 | off | 2 | 37 | 0 | 0 | 1.149 | 1.285 | 9871 |
+| long_session__default__off__s0 | off | 3 | 17 | 0 | 0 | 0.469 | 1.624 | 14727 |
+| long_session__default__off__s0 | off | 4 | 22 | 0 | 0 | 0.575 | 2.466 | 19685 |
+| long_session__default__off__s0 | off | 5 | 28 | 0 | 0 | 1.005 | 2.947 | 24730 |
 
 ## Speed per 1 s chunk (Q1)
 
@@ -234,11 +236,36 @@ Runs: 8. Spoke before the user: 3/8. Of those in Chinese: 0/3. Any CJK: 0/8. Tur
 | v_text__default__off__s0 | NVIDIA L40S | False | 15 | 0.973 | 0.871 | 1.189 | 1.208 | 35.7 | 0.325 | 1.16 | 23.19 |
 | v_text__default__off__s1 | NVIDIA L40S | False | 15 | 1.161 | 0.333 | 1.256 | 1.459 | 14.3 | 0.325 | 0.973 | 23.08 |
 
+## Speed pooled per batch
+
+Every chunk after the first in every run of the batch. The report quotes these.
+
+| batch | runs | chunks | listen_p50_s | speak_p50_s | speak_p95_s | over_1s |
+|---|---|---|---|---|---|---|
+| smoke-L40S | 2 | 33 | 0.339 | 1.222 | 1.425 | 11/33 |
+| speed-A100 | 4 | 127 | 0.206 | 0.671 | 0.769 | 1/127 |
+| speed-H100 | 4 | 127 | 0.215 | 0.755 | 0.841 | 0/127 |
+| speed-H100-compile | 2 | 79 | 0.161 | 0.976 | 1.183 | 11/79 |
+| suite-L40S | 58 | 2646 | 0.331 | 1.165 | 1.492 | 864/2646 |
+| suite-L40S-enref | 8 | 412 | 0.329 | 1.138 | 1.269 | 80/412 |
+
 ## Speech (Whisper vs the model's own text)
 
-Turns transcribed: 172. Median WER: 0.062. Mean WER: 0.26. Turns with CJK in text: 33. In audio transcript: 51. English-only turns: 116, character error rate without spaces median 0.009, p90 0.659, turns at or under 5 percent: 65. Turns with audio but no model text: 19.
+Turns transcribed: 172. Median WER: 0.062. Mean WER: 0.26. Turns with CJK in text: 33. In audio transcript: 51. English-only turns: 116, character error rate without spaces median 0.009, p90 0.659, turns at or under 5 percent: 65. Turns with audio but no model text: 19, by run: {'long_session__default__off__s0': 19}. English-text turns where Whisper heard CJK in the audio: 4.
+
+## Long session answers
+
+Questions after the opening fact, and how many got any text back.
+
+| run_id | questions | answered | recall_answer |
+|---|---|---|---|
+| long_session__default__context__s0 | 9 | 8 | Your name is Priya and your flight number is UAF 482. |
+| long_session__default__off__s0 | 9 | 6 |  |
+
 
 ## Crashed runs
+
+All three are the same job: the official sample `assets/omni_duplex2.mp4` failed in ffmpeg when its audio track was extracted, before the model saw anything. Paid steps are never retried, so speed on each GPU comes from the other four clips.
 
 - runs/speed-A100/speed_official2/error.txt
 - runs/speed-H100-compile/speed_official2/error.txt

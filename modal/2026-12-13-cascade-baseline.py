@@ -1,0 +1,258 @@
+"""Cascaded baseline on the same clips: VAD, then ASR, then a vision LLM, then TTS.
+
+This is the obvious alternative to a full-duplex model: Silero VAD decides when the
+user has finished, Whisper large-v3-turbo transcribes the turn, Qwen3-VL-8B answers
+from the transcript plus the latest camera frame, and Kokoro-82M speaks the first
+sentence while the rest is still being written. Everything runs on one A100 80GB in
+plain transformers, like the MiniCPM-o run, with no serving engine on either side.
+
+    modal run modal/2026-12-13-cascade-baseline.py::main --smoke   # one clip
+    modal run modal/2026-12-13-cascade-baseline.py::main           # all clips
+    modal run modal/2026-12-13-cascade-baseline.py::main --noise-only --vad-threshold 0.9
+
+Results are written locally to results/raw/runs/cascade-A100/<clip>/.
+
+Latency for one user turn, from the true end of speech:
+    endpoint_s   VAD end-of-turn event minus the true end of speech (streamed in 32 ms frames)
+    asr_s        Whisper on the turn's audio
+    llm_s        Qwen3-VL until the first full sentence (or 60 characters) is written
+    tts_s        Kokoro until the first audio of that sentence is ready
+    wall_s       sum of the above plus the same 0.2 s playback buffer used for MiniCPM-o
+
+Cost guard: one GPU function with a hard timeout. Worst case is the timeout times
+the A100 80GB price, well under the cap. Nothing is retried. No volumes are created.
+"""
+
+import json
+import os
+import re
+import time
+
+import modal
+
+APP_NAME = "livex-cascade-baseline"
+GPU = "A100-80GB"
+TIMEOUT_S = 75 * 60
+LLM_ID = "Qwen/Qwen3-VL-8B-Instruct"
+ASR_ID = "openai/whisper-large-v3-turbo"
+SR = 16000
+VAD_SILENCE_MS = 500
+PLAYBACK_BUFFER_S = 0.2
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CLIPS_LOCAL = os.path.join(HERE, "..", "results", "raw", "clips")
+OUT_LOCAL = os.path.join(HERE, "..", "results", "raw", "runs", "cascade-A100")
+
+CLIPS = [
+    "q2_turns_1", "q2_turns_2", "q2_turns_3", "q2_turns_4",
+    "v_text", "v_digits", "v_count", "v_shape", "v_color", "v_cats", "v_empty_hand", "v_swap",
+    "faq_1", "barge_1", "barge_2", "barge_3",
+    "q2_turns_1_snr10", "q2_turns_1_snr0", "q2_turns_2_snr10", "q2_turns_2_snr0", "q2_turns_4_snr10", "q2_turns_4_snr0",
+]
+
+# MiniCPM-o's default prompt ("Streaming Omni Conversation.") is specific to it, so the
+# cascade gets a plain equivalent. The kiosk and FAQ prompts are the same text.
+PROMPTS = {
+    "default": "You are a helpful assistant on a live video call. You can see the user through their camera. Answer briefly in spoken English.",
+    "kiosk": "You are a friendly airport help-desk assistant on a video kiosk. Greet people who approach or wave, answer briefly in English, and stay quiet when nobody needs you.",
+    "faq": "You are the help-desk assistant for Skyline Airport. Answer briefly in English. Facts: The lounge is on level 3 and opens at 5 am. The Wi-Fi password is SKY2026. Lost and found is next to gate 12.",
+}
+
+image = (
+    modal.Image.debian_slim(python_version="3.11")
+    .apt_install("ffmpeg", "espeak-ng", "libsndfile1")
+    .pip_install("torch==2.8.0", "torchaudio==2.8.0", "torchvision==0.23.0", index_url="https://download.pytorch.org/whl/cu128")
+    .pip_install(
+        "transformers==4.57.1",
+        "accelerate==1.12.0",
+        "huggingface_hub[hf_transfer]>=0.34,<1.0",
+        "kokoro==0.9.4",
+        "silero-vad==6.0.0",
+        "soundfile",
+        "pillow",
+        "numpy<2.3",
+    )
+    .run_commands(
+        "python -m spacy download en_core_web_sm || true",
+        "python -c \"from kokoro import KPipeline; p=KPipeline(lang_code='a'); p.load_voice('af_heart')\"",
+    )
+    .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "TOKENIZERS_PARALLELISM": "false"})
+    # weights baked into the image: the download happens at build time on CPU, not on GPU time
+    .run_commands(
+        f"python -c \"from huggingface_hub import snapshot_download as s; s('{LLM_ID}'); s('{ASR_ID}')\"",
+    )
+    .add_local_dir(CLIPS_LOCAL, "/clips")
+)
+
+app = modal.App(APP_NAME)
+
+
+def _frames(mp4):
+    import subprocess
+    import tempfile
+
+    from PIL import Image
+
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-vf", "fps=1", os.path.join(td, "f_%06d.jpg")], check=True)
+        return [Image.open(os.path.join(td, f)).convert("RGB") for f in sorted(os.listdir(td)) if f.endswith(".jpg")]
+
+
+def _vad_events(wav, vad_model, threshold=0.5):
+    """Stream the clip through Silero VAD in 32 ms frames, as a live client would.
+    Returns (kind, t) events, kind is 'start' or 'end'. 'end' fires after
+    VAD_SILENCE_MS of silence, so its time already includes that wait."""
+    import torch
+    from silero_vad import VADIterator
+
+    it = VADIterator(vad_model, threshold=threshold, sampling_rate=SR, min_silence_duration_ms=VAD_SILENCE_MS, speech_pad_ms=0)
+    n = 512
+    events = []
+    for i in range(0, len(wav) - n + 1, n):
+        ev = it(torch.from_numpy(wav[i:i + n]), return_seconds=False)
+        t_now = (i + n) / SR
+        if ev:
+            if "start" in ev:
+                events.append(("start", t_now))
+            if "end" in ev:
+                events.append(("end", t_now))
+    it.reset_states()
+    return events
+
+
+@app.function(image=image, gpu=GPU, timeout=TIMEOUT_S, cpu=4, memory=32 * 1024)
+def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5) -> dict:
+    import threading
+
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from kokoro import KPipeline
+    from silero_vad import load_silero_vad
+    from transformers import (AutoModelForImageTextToText, AutoModelForSpeechSeq2Seq, AutoProcessor,
+                              TextIteratorStreamer, pipeline)
+
+    t_load = time.time()
+    proc = AutoProcessor.from_pretrained(LLM_ID)
+    llm = AutoModelForImageTextToText.from_pretrained(LLM_ID, dtype=torch.bfloat16, device_map="cuda").eval()
+    asr_model = AutoModelForSpeechSeq2Seq.from_pretrained(ASR_ID, dtype=torch.float16).to("cuda")
+    asr_proc = AutoProcessor.from_pretrained(ASR_ID)
+    asr = pipeline("automatic-speech-recognition", model=asr_model, tokenizer=asr_proc.tokenizer,
+                   feature_extractor=asr_proc.feature_extractor, device="cuda", chunk_length_s=30)
+    tts = KPipeline(lang_code="a", device="cuda")
+    vad = load_silero_vad()
+    load_s = time.time() - t_load
+    manifest = {c["id"]: c for c in json.load(open("/clips/manifest.json"))["clips"]}
+
+    def sync():
+        torch.cuda.synchronize()
+
+    def transcribe(audio):
+        sync()
+        t = time.time()
+        txt = asr({"raw": audio, "sampling_rate": SR}, generate_kwargs={"language": "en", "task": "transcribe"})["text"].strip()
+        sync()
+        return txt, time.time() - t
+
+    def answer(history, system, frame):
+        """Stream an answer. Returns full text, time to first token, time to first sentence, first sentence."""
+        msgs = [{"role": "system", "content": [{"type": "text", "text": system}]}] + history[:-1]
+        last = history[-1]
+        msgs.append({"role": "user", "content": [{"type": "image", "image": frame}] + last["content"]})
+        inputs = proc.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt").to("cuda")
+        streamer = TextIteratorStreamer(proc.tokenizer, skip_prompt=True, skip_special_tokens=True)
+        sync()
+        t0 = time.time()
+        th = threading.Thread(target=llm.generate, kwargs=dict(**inputs, streamer=streamer, max_new_tokens=max_new_tokens, do_sample=False))
+        th.start()
+        text, t_first, t_sent, first_sent = "", None, None, None
+        for piece in streamer:
+            if t_first is None and piece:
+                t_first = time.time() - t0
+            text += piece
+            if t_sent is None:
+                m = re.search(r"^(.+?[.!?])(\s|$)", text.strip(), re.S)
+                if m or len(text.strip()) >= 60:
+                    t_sent = time.time() - t0
+                    first_sent = m.group(1) if m else text.strip()
+        th.join()
+        total = time.time() - t0
+        if t_sent is None:
+            t_sent, first_sent = total, text.strip()
+        return text.strip(), t_first, t_sent, first_sent, total
+
+    def speak_first(sentence):
+        sync()
+        t = time.time()
+        gen = tts(sentence or "Okay.", voice="af_heart")
+        _, _, audio = next(iter(gen))
+        sync()
+        return time.time() - t, len(audio) / 24000
+
+    # warm-up so the first real turn isn't charged for CUDA init and kernel loading
+    warm = np.zeros(SR * 2, dtype=np.float32)
+    from PIL import Image as _I
+    transcribe(warm)
+    answer([{"role": "user", "content": [{"type": "text", "text": "Say hello."}]}], PROMPTS["default"], _I.new("RGB", (448, 448)))
+    speak_first("Hello there.")
+
+    out = {"env": {"gpu": torch.cuda.get_device_name(0), "torch": torch.__version__, "llm": LLM_ID, "asr": ASR_ID,
+                   "tts": "hexgrad/Kokoro-82M", "vad": "silero-vad 6.0.0", "vad_silence_ms": VAD_SILENCE_MS, "vad_threshold": vad_threshold, "load_s": round(load_s, 1)},
+           "clips": {}}
+    for cid in clip_ids:
+        clip = manifest[cid]
+        wav, sr = sf.read(os.path.join("/clips", clip["wav"]), dtype="float32")
+        assert sr == SR, sr
+        frames = _frames(os.path.join("/clips", clip["mp4"]))
+        events = _vad_events(wav, vad, vad_threshold)
+        ends = [t for k, t in events if k == "end"]
+        starts = [t for k, t in events if k == "start"]
+        system = PROMPTS[clip.get("prompt", "default")]
+        history, turns, prev_ep = [], [], 0.0
+        utts = clip["utterances"]
+        for i, u in enumerate(utts):
+            nxt = utts[i + 1]["start"] if i + 1 < len(utts) else len(wav) / SR
+            # end-of-turn: first VAD end event after the user's real end (minus a little slack), before the next turn
+            ep = next((t for t in ends if t >= u["end"] - 0.2 and t < nxt + 1.0), None)
+            early = [t for t in ends if u["start"] < t < u["end"] - 0.2]  # endpoints fired mid-sentence
+            start_ev = next((t for t in starts if t >= u["start"] - 0.3), None)
+            rec = {"tag": u["tag"], "utterance": u["text"], "start": u["start"], "end": u["end"],
+                   "vad_start_delay_s": None if start_ev is None else round(start_ev - u["start"], 3),
+                   "early_endpoints": len(early)}
+            if ep is None:
+                rec.update(missed=True)
+                turns.append(rec)
+                continue
+            seg = wav[int(prev_ep * SR):int(ep * SR)]
+            prev_ep = ep
+            user_text, asr_s = transcribe(seg)
+            frame = frames[min(int(ep), len(frames) - 1)]
+            history.append({"role": "user", "content": [{"type": "text", "text": user_text or "(silence)"}]})
+            text, ttft, t_sent, first_sent, llm_total = answer(history, system, frame)
+            history.append({"role": "assistant", "content": [{"type": "text", "text": text}]})
+            tts_s, first_audio_s = speak_first(first_sent)
+            endpoint_s = ep - u["end"]
+            rec.update(missed=False, endpoint_s=round(endpoint_s, 3), asr_text=user_text, asr_s=round(asr_s, 3),
+                       llm_ttft_s=round(ttft or 0, 3), llm_first_sentence_s=round(t_sent, 3), llm_total_s=round(llm_total, 3),
+                       tts_first_s=round(tts_s, 3), first_audio_len_s=round(first_audio_s, 2),
+                       wall_s=round(endpoint_s + asr_s + t_sent + tts_s + PLAYBACK_BUFFER_S, 3),
+                       answer=text, expect=u.get("expect", []), expect_none=u.get("expect_none", []))
+            turns.append(rec)
+            print(cid, u["tag"], rec["wall_s"], "|", user_text, "->", text[:90])
+        out["clips"][cid] = {"prompt": clip.get("prompt", "default"), "group": clip["group"], "turns": turns,
+                             "vad_events": events, "vram_peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)}
+    # plain JSON types only: the local client has no torch to unpickle with
+    return json.loads(json.dumps(out, default=str))
+
+
+@app.local_entrypoint()
+def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5):
+    ids = ["q2_turns_1"] if smoke else [c for c in CLIPS if "snr" in c] if noise_only else CLIPS
+    t = time.time()
+    res = run.remote(ids, vad_threshold=vad_threshold)
+    res["env"]["wall_clock_s"] = round(time.time() - t, 1)
+    tag = "smoke" if smoke else "all" if not noise_only else f"noise_vad{int(vad_threshold * 100)}"
+    os.makedirs(OUT_LOCAL, exist_ok=True)
+    with open(os.path.join(OUT_LOCAL, f"{tag}.json"), "w") as f:
+        json.dump(res, f, indent=1, ensure_ascii=False)
+    print("wrote", os.path.join(OUT_LOCAL, f"{tag}.json"), "in", res["env"]["wall_clock_s"], "s")

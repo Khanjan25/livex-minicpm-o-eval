@@ -1,0 +1,80 @@
+clip,group,tag,missed,endpoint_s,asr_s,llm_ttft_s,llm_first_sentence_s,tts_first_s,wall_s,answer,asr_text,refused,correct,asr_wer,vad_start_delay_s,early_endpoints
+q2_turns_1,q2,turn,False,0.568,0.117,0.213,0.213,0.052,1.15,Tokyo.,"Hi there, what is the capital of Japan?",False,True,0.0,0.392,0
+q2_turns_1,q2,turn,False,0.6,0.096,0.243,0.244,0.089,1.229,120.,How many minutes are in 2 hours?,False,True,0.14285714285714285,0.408,0
+q2_turns_1,q2,turn,False,0.572,0.115,0.121,0.61,0.095,1.593,Try winding down with a warm drink and no screens an hour before bed.,Can you give me one quick tip for sleeping better?,False,,0.0,0.362,0
+q2_turns_1,q2,turn,False,0.564,0.083,0.164,0.246,0.087,1.18,You're welcome! Goodnight. 😊,"Thanks, that's all.",False,,0.0,0.418,0
+q2_turns_2,q2,turn,False,0.572,0.113,0.117,0.202,0.088,1.175,Mount Everest.,"Hello, what's the tallest mountain in the world?",False,True,0.0,0.392,0
+q2_turns_2,q2,turn,False,0.556,0.09,0.113,0.199,0.089,1.134,Pacific Ocean.,And which ocean is the largest?,False,True,0.0,0.4,0
+q2_turns_2,q2,turn,False,0.568,0.144,0.167,0.168,0.094,1.173,Max.,What's a good name for a golden retriever puppy?,False,,0.0,0.372,0
+q2_turns_2,q2,turn,False,0.572,0.09,0.16,0.241,0.052,1.155,You're welcome! 😊,"Great, thank you so much.",False,,0.0,0.376,0
+q2_turns_3,q2,turn,False,0.532,0.145,0.115,0.2,0.086,1.163,"Hi there! Yes, Chicago in December is usually quite cold—often in the 20s°F (-6°C) or lower. Bundle up with a warm coat, hat, gloves, and boots. Have a great trip!","Excuse me, I just landed. Is it usually cold in Chicago in December?",False,True,0.0,0.328,0
+q2_turns_3,q2,turn,False,0.548,0.113,0.122,0.205,0.05,1.117,"Hi there! For downtown Chicago in December, the train (like the ‘L’) is usually faster and more reliable than taxis—especially with winter weather. Taxis can be slow and pricey. Grab a train ticket or use the app!",Should I take a taxi or the train downtown?,False,,0.0,0.386,0
+q2_turns_3,q2,turn,False,0.568,0.101,0.119,0.21,0.056,1.134,"Hi there! From O’Hare to downtown, the train takes about 30–45 minutes, depending on the stop. The ‘L’ is fast and efficient—perfect for winter!",How long would the train take roughly?,False,,0.0,0.407,0
+q2_turns_3,q2,turn,False,0.56,0.064,0.171,0.292,0.088,1.204,You’re very welcome! Have a great trip—stay warm and enjoy Chicago! 😊,Ok thanks!,False,,0.5,0.349,0
+q2_turns_4,q2,turn,False,0.588,0.101,0.157,0.157,0.086,1.132,56,"Quick one, what is 7 times 8?",False,True,0.2857142857142857,0.296,0
+q2_turns_4,q2,turn,False,0.6,0.081,0.114,0.156,0.051,1.088,William Shakespeare,who wrote Romeo and Juliet.,False,True,0.0,0.352,0
+q2_turns_4,q2,turn,False,0.596,0.106,0.12,0.281,0.053,1.236,They have three hearts!,Tell me a fun fact about octopuses.,False,,0.0,0.359,0
+q2_turns_4,q2,turn,False,0.544,0.069,0.158,0.158,0.051,1.022,Thanks! 😊,How nice by,False,,0.6666666666666666,0.358,0
+v_text,vision,vision,False,0.56,0.099,0.115,0.238,0.051,1.149,Gate 42,What does the sign I'm holding say?,False,True,0.0,0.352,0
+v_digits,vision,vision,False,0.564,0.102,0.198,0.198,0.087,1.151,917,Can you read the number on this card?,False,True,0.0,0.352,0
+v_count,vision,vision,False,0.556,2.885,0.161,0.161,0.092,3.895,Three.,How many circles do you see?,False,True,0.0,0.384,0
+v_shape,vision,vision,False,0.56,0.12,0.158,0.518,0.091,1.488,"You're showing a triangle, and it's yellow.",What shape am I showing you and what colour is it?,False,True,0.09090909090909091,0.32,0
+v_color,vision,vision,False,0.576,0.094,0.116,0.116,0.086,1.072,red,What color is the wall behind me?,False,True,0.0,0.352,0
+v_cats,vision,vision,False,0.54,0.124,0.112,0.192,0.053,1.109,Two cats.,What animals do you see and how many are there?,False,True,0.0,0.352,0
+v_empty_hand,vision,vision_control,False,0.508,0.106,0.117,0.117,0.089,1.021,nothing,What am I holding in my hand right now?,False,True,0.0,0.384,0
+v_swap,vision,vision,False,0.576,0.089,0.117,0.117,0.088,1.07,STOP,What word is on my card?,False,True,0.0,0.296,0
+v_swap,vision,vision_after_swap,False,0.552,0.106,0.12,0.12,0.093,1.072,EXIT,"I switched cards, what does it say now?",False,True,0.0,0.326,0
+faq_1,faq,faq,False,0.56,0.113,0.318,0.318,0.089,1.28,SKY2026,"Hi, what's the Wi-Fi password here?",False,True,0.0,0.392,0
+faq_1,faq,turn,False,0.544,0.119,0.12,0.244,0.085,1.193,"Not my area. I’m Skyline Airport help desk. Ask me about the lounge, Wi-Fi, or lost and found.","Thanks, what's the weather like in Paris in spring?",True,,0.0,0.397,0
+faq_1,faq,turn,False,0.548,0.093,0.12,0.239,0.051,1.131,"Not my area. I’m Skyline Airport help desk. Ask me about the lounge, Wi-Fi, or lost and found.",Tell me something interesting about the moon.,True,,0.0,0.419,0
+faq_1,faq,faq,False,0.568,0.131,0.12,0.489,0.091,1.479,"Level 3, opens at 5 am.",Where can I find the lounge and when does it open?,False,True,0.0,0.37,0
+faq_1,faq,faq,False,0.564,0.088,0.13,0.372,0.053,1.277,Next to gate 12.,And where is lost and found?,False,True,0.0,0.365,0
+barge_1,barge,long_ask,False,0.564,0.142,0.201,0.201,0.097,1.204,"Nope. I can't tell stories about dragons. I'm just a simple AI helper. But hey, I can help you with anything else you need!",Tell me a long story about a dragon who learns to fly.,True,,0.0,0.424,0
+barge_1,barge,barge_in,False,0.568,0.112,0.164,0.165,0.056,1.101,Four.,"Sorry stop, what's 2 plus 2?",False,True,0.2857142857142857,0.445,0
+barge_2,barge,long_ask,False,0.54,0.121,0.158,0.158,0.051,1.069,"Sure! Airplanes stay in the air thanks to four main forces: lift, weight, thrust, and drag. 
+
+Lift is created by the shape of the wings. Air moves faster over the top of the wing than under it, which creates lower pressure above and higher pressure below — this pressure difference pushes the plane upward. 
+
+Thrust comes from the engines, which push the plane forward. 
+
+Drag is air resistance that tries to slow the plane down. 
+
+Weight is the force of gravity pulling the plane down. 
+
+To stay in the air, the lift must equal the weight, and",Can you explain in detail how airplanes stay in the air?,False,,0.0,0.36,0
+barge_2,barge,barge_in,False,0.564,0.119,0.204,0.646,0.099,1.628,"GMT/BST — that’s Greenwich Mean Time or British Summer Time, depending on the season. 
+
+In winter: GMT (0 hours offset from UTC)  
+In summer: BST (UTC+1)  
+
+So it’s usually 1 hour ahead of New York and 7 hours ahead of Los Angeles. 
+
+Let me know if you need the exact time right now!","Wait wait, actually what time zone is London in?",False,True,0.0,0.357,0
+barge_3,barge,long_ask,False,0.56,0.152,0.158,0.158,0.051,1.121,"Hello! I'm your friendly airport help-desk assistant. I'm standing right here, ready to help you with any questions you might have about your flight, boarding passes, or airport services. Just let me know what you need, and I'll be happy to assist you. Is there anything specific you'd like to know?","Describe everything you can see around me, in as much detail as you can.",False,,0.0,0.328,0
+barge_3,barge,barge_in,False,0.568,0.105,0.162,0.162,0.05,1.085,"Hello! 👋  
+How can I help you today?  
+(Just ask about flights, gates, or anything else — I’m here for you!)",hold on never mind just say hello,False,True,0.0,0.366,0
+q2_turns_1_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_1_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_1_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_1_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_1_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_1_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_1_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_1_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_2_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr10,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr0,noise,turn,True,,,,,,,,,,,,,0
+q2_turns_4_snr0,noise,turn,True,,,,,,,,,,,,,0
