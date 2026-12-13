@@ -1,0 +1,56 @@
+[
+  {
+    "start": 6.0,
+    "end": 14.24,
+    "chunks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "asr_text": " Morbidz, the capital for Japan is Tokyo. It's the biggest city in Japan and also one of the most famous"
+  },
+  {
+    "start": 16.0,
+    "end": 25.28,
+    "chunks": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "asr_text": " 2 hours is equal to 120 minutes. There are 60 minutes in an hour, so 2 times 60 equals 120"
+  },
+  {
+    "start": 28.0,
+    "end": 44.24,
+    "chunks": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "asr_text": " Sure, when you're trying to sleep better at night, try to avoid looking at your phone before bed. Blue light from screens can keep you awake by affecting your body's natural sleep rhythm. Instead, dim the lights and do something relaxing like reading a book."
+  }
+]

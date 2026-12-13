@@ -1,0 +1,24 @@
+[
+  {
+    "start": 1.0,
+    "end": 5.92,
+    "chunks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "asr_text": " What kind of activities do you usually enjoy doing in your free time?"
+  },
+  {
+    "start": 7.0,
+    "end": 9.92,
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "asr_text": " There are three circles."
+  }
+]

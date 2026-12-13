@@ -1,0 +1,48 @@
+[
+  {
+    "start": 6.0,
+    "end": 9.88,
+    "chunks": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "asr_text": " The capital of Japan is Tokyo."
+  },
+  {
+    "start": 17.0,
+    "end": 22.28,
+    "chunks": [
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "asr_text": " There are one"
+  },
+  {
+    "start": 28.0,
+    "end": 43.28,
+    "chunks": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "asr_text": " Sure, try to avoid screen time before bed, as the blue light from devices can interfere with your sleep cycle. If you need help falling asleep, a short meditation or breathing exercise might help calm your mind."
+  }
+]

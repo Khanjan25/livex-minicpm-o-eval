@@ -1,0 +1,25 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.88,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "你好呀,想去哪里玩呢?"
+  },
+  {
+    "start": 7.0,
+    "end": 12.8,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "asr_text": " It says 该提依 42. Are you waiting for a flight?"
+  }
+]

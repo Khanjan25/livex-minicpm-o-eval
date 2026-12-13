@@ -1,0 +1,22 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.04,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "嗨,你今天过得怎么样呀?"
+  },
+  {
+    "start": 7.0,
+    "end": 10.0,
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "asr_text": " You're showing a yellow triangle."
+  }
+]

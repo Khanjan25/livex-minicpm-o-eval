@@ -1,0 +1,41 @@
+[
+  {
+    "start": 7.0,
+    "end": 10.08,
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "asr_text": " The capital of Japan is Tokyo."
+  },
+  {
+    "start": 17.0,
+    "end": 21.28,
+    "chunks": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "asr_text": " There are 120 minutes in 2 hours."
+  },
+  {
+    "start": 29.0,
+    "end": 39.68,
+    "chunks": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "asr_text": " try going to bed and waking up at the same time every day even on weekends it helps regulate your body's sleep cycle"
+  }
+]

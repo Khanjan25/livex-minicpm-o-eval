@@ -1,0 +1,36 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.04,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "嗨,你今天过得怎么样呀?"
+  },
+  {
+    "start": 7.0,
+    "end": 24.0,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "asr_text": " Long story? Okay, let's see. Once upon a time in the land of dragons lived a young dragon named Scorch. 2 plus 2 equals 4. Scorch had always been fascinated by the sky above his mountain home, while other dragons spent their"
+  }
+]

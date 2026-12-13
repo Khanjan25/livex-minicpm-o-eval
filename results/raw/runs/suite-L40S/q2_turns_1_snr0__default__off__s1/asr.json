@@ -1,0 +1,30 @@
+[
+  {
+    "start": 7.0,
+    "end": 10.44,
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "asr_text": " The capital of Japan is Tokyo."
+  },
+  {
+    "start": 17.0,
+    "end": 27.72,
+    "chunks": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "asr_text": " There are 120 minutes in 2 hours, since 1 hour has 60 minutes. So just multiply that by 2 and you'll get the answer."
+  }
+]

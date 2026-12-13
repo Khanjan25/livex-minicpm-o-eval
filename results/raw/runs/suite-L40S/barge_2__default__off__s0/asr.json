@@ -1,0 +1,38 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.64,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": "你好呀,想问一下你今天有什么计划吗?"
+  },
+  {
+    "start": 7.0,
+    "end": 25.0,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "asr_text": " Of course, when an airplane is flying in the air, it uses something called lift to stay up. The wings of the plane are shaped like a curve end and are curved on top. London is usually in the Greenwich Mean Time Zone, which is GMT, but during Daylight Saving Time,"
+  }
+]

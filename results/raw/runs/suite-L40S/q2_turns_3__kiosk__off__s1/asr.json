@@ -1,0 +1,67 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.28,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": "嗨,你好呀,有什么可以帮您的吗?"
+  },
+  {
+    "start": 8.0,
+    "end": 19.28,
+    "chunks": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "asr_text": " Yes, it's usually quite cold in Chicago in December. The average temperature can range from around 20 to 30 degrees Fahrenheit, so definitely bring warm clothes."
+  },
+  {
+    "start": 21.0,
+    "end": 32.28,
+    "chunks": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "asr_text": " Both are good options. If you're just going a short distance, a taxi is convenient and fast. But if you have time or want to save money, the train is also very"
+  },
+  {
+    "start": 34.0,
+    "end": 45.24,
+    "chunks": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "asr_text": " It depends on where exactly you're headed downtown, but it usually takes about 20 minutes to half an hour from the main terminal area. You can check the signs at the station for specific routes."
+  }
+]

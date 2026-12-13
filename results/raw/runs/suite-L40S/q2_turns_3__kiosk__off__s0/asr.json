@@ -1,0 +1,50 @@
+[
+  {
+    "start": 6.0,
+    "end": 9.64,
+    "chunks": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "asr_text": " Hi there, how can I help you? New today."
+  },
+  {
+    "start": 20.0,
+    "end": 29.0,
+    "chunks": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "asr_text": " Chicago's train is fast and convenient. If you want to save money, the train is usually cheaper than a taxi."
+  },
+  {
+    "start": 33.0,
+    "end": 37.32,
+    "chunks": [
+      32,
+      33,
+      34,
+      35
+    ],
+    "asr_text": " It takes about 25 minutes from O'Hare to downtown."
+  },
+  {
+    "start": 42.0,
+    "end": 45.12,
+    "chunks": [
+      41,
+      42,
+      43
+    ],
+    "asr_text": " You're welcome. Have a good trip in Chicago."
+  }
+]

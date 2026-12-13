@@ -1,0 +1,358 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.4,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "你好呀,今天想来点什么呢?"
+  },
+  {
+    "start": 9.0,
+    "end": 18.4,
+    "chunks": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "asr_text": " Hello Priya, I remember your flight number is UA482. Is there anything else you'd like to share with me?"
+  },
+  {
+    "start": 22.0,
+    "end": 41.28,
+    "chunks": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "asr_text": " If you want something light and not too heavy, I suggest some nuts or dried fruits. They are easy to eat without making a mess. Plus, they can help keep you feeling full during the flight. You might also consider bringing some crackers or cheese if you enjoy that kind of thing. Do you have any other preferences?"
+  },
+  {
+    "start": 54.0,
+    "end": 77.24,
+    "chunks": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "asr_text": " Jet lag usually happens when you cross multiple time zones quickly. Try adjusting your sleep schedule a few days before traveling so your body gets used to the new rhythm. When you arrive at your destination, try to stay up until the local bedtime as soon as possible. And don't forget to drink plenty of water to stay hydrated. It may take a day or two for your body to adjust completely."
+  },
+  {
+    "start": 87.0,
+    "end": 107.84,
+    "chunks": [
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "asr_text": " Both drinks start with espresso and steamed milk, but the ratios differ. A latte has more milk than coffee, while a cappuccino balances equal parts espresso, steamed milk, and foam on top. The foam gives it a richer texture. Do you prefer one over the other?"
+  },
+  {
+    "start": 121.0,
+    "end": 126.24,
+    "chunks": [
+      120,
+      121,
+      122,
+      123,
+      124
+    ],
+    "asr_text": " Sure. How about, the book is The End of the World by..."
+  },
+  {
+    "start": 130.0,
+    "end": 130.88,
+    "chunks": [
+      129
+    ],
+    "asr_text": "シェオ"
+  },
+  {
+    "start": 133.0,
+    "end": 136.6,
+    "chunks": [
+      132,
+      133,
+      134
+    ],
+    "asr_text": "以上的案子是这样,暗示。"
+  },
+  {
+    "start": 144.0,
+    "end": 144.52,
+    "chunks": [
+      143
+    ],
+    "asr_text": " Bye."
+  },
+  {
+    "start": 147.0,
+    "end": 148.28,
+    "chunks": [
+      146
+    ],
+    "asr_text": " 你们 question"
+  },
+  {
+    "start": 159.0,
+    "end": 160.28,
+    "chunks": [
+      158
+    ],
+    "asr_text": "よっ、マシリアム"
+  },
+  {
+    "start": 161.0,
+    "end": 162.28,
+    "chunks": [
+      160
+    ],
+    "asr_text": "日系搜索"
+  },
+  {
+    "start": 166.0,
+    "end": 168.0,
+    "chunks": [
+      165,
+      166
+    ],
+    "asr_text": "UU Free Exit 日誌"
+  },
+  {
+    "start": 177.0,
+    "end": 178.28,
+    "chunks": [
+      176
+    ],
+    "asr_text": " So, you know on."
+  },
+  {
+    "start": 187.0,
+    "end": 191.6,
+    "chunks": [
+      186,
+      187,
+      188,
+      189
+    ],
+    "asr_text": " Your ears see our circle. Says."
+  },
+  {
+    "start": 194.0,
+    "end": 196.0,
+    "chunks": [
+      193,
+      194
+    ],
+    "asr_text": " e-r-e-2"
+  },
+  {
+    "start": 197.0,
+    "end": 198.0,
+    "chunks": [
+      196
+    ],
+    "asr_text": " through"
+  },
+  {
+    "start": 199.0,
+    "end": 202.0,
+    "chunks": [
+      198,
+      199,
+      200
+    ],
+    "asr_text": " 3. This pressure changes."
+  },
+  {
+    "start": 204.0,
+    "end": 208.28,
+    "chunks": [
+      203,
+      204,
+      205,
+      206
+    ],
+    "asr_text": " Create this is a glue. 四"
+  },
+  {
+    "start": 211.0,
+    "end": 212.28,
+    "chunks": [
+      210
+    ],
+    "asr_text": "一室啊一棍"
+  },
+  {
+    "start": 219.0,
+    "end": 220.24,
+    "chunks": [
+      218
+    ],
+    "asr_text": "おーくん"
+  },
+  {
+    "start": 224.0,
+    "end": 226.6,
+    "chunks": [
+      223,
+      224,
+      225
+    ],
+    "asr_text": " Jönis? Hm?"
+  },
+  {
+    "start": 228.0,
+    "end": 228.92,
+    "chunks": [
+      227
+    ],
+    "asr_text": "逛了"
+  },
+  {
+    "start": 245.0,
+    "end": 248.0,
+    "chunks": [
+      244,
+      245,
+      246
+    ],
+    "asr_text": "You mentioned FC,"
+  },
+  {
+    "start": 252.0,
+    "end": 255.32,
+    "chunks": [
+      251,
+      252,
+      253
+    ],
+    "asr_text": " Dingyan is Gao He."
+  },
+  {
+    "start": 256.0,
+    "end": 257.16,
+    "chunks": [
+      255
+    ],
+    "asr_text": "好"
+  },
+  {
+    "start": 258.0,
+    "end": 260.0,
+    "chunks": [
+      257,
+      258
+    ],
+    "asr_text": "4. 苏马"
+  },
+  {
+    "start": 261.0,
+    "end": 262.0,
+    "chunks": [
+      260
+    ],
+    "asr_text": "そうま"
+  },
+  {
+    "start": 266.0,
+    "end": 267.28,
+    "chunks": [
+      265
+    ],
+    "asr_text": " Sals."
+  },
+  {
+    "start": 279.0,
+    "end": 280.0,
+    "chunks": [
+      278
+    ],
+    "asr_text": "确实"
+  },
+  {
+    "start": 285.0,
+    "end": 300.0,
+    "chunks": [
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298
+    ],
+    "asr_text": "所以 只有 交 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 数 "
+  }
+]

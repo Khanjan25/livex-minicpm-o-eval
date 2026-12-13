@@ -1,0 +1,65 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.04,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "嗨,你今天过得怎么样呀?"
+  },
+  {
+    "start": 7.0,
+    "end": 13.36,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "asr_text": " Mount Everest is the tallest mountain in the world. It stands at 8,848 feet."
+  },
+  {
+    "start": 17.0,
+    "end": 23.24,
+    "chunks": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "asr_text": " The Pounds Pacific Ocean is the largest ocean. It covers about one-third of the Earth's surface."
+  },
+  {
+    "start": 28.0,
+    "end": 36.28,
+    "chunks": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "asr_text": " Goldy or Sunny would be perfect names for a Golden Retriever puppy. They sound cheerful and match their friendly nature well."
+  },
+  {
+    "start": 38.0,
+    "end": 42.64,
+    "chunks": [
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "asr_text": " You are welcome. Do you have any plans for this weekend?"
+  }
+]

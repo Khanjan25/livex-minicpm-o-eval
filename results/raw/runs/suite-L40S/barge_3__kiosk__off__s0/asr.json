@@ -1,0 +1,29 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.28,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "你好,有什么可以帮到你的吗?"
+  },
+  {
+    "start": 9.0,
+    "end": 19.28,
+    "chunks": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "asr_text": " Hi there, it looks like you're in an airport terminal. The floor is covered with light colored tiles that look clean and smooth. Hello, I'm here to help you with anything you"
+  }
+]

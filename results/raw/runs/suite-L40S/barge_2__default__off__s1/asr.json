@@ -1,0 +1,37 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.04,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "嗨,你今天过得怎么样呀?"
+  },
+  {
+    "start": 7.0,
+    "end": 25.0,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "asr_text": " Yeshi, airplanes stay in the air mainly because of it. It comes from their wings. When the airplane moves forward, the shape of the wing causes air to flow faster over the top than under the bottom. This creates lower pressure on top and higher pressure"
+  }
+]

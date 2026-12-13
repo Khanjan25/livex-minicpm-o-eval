@@ -1,0 +1,60 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.2,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": " I may need some help today."
+  },
+  {
+    "start": 7.0,
+    "end": 10.52,
+    "chunks": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "asr_text": " Oh, the capital of Japan is Tokyo."
+  },
+  {
+    "start": 18.0,
+    "end": 22.72,
+    "chunks": [
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "asr_text": " There are 120 minutes in two hours."
+  },
+  {
+    "start": 28.0,
+    "end": 35.16,
+    "chunks": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "asr_text": " Sure, try keeping your phone away from your bed to avoid blue light late at night."
+  },
+  {
+    "start": 39.0,
+    "end": 42.36,
+    "chunks": [
+      38,
+      39,
+      40,
+      41
+    ],
+    "asr_text": " You're welcome. Have a great day."
+  }
+]

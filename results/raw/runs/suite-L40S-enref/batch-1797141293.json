@@ -1,0 +1,28 @@
+{
+  "batch": "suite-L40S-enref",
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 17.1,
+    "vram_after_load_gb": 20.8
+  },
+  "done": [
+    "p_silent_person__default__off__s0",
+    "p_silent_person__default__off__s1",
+    "p_silent_person__kiosk__off__s0",
+    "p_silent_person__kiosk__off__s1",
+    "q2_turns_1__default__off__s0",
+    "q2_turns_1__default__off__s1",
+    "q2_turns_1__kiosk__off__s0",
+    "q2_turns_1__kiosk__off__s1"
+  ],
+  "jobs": 8,
+  "wall_s": 290.6,
+  "asr": {
+    "turns_transcribed": 18
+  }
+}

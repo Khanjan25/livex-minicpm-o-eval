@@ -1,0 +1,22 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.72,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": " Hello, need any help?"
+  },
+  {
+    "start": 5.0,
+    "end": 8.28,
+    "chunks": [
+      4,
+      5,
+      6
+    ],
+    "asr_text": " Sure. What do you want me to know about the Dindra Airport?"
+  }
+]

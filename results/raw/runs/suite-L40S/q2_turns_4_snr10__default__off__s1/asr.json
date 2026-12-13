@@ -1,0 +1,41 @@
+[
+  {
+    "start": 6.0,
+    "end": 9.28,
+    "chunks": [
+      5,
+      6,
+      7
+    ],
+    "asr_text": " 7 times 8 equals 56."
+  },
+  {
+    "start": 16.0,
+    "end": 37.88,
+    "chunks": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "asr_text": " William Shakespeare wrote The Play Romeo in Juliet. It's one of his most famous works ever, a tragic love story about two. Did you know octopuses have three hearts? Two pump blood to their gills while the third pumps it to the rest of the body. Also, they can change color instantly to blend in with their surroundings."
+  }
+]

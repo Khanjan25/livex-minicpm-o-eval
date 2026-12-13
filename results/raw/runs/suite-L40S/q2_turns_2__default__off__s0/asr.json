@@ -1,0 +1,68 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.64,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": "你好呀,想问一下你今天有什么计划吗?"
+  },
+  {
+    "start": 7.0,
+    "end": 26.32,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "asr_text": " The tallest mountain in the world is Mount Everest. It's located on the border between Nepal and China's Tibet Autonomous Earth and has an altitude of about 8,848 meters above sea level. The largest ocean by area is the Pacific Ocean."
+  },
+  {
+    "start": 28.0,
+    "end": 38.2,
+    "chunks": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "asr_text": " That's a cute idea. Maybe try something like, Sunshiner, Honey. Those names really match their warm golden fur and friendly personality."
+  },
+  {
+    "start": 39.0,
+    "end": 44.04,
+    "chunks": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "asr_text": " You're welcome. I hope your puppy grows up to be really healthy and happy."
+  }
+]

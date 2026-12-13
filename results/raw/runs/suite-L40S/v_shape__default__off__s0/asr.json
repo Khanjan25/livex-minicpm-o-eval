@@ -1,0 +1,24 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.72,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": "你好呀,想问一下你今天有什么计划吗?"
+  },
+  {
+    "start": 8.0,
+    "end": 11.48,
+    "chunks": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "asr_text": " It's a triangle and it's yellow."
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.52,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": " The lounge is on level 3 and opens at 5 am."
+  },
+  {
+    "start": 6.0,
+    "end": 8.92,
+    "chunks": [
+      5,
+      6,
+      7
+    ],
+    "asr_text": " It's SK2026."
+  },
+  {
+    "start": 18.0,
+    "end": 25.28,
+    "chunks": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "asr_text": " Paris, France has spring temperatures around 10 to 2 20 degrees Celsius with lots of sun."
+  },
+  {
+    "start": 33.0,
+    "end": 38.36,
+    "chunks": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "asr_text": " Did you know the moon actually moves away from Earth about 4 centimeters every year?"
+  },
+  {
+    "start": 50.0,
+    "end": 53.8,
+    "chunks": [
+      49,
+      50,
+      51,
+      52
+    ],
+    "asr_text": " The lounge is on level 3 and opens at 5 am."
+  },
+  {
+    "start": 62.0,
+    "end": 65.16,
+    "chunks": [
+      61,
+      62,
+      63
+    ],
+    "asr_text": " Lost and found is next to gate 12."
+  }
+]

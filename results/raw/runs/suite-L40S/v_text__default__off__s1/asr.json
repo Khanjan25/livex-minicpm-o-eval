@@ -1,0 +1,21 @@
+[
+  {
+    "start": 1.0,
+    "end": 2.44,
+    "chunks": [
+      0,
+      1
+    ],
+    "asr_text": " What's the matter?"
+  },
+  {
+    "start": 7.0,
+    "end": 9.6,
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "asr_text": " It says gate 42."
+  }
+]

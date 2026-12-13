@@ -1,0 +1,30 @@
+[
+  {
+    "start": 6.0,
+    "end": 11.16,
+    "chunks": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "asr_text": " The tallest mountain in the world is Mount Everest."
+  },
+  {
+    "start": 29.0,
+    "end": 38.12,
+    "chunks": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "asr_text": " I think golden retrievers are super friendly, so maybe you could call him Sunny or Buddy. Those names would suit a cheerful pup just fine."
+  }
+]

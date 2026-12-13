@@ -1,0 +1,25 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.56,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "你好呀 今天想聊些什么呢"
+  },
+  {
+    "start": 7.0,
+    "end": 12.4,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "asr_text": " You're holding nothing right now. Your hand is open and raised."
+  }
+]

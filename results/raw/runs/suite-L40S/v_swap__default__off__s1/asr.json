@@ -1,0 +1,41 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.6,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": "嗯 你怎么会遇到这个stop的牌子呢"
+  },
+  {
+    "start": 6.0,
+    "end": 7.88,
+    "chunks": [
+      5,
+      6
+    ],
+    "asr_text": " The word is stop."
+  },
+  {
+    "start": 16.0,
+    "end": 17.44,
+    "chunks": [
+      15,
+      16
+    ],
+    "asr_text": " Exit"
+  },
+  {
+    "start": 19.0,
+    "end": 21.4,
+    "chunks": [
+      18,
+      19,
+      20
+    ],
+    "asr_text": " It says, Exit."
+  }
+]

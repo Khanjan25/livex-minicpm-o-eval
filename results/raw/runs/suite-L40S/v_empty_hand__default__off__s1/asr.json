@@ -1,0 +1,21 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.84,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "嗨 你今天过得怎么样呀"
+  },
+  {
+    "start": 7.0,
+    "end": 9.28,
+    "chunks": [
+      6,
+      7
+    ],
+    "asr_text": " You are not holding anything."
+  }
+]

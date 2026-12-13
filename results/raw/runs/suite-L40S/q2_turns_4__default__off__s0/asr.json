@@ -1,0 +1,57 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.8,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": "你好呀,想问一下你今天有什么计划吗?"
+  },
+  {
+    "start": 6.0,
+    "end": 9.28,
+    "chunks": [
+      5,
+      6,
+      7
+    ],
+    "asr_text": " 7 times 8 is 56."
+  },
+  {
+    "start": 16.0,
+    "end": 20.28,
+    "chunks": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "asr_text": " William Shakespeare wrote Romeo and Juliet."
+  },
+  {
+    "start": 26.0,
+    "end": 33.28,
+    "chunks": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "asr_text": " Octopuses have three hearts which pump blood through their bodies and two of these hearts stop beating when they swoop"
+  },
+  {
+    "start": 38.0,
+    "end": 39.68,
+    "chunks": [
+      37,
+      38
+    ],
+    "asr_text": " Bye, see you later."
+  }
+]

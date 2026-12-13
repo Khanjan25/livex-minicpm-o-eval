@@ -1,0 +1,30 @@
+[
+  {
+    "start": 2.0,
+    "end": 6.4,
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "asr_text": "看着两只猫咪一直正在休息另一只死"
+  },
+  {
+    "start": 8.0,
+    "end": 17.28,
+    "chunks": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "asr_text": " I see two cats. They are lying down on a pink surface, probably a sofa. One is stretched out and the other seems to be resting or sleeping."
+  }
+]

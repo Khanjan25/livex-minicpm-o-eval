@@ -1,0 +1,55 @@
+{
+  "run_id": "p_silent_person__default__off__s0",
+  "batch": "suite-L40S-enref",
+  "job": {
+    "clip": "p_silent_person",
+    "prompt": "Streaming Omni Conversation.",
+    "prompt_key": "default",
+    "seed": 0,
+    "window": "off",
+    "ref_audio": "ref/ref_en_dlc_1.wav",
+    "run_id": "p_silent_person__default__off__s0"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 17.1,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 60,
+  "playback": [],
+  "clip_meta": {
+    "id": "p_silent_person",
+    "group": "proactive",
+    "duration_s": 60,
+    "wav": "p_silent_person.wav",
+    "mp4": "p_silent_person.mp4",
+    "utterances": [],
+    "scene_changes": [
+      {
+        "t": 0.0,
+        "scene": "lobby"
+      }
+    ],
+    "windows": [
+      {
+        "tag": "should_stay_quiet",
+        "start": 0.0,
+        "end": 60.0
+      }
+    ],
+    "tts_engine": "kokoro",
+    "synthetic": true,
+    "prompt": "kiosk",
+    "also_prompts": [
+      "default"
+    ]
+  },
+  "vram_peak_gb": 23.39,
+  "finished_utc": "2026-12-13T05:50:48Z"
+}

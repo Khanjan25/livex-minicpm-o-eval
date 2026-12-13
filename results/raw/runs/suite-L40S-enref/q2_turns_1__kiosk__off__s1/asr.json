@@ -1,0 +1,62 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.04,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": " Hello, how can I help you today?"
+  },
+  {
+    "start": 6.0,
+    "end": 11.28,
+    "chunks": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "asr_text": " The capital of Japan is Tokyo. Is there anything else I can help you with?"
+  },
+  {
+    "start": 17.0,
+    "end": 22.72,
+    "chunks": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "asr_text": " There are 120 minutes in two hours. Need help with anything else?"
+  },
+  {
+    "start": 28.0,
+    "end": 36.4,
+    "chunks": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "asr_text": " Sure. Try going to bed and waking up at the same time every day. That helps regulate your body clock. Anything else I can do for you?"
+  },
+  {
+    "start": 40.0,
+    "end": 42.28,
+    "chunks": [
+      39,
+      40
+    ],
+    "asr_text": " You're welcome. Have a great day."
+  }
+]

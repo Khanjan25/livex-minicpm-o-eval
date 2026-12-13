@@ -1,0 +1,37 @@
+[
+  {
+    "start": 1.0,
+    "end": 4.64,
+    "chunks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "asr_text": "你好呀,想问一下你今天有什么计划吗?"
+  },
+  {
+    "start": 7.0,
+    "end": 24.0,
+    "chunks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "asr_text": " Okay, once upon a time in a faraway land, there lived a young dragon named Amber who was different from the others. He was born with no wings. While his siblings soared through the skies, Amber watched them from below. The other dragons teased him,"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.56,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": " Hello, welcome to the airport."
+  },
+  {
+    "start": 8.0,
+    "end": 24.0,
+    "chunks": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "asr_text": " Sure thing. You're in the departure lounge right now. To your left is a big digital display that shows flight information like gate numbers and departure times. There are some people sitting around you on comfortable blue chairs. Some are checking their phones or reading books in front of you"
+  }
+]

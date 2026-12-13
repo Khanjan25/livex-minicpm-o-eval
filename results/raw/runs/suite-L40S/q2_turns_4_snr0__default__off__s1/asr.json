@@ -1,0 +1,32 @@
+[
+  {
+    "start": 7.0,
+    "end": 10.28,
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "asr_text": " 7 times 8 is 56."
+  },
+  {
+    "start": 25.0,
+    "end": 38.28,
+    "chunks": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "asr_text": " The fun fact about Luxembourg is that it's the world's most densely populated sovereign state, with over 130 people per square kilometer. That's pretty packed!"
+  }
+]

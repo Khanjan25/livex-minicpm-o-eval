@@ -1,0 +1,22 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.84,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "嗨 你今天过得怎么样呀"
+  },
+  {
+    "start": 7.0,
+    "end": 10.12,
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "asr_text": " The wall behind you is red."
+  }
+]

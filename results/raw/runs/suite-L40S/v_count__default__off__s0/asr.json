@@ -1,0 +1,22 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.28,
+    "chunks": [
+      0,
+      1
+    ],
+    "asr_text": "是啊,你有什么想看的吗?"
+  },
+  {
+    "start": 7.0,
+    "end": 11.28,
+    "chunks": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "asr_text": " I see three circles. They're blue and evenly spaced."
+  }
+]

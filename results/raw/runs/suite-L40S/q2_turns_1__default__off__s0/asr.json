@@ -1,0 +1,52 @@
+[
+  {
+    "start": 6.0,
+    "end": 16.28,
+    "chunks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "asr_text": " The capital of Japan is Tokyo. It's a major global city known for its cutting-edge technology, vibrant culture, and beautiful architecture."
+  },
+  {
+    "start": 17.0,
+    "end": 23.28,
+    "chunks": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "asr_text": " There are 120 minutes in 2 hours since 1 hour equals 60 minutes."
+  },
+  {
+    "start": 28.0,
+    "end": 41.28,
+    "chunks": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "asr_text": " Try to avoid screens like phones or TVs before bed. They can keep your brain alert instead of letting it wind down. If you do need light entertainment, try listening to calming music."
+  }
+]

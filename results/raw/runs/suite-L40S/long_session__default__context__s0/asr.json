@@ -1,0 +1,208 @@
+[
+  {
+    "start": 1.0,
+    "end": 3.44,
+    "chunks": [
+      0,
+      1,
+      2
+    ],
+    "asr_text": "你好呀,今天想聊点什么呢?"
+  },
+  {
+    "start": 9.0,
+    "end": 14.64,
+    "chunks": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "asr_text": " Got it. Priya on flight UAF482, what would you like to talk about?"
+  },
+  {
+    "start": 22.0,
+    "end": 48.24,
+    "chunks": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "asr_text": " Sure thing. On a long flight, I usually bring some mixed nuts. They are easy to eat and give you energy. Dried fruits like raisins or apricots also work well because they're not messy. If you want something sweet, dark chocolate is a great choice, but be careful not to overdo it since it's high in sugar. Also, bringing a small bag of pretzels or crackers can help with dry mouth during the flight. Do you have any dietary requirements?"
+  },
+  {
+    "start": 54.0,
+    "end": 88.28,
+    "chunks": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "asr_text": " Jet lag happens when your body clock gets confused by traveling across multiple time zones. The best way to adjust is to try and get used to the new time zone as soon as possible. So if you're flying east, go to bed earlier before the trip, and if you're going west, stay up later you'll try. Try to keep consistent sleep times the want. To come home in all the not come bulk. Promencial to bow and then pox to pine. Light to keep consistent sleep times relate. Light exposure is super important for this. You could also take melatonin to full think."
+  },
+  {
+    "start": 120.0,
+    "end": 130.28,
+    "chunks": [
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128
+    ],
+    "asr_text": " Sure thing! How about Sapiens, A Brief History of Humankind? It's really interesting and only takes a few hours to finish. If you collection of short stories,"
+  },
+  {
+    "start": 153.0,
+    "end": 158.16,
+    "chunks": [
+      152,
+      153,
+      154,
+      155,
+      156
+    ],
+    "asr_text": " Yes, I see the sign clearly now. It says gate 42."
+  },
+  {
+    "start": 186.0,
+    "end": 218.28,
+    "chunks": [
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+    ],
+    "asr_text": " Your ears pop because air pressure changes quickly when the plane takes off. As the plane speeds up and gains altitude, the air outside becomes thinner and less pressurized. Inside your ear, there is a new stash and tube that connects to the throat. When pressure changes, the tube opens briefly to equalize pressure between your middle ear and the outside. This opening and closing causes the popping sensation you feel. To help it happen faster, you can yawn, chew gum, or use the valsalva maneuver."
+  },
+  {
+    "start": 219.0,
+    "end": 222.04,
+    "chunks": [
+      218,
+      219,
+      220
+    ],
+    "asr_text": " The capital of Australia is Canberra."
+  },
+  {
+    "start": 252.0,
+    "end": 265.28,
+    "chunks": [
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263
+    ],
+    "asr_text": " We talked about snacks for long flights, tips to deal with jet lag, and book recommendations. Then we discussed why airplane ears pop, including the role of the eustachian tube."
+  },
+  {
+    "start": 285.0,
+    "end": 289.28,
+    "chunks": [
+      284,
+      285,
+      286,
+      287
+    ],
+    "asr_text": " A. Your name is Priya and your flight number is UAS."
+  }
+]

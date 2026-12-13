@@ -1,0 +1,31 @@
+[
+  {
+    "start": 1.0,
+    "end": 6.12,
+    "chunks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "asr_text": "你看,有两只小猫咪,它们好像在沙发上睡着了。"
+  },
+  {
+    "start": 8.0,
+    "end": 18.0,
+    "chunks": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "asr_text": " I see two cats. They are sleeping on a sofa and there are two remote controls next to them. One of the cats seems"
+  }
+]

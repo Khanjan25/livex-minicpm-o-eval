@@ -1,0 +1,59 @@
+[
+  {
+    "start": 6.0,
+    "end": 20.08,
+    "chunks": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "asr_text": " The tallest mountain in the world is Mount Everest. It's located on the border between Nepal and China, and it stands at about 8,848 meters above sea level."
+  },
+  {
+    "start": 24.0,
+    "end": 27.6,
+    "chunks": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "asr_text": " The Pacific Ocean is the largest ocean."
+  },
+  {
+    "start": 29.0,
+    "end": 38.28,
+    "chunks": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "asr_text": " Golden Doodles are such sweet dogs, I'd suggest something like Sunny or Peanut. They're both cheerful and fitting for a playful pup."
+  },
+  {
+    "start": 39.0,
+    "end": 41.28,
+    "chunks": [
+      38,
+      39
+    ],
+    "asr_text": " You're very welcome, hmm?"
+  }
+]

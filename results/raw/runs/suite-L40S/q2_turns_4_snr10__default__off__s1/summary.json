@@ -1,0 +1,212 @@
+{
+  "run_id": "q2_turns_4_snr10__default__off__s1",
+  "batch": "suite-L40S",
+  "job": {
+    "clip": "q2_turns_4_snr10",
+    "prompt": "Streaming Omni Conversation.",
+    "prompt_key": "default",
+    "seed": 1,
+    "window": "off",
+    "run_id": "q2_turns_4_snr10__default__off__s1"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA L40S",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 16.8,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 44,
+  "playback": [
+    [
+      6.0,
+      7.0,
+      5
+    ],
+    [
+      7.0,
+      8.0,
+      6
+    ],
+    [
+      8.0,
+      9.28,
+      7
+    ],
+    [
+      16.0,
+      17.0,
+      15
+    ],
+    [
+      17.0,
+      18.0,
+      16
+    ],
+    [
+      18.0,
+      19.0,
+      17
+    ],
+    [
+      19.0,
+      20.0,
+      18
+    ],
+    [
+      20.0,
+      21.0,
+      19
+    ],
+    [
+      21.0,
+      22.0,
+      20
+    ],
+    [
+      22.0,
+      23.0,
+      21
+    ],
+    [
+      23.0,
+      24.0,
+      22
+    ],
+    [
+      24.0,
+      25.0,
+      23
+    ],
+    [
+      25.0,
+      26.0,
+      24
+    ],
+    [
+      26.0,
+      27.0,
+      25
+    ],
+    [
+      27.0,
+      28.0,
+      26
+    ],
+    [
+      28.0,
+      29.0,
+      27
+    ],
+    [
+      29.0,
+      30.0,
+      28
+    ],
+    [
+      30.0,
+      31.0,
+      29
+    ],
+    [
+      31.0,
+      32.0,
+      30
+    ],
+    [
+      32.0,
+      33.0,
+      31
+    ],
+    [
+      33.0,
+      34.0,
+      32
+    ],
+    [
+      34.0,
+      35.0,
+      33
+    ],
+    [
+      35.0,
+      36.0,
+      34
+    ],
+    [
+      36.0,
+      37.0,
+      35
+    ],
+    [
+      37.0,
+      37.88,
+      36
+    ]
+  ],
+  "clip_meta": {
+    "id": "q2_turns_4_snr10",
+    "group": "noise",
+    "duration_s": 44,
+    "wav": "q2_turns_4_snr10.wav",
+    "mp4": "q2_turns_4_snr10.mp4",
+    "utterances": [
+      {
+        "tag": "turn",
+        "text": "Quick one. What is seven times eight?",
+        "start": 3.0,
+        "end": 5.8,
+        "expect": [
+          "56",
+          "fifty-six",
+          "fifty six"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "Who wrote Romeo and Juliet?",
+        "start": 12.8,
+        "end": 15.425,
+        "expect": [
+          "shakespeare"
+        ],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "Tell me a fun fact about octopuses.",
+        "start": 22.425,
+        "end": 25.45,
+        "expect": [],
+        "expect_none": []
+      },
+      {
+        "tag": "turn",
+        "text": "Ha, nice. Bye!",
+        "start": 35.45,
+        "end": 37.375,
+        "expect": [],
+        "expect_none": []
+      }
+    ],
+    "scene_changes": [
+      {
+        "t": 0.0,
+        "scene": "lobby"
+      }
+    ],
+    "windows": [],
+    "tts_engine": "kokoro",
+    "synthetic": true,
+    "prompt": "default",
+    "noise_of": "q2_turns_4",
+    "snr_db": 10
+  },
+  "vram_peak_gb": 23.51,
+  "finished_utc": "2026-12-13T05:49:55Z"
+}
