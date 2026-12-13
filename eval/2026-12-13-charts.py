@@ -67,7 +67,7 @@ def speed_chart(raw, out):
     ax.set_ylim(0, 1.45)
     style(ax)
     ax.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
-    ax.set_title("Speaking is the bottleneck. A100 keeps up, L40S doesn't", loc="left", fontsize=10, color=INK)
+    ax.set_title("Speaking is the bottleneck. A100 nearly keeps up, L40S doesn't", loc="left", fontsize=10, color=INK)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "2026-12-13-compute-per-chunk.png"))
     plt.close(fig)
