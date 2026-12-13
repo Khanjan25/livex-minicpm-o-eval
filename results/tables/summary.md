@@ -236,7 +236,7 @@ Runs: 8. Spoke before the user: 3/8. Of those in Chinese: 0/3. Any CJK: 0/8. Tur
 
 ## Speech (Whisper vs the model's own text)
 
-Turns transcribed: 172. Median WER: 0.062. Mean WER: 0.26. Turns with CJK in text: 33; in audio transcript: 51.
+Turns transcribed: 172. Median WER: 0.062. Mean WER: 0.26. Turns with CJK in text: 33. In audio transcript: 51. English-only turns: 116, character error rate without spaces median 0.009, p90 0.659, turns at or under 5 percent: 65. Turns with audio but no model text: 19.
 
 ## Crashed runs
 

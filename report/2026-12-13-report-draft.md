@@ -1,10 +1,10 @@
 # Should LiveX build its avatars on MiniCPM-o 4.5?
 
-DRAFT. Sections marked `[RESULT]` get filled from `results/tables/summary.md` once the Modal run finishes. Everything else is written.
+DRAFT for Khanjan to edit. Every number below comes from `results/tables/summary.md`.
 
 ## Recommendation
 
-`[RESULT]` One paragraph. Yes, no, or yes for some uses and not others, with the three numbers that decide it. Likely candidates are wall-clock reply latency on the GPU that keeps up, missed turns, and how long a session lasts before the output degrades.
+Not yet for customers, but yes for a pilot. MiniCPM-o 4.5 sees well and answers fast. On an A100 a user waits a median of about 1.6 seconds for a reply, it got all 18 vision questions right, and it still answered every question with moderate crowd noise mixed in. But out of the box it does three things a kiosk can't ship with. It opens most sessions with a Chinese greeting, which went away completely when I gave it an English reference voice. It kept talking through an interruption in five of six tries, so LiveX would need its own barge-in handling on the client. And with the default settings it falls apart around minute three of a conversation, which the sliding window's context mode fixed in my five-minute test. All three have a fix or a clear workaround, so I'd build a pilot on it, on A100-class GPUs, and test it with real people before deciding on production.
 
 ## What a LiveX avatar needs
 
@@ -22,7 +22,7 @@ Because it decides every second, it doesn't need a separate voice activity detec
 
 The paper reports benchmark scores. It doesn't measure what an avatar user would feel, like reply latency, interruptions, or how long a session lasts. The demo team says the model needs about 0.9 seconds of compute per 1 second chunk on an A100, which leaves almost no room, and recommends keeping the context under 8K tokens. One user reported garbage output after about 100 seconds. The code has a sliding window that might fix that, but it's off by default.
 
-The model is Apache-2.0 licensed, so LiveX could use it commercially. `[CHECK]` I haven't verified the licenses of the upstream parts myself.
+The model is released under Apache-2.0, so LiveX could use it commercially. I haven't checked the licenses of the parts it's built from, and LiveX would want to before shipping.
 
 ## How I tested it
 
@@ -36,7 +36,7 @@ The model samples its output, so every behaviour clip runs twice with different 
 
 Latency in this report means two things. Replay latency is the time from the end of the user's question to the end of the 1 second chunk where the model starts speaking. It doesn't depend on the GPU. Wall-clock latency adds the measured compute for that chunk and a 0.2 second playback buffer, which is what a user would actually wait if the GPU keeps up.
 
-Hardware was Modal. Behaviour tests ran on an L40S. Speed was measured on an L40S, an A100 80GB and an H100, plus one H100 run with torch.compile. The whole run cost `[RESULT]` of Modal's free credit.
+Hardware was Modal. Behaviour tests ran on an L40S. Speed was measured on an L40S, an A100 80GB and an H100, plus one H100 run with torch.compile. The whole run cost $4.83 of compute, all of it covered by Modal's free credit.
 
 ## Results
 
@@ -44,11 +44,17 @@ These numbers come from 54 behaviour runs on an L40S. Each clip ran twice with d
 
 ### Does it keep up in real time?
 
-`[RESULT]` Waiting on the H100 and A100 runs. The L40S already shows the shape of the problem. When the model is listening, a 1 second chunk takes about 0.33 seconds. When it's speaking, the same chunk takes about 1.15 seconds, because it also has to generate speech tokens and turn them into audio. So on an L40S the model falls behind every second it talks, and audio would arrive later and later through a long answer. Peak GPU memory was about 23 GB in every short run and 26 GB at the end of the long one, so one conversation fits easily on a 48 GB card.
+On an A100, yes. The model's work per 1 second chunk depends on whether it's listening or speaking. Listening, it takes about 0.2 seconds on an A100 or H100 and 0.33 seconds on an L40S. Speaking, it also has to generate speech tokens and turn them into audio, and that takes 0.69 seconds on an A100 at the median and 0.76 seconds at p95. Only 1 of about 130 chunks on the A100 went over 1 second.
+
+The L40S can't keep up. Its speaking chunks take about 1.15 seconds, so it falls further behind every second it talks.
+
+The H100 surprised me. It wasn't faster than the A100, with speaking chunks at 0.75 seconds. When a GPU with much more compute doesn't help, the time is probably going to per-chunk overhead in the Python loop and small kernel launches, not to the math. That's good news for cost, because it means the cheaper A100 is enough. It also means the way to go faster is engineering on the serving loop, not a bigger GPU. torch.compile made things worse. The first chunk took 511 seconds to compile, and after that speaking chunks took 0.96 seconds, with 18 percent of them over 1 second.
+
+Peak GPU memory was about 23 GB in every short run and 26 GB at the end of the long one, so one conversation fits easily on any of these cards.
 
 ### How long does the user wait?
 
-On clean audio the model never missed a question. Across 32 turns in the everyday question clips, it started speaking a median of 0.66 seconds after the user stopped, and 90 percent of replies started within 1 second. That's measured in replay time, which leaves out compute. On the L40S, adding the measured compute for that chunk and a 0.2 second playback buffer gives a median wait of 1.9 seconds. `[RESULT]` H100 wall-clock number.
+On clean audio the model never missed a question. Across 32 turns in the everyday question clips, it started speaking a median of 0.66 seconds after the user stopped, and 90 percent of replies started within 1 second. That's measured in replay time, which leaves out compute. Adding the median compute for a speaking chunk and a 0.2 second playback buffer, a user would wait a median of about 1.55 seconds on an A100, 1.6 on an H100 and 1.9 on an L40S. That's right at my 1.5 second mark. It's slower than a person at a desk, but not by enough that most people would notice.
 
 The model also talked over the user in 16 of those 32 turns. Seven of them were the first question in a clip, when the model was still in the middle of a greeting it started before anyone spoke, which I come back to below. The other nine were long answers still playing when the next question came, 8 to 10 seconds later.
 
@@ -62,7 +68,7 @@ The official demo handles this outside the model. It has a break signal the clie
 
 This was its strongest area. It answered all 18 vision questions correctly. It read a number off a card, counted three circles, named a yellow triangle and a red wall, and described the cats photo down to the two remote controls. When the card changed from STOP to EXIT mid-clip, it read the new card correctly 0.8 seconds after the question ended, in both runs. When the person held up an empty hand, it said they weren't holding anything instead of making up an object.
 
-One caveat on reading text. It saw GATE 42 correctly, but its text stream spelled it "G ATE 4 2". The spoken audio is probably fine, and the Whisper check will confirm it. But anything LiveX does with the text, like captions or logging, would need cleanup.
+One caveat on reading text. It saw GATE 42 correctly, but its text stream spelled it "G ATE 4 2". Whisper heard the spoken version correctly. But anything LiveX does with the text, like captions or logging, would need cleanup.
 
 These are clean rendered images, much easier than a real webcam frame with glare, motion and a hand half covering the card. I'd treat 18 of 18 as a ceiling, not a forecast.
 
@@ -70,13 +76,15 @@ These are clean rendered images, much easier than a real webcam frame with glare
 
 This is the worst result in the run. In 38 of 54 runs the model started talking in the first second, before the user said anything, and 32 of those openers were in Chinese, like 你好呀，想问一下你今天有什么计划吗, which asks what the user's plans are for today. It happened with the default system prompt and with the English kiosk and FAQ prompts too, though less often with the English ones. After the opener it switched to English as soon as the user spoke English, and I saw no Chinese in any reply to an English question.
 
-My guess is that the reference voice is the cause. Every session starts by feeding the model a short clip of the voice it should use, and I used the sample voice that ships with the model, which is probably a Chinese speaker. `[RESULT]` English reference voice rerun, if it ran.
+I suspected the reference voice. Every session starts by feeding the model a short clip of the voice it should use, and I'd used the sample voice that ships with the model, which is probably a Chinese speaker. So I reran eight sessions with an English reference voice from the official demo, covering the silent person and the everyday questions with both prompts. The Chinese disappeared. None of the eight runs had any Chinese, the three openers were "Hey, what's up man?", "Hi there! Need some help today?" and "Hello, how can I help you today?", and all eight scored answers were right. So the fix is a one-line change, but LiveX would also want the model to wait for the user instead of greeting an empty room, and that will need either a prompt that works or a short forced-listen period at the start of each session.
 
 After the opener, the model was well behaved. With background chatter in an empty room it stayed quiet for the full minute in three of four runs. When a person sat silently in frame, it never spoke again after the opener. When a person appeared holding a HELP sign, it greeted them in one of four runs, so it didn't reliably react to the sign either.
 
 ### Is the English speech clean?
 
-`[RESULT]` Whisper word error rate against the model's own text, and any Chinese in the audio.
+Mostly, yes. I ran Whisper large-v3 on every stretch of the model's speech and compared it with the text the model said it was speaking. On the 116 English turns, the median character error rate was about 1 percent once I ignored spaces. I had to ignore spaces because the model's text stream glues and splits words, like "lookslike" and "GATE 4 2", which inflates a normal word error rate. Most of the bigger mismatches I looked at were the text and the audio covering slightly different stretches of time. A few were real, like "Lost and found" coming out as "Nos and phone".
+
+The one case where the speech itself broke was the long session with the window off. After minute three the model produced 19 stretches of audio with no text behind them at all, and Whisper heard things like "Dingyan is Gao He" and fragments of Japanese. So when the context overflows, the voice degrades into noise along with the answers.
 
 ### How long can a session last?
 
@@ -94,30 +102,32 @@ Yes, when the facts are in the system prompt. Asked for the Wi-Fi password, the 
 
 ### Noise
 
-At 10 dB of crowd noise, which is roughly a busy airport, the model still answered every question and got six of eight scored answers right, against 13 of 14 on clean audio. At 0 dB, where the crowd is as loud as the user, it missed half the questions completely.
+At 10 dB of crowd noise, where the user is clearly louder than the crowd, the model still answered every question and got six of eight scored answers right, against 13 of 14 on clean audio. At 0 dB, where the crowd is as loud as the user, it missed half the questions completely.
 
 ## What goes wrong
 
-- **It greets in Chinese.** In most sessions the first thing it says, before anyone has spoken, is a Chinese greeting. For a US kiosk that's a showstopper until it's fixed.
+- **It greets in Chinese.** In most sessions the first thing it says, before anyone has spoken, is a Chinese greeting. An English reference voice fixed it in all eight runs I tried.
 - **It won't be interrupted.** In five of six runs it kept talking through an interruption. In one it answered the new question and went back to the story mid-sentence.
 - **It fades in long sessions with default settings.** By minute five with the window off it stopped answering, and each chunk took up to 2.8 seconds.
 - **It can't keep up on an L40S while speaking.** About 1.15 seconds of compute for every 1 second of speech.
 
 ## Cost
 
-`[RESULT]` The model needs one GPU per conversation in BF16. At Modal's list price, the GPU that keeps real time costs `[RESULT]` an hour, so a five-minute conversation costs about `[RESULT]`. Running several conversations on one H100 and an INT4 build through llama.cpp could both cut that, but I didn't test either in this run.
+In BF16 the model runs one conversation per GPU. An A100 80GB is $2.69 an hour on Modal's price list, plus a little for CPU and memory, so call it about $3 per conversation-hour, or about 25 cents for a five-minute conversation, if the GPU is busy all the time. A kiosk fleet wouldn't keep every GPU busy, so the real number depends on traffic. Since the H100 had GPU to spare, running two or three conversations on one card is the obvious way to cut that, and so is the INT4 build through llama.cpp. I didn't test either in this run.
 
 ## Risks and workarounds
 
-`[RESULT]` Fill from the results, but these are the likely ones.
-- Session length, if quality drops after a couple of minutes. The sliding window's context mode is the first thing to try, and a hard session reset with a short summary is the fallback.
+These come straight from what broke in the tests.
+- Session length. The default setting falls apart around minute three. Context mode fixed it for five minutes, but I didn't test longer, so a hard reset with a short summary is the fallback.
+- Barge-in. The model doesn't stop on its own, so the client needs voice activity detection that sends the demo's break signal and flushes queued audio.
+- Language. The reference voice decides the language the model opens in, so it has to be English, and the start of the session needs a forced-listen period.
 - Business logic. In duplex mode the model only takes audio and video, so LiveX's FAQ, bookings or retrieval would have to go in the system prompt or through a turn-based side path. The code has a text input on the streaming call that might allow mid-session text, which is worth testing next.
 - Echo. A real kiosk speaker feeds the avatar's own voice back into the mic, so it needs echo cancellation in front of the model.
 - Maturity. The demo stack is new, pins old library versions, and the setup took real work.
 
 ## What I'd do next
 
-`[RESULT]` Adjust to the findings. The likely next steps are to record real webcam sessions at a LiveX-like kiosk and rerun the same harness, measure several conversations per H100 and the INT4 build for cost, test mid-session text input for business logic, and compare against a cascaded speech recognition, LLM and text-to-speech pipeline on the same clips.
+The most important next step is to record real webcam sessions at a LiveX-like kiosk and rerun the same harness, because synthetic voices over still images are the easiest possible input. After that I'd add client-side barge-in and measure how fast it really stops, run 20-minute sessions in context mode, try two or three conversations per H100 and the INT4 build for cost, and test the text input on the streaming call for mid-session business logic. And I'd run a cascaded speech recognition, LLM and text-to-speech pipeline on the same clips, so LiveX can see what the full-duplex model buys over the obvious alternative.
 
 ## Appendix
 

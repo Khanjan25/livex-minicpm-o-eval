@@ -228,6 +228,21 @@ def wer(ref, hyp):
     return d[len(h)] / len(r)
 
 
+def cer_nospace(ref, hyp):
+    """Character error rate with spaces removed. The model's text stream drops and
+    inserts spaces between tokens ("lookslike"), which inflates word-level WER."""
+    r, h = norm(ref).replace(" ", ""), norm(hyp).replace(" ", "")
+    if not r:
+        return None
+    d = list(range(len(h) + 1))
+    for i in range(1, len(r) + 1):
+        prev, d[0] = d[0], i
+        for j in range(1, len(h) + 1):
+            cur = min(d[j] + 1, d[j - 1] + 1, prev + (r[i - 1] != h[j - 1]))
+            prev, d[j] = d[j], cur
+    return d[len(h)] / len(r)
+
+
 def speech_rows(run):
     if not run["asr"]:
         return []
@@ -236,7 +251,7 @@ def speech_rows(run):
     for t in run["asr"]:
         model_text = "".join(rows[i]["text"] for i in t["chunks"] if i in rows)
         out.append({"run_id": run["summary"]["run_id"], "start": t["start"], "model_text": model_text, "asr_text": t["asr_text"],
-                    "wer": r3(wer(model_text, t["asr_text"])), "cjk_text": bool(CJK.search(model_text)),
+                    "wer": r3(wer(model_text, t["asr_text"])), "cer_nospace": r3(cer_nospace(model_text, t["asr_text"])), "cjk_text": bool(CJK.search(model_text)),
                     "cjk_asr": bool(CJK.search(t["asr_text"]))})
     return out
 
@@ -321,6 +336,8 @@ def main():
         noise.append({"snr_db": k, "turns": len(ts), "rl_replay_p50": r3(pct(rl, 50)), "missed_or_late_3s": rate([t["missed_3s"] for t in ts]),
                       "correct": rate([t["correct"] for t in ts if "correct" in t])})
     wers = [s["wer"] for s in speech if s["wer"] is not None]
+    en = [s for s in speech if not s["cjk_text"] and not s["cjk_asr"] and s["cer_nospace"] is not None]
+    cers = [s["cer_nospace"] for s in en]
 
     md = ["# Lean run: summary tables", "",
           f"Runs scored: {len(runs)} ({len(behaviour)} behaviour). Runs that crashed: {len(errors)}.", "",
@@ -351,7 +368,10 @@ def main():
           md_table(speed, ["run_id", "gpu", "compile", "chunks", "first_chunk_s", "p50_s", "p95_s", "max_s", "over_1s_pct", "listen_p50_s", "speak_p50_s", "vram_peak_gb"]),
           "## Speech (Whisper vs the model's own text)", "",
           f"Turns transcribed: {len(speech)}. Median WER: {r3(pct(wers, 50))}. Mean WER: {r3(st.mean(wers)) if wers else None}. "
-          f"Turns with CJK in text: {sum(s['cjk_text'] for s in speech)}; in audio transcript: {sum(s['cjk_asr'] for s in speech)}.", ""]
+          f"Turns with CJK in text: {sum(s['cjk_text'] for s in speech)}. In audio transcript: {sum(s['cjk_asr'] for s in speech)}. "
+          f"English-only turns: {len(en)}, character error rate without spaces median {r3(pct(cers, 50))}, p90 {r3(pct(cers, 90))}, "
+          f"turns at or under 5 percent: {sum(c <= 0.05 for c in cers)}. "
+          f"Turns with audio but no model text: {sum(1 for s in speech if not s['model_text'].strip())}.", ""]
     if errors:
         md += ["## Crashed runs", ""] + [f"- {os.path.relpath(e, a.root)}" for e in errors] + [""]
     with open(os.path.join(out, "summary.md"), "w") as f:
