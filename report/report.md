@@ -8,7 +8,7 @@ Not as the core of the avatar today. I'd build on a cascade and keep MiniCPM-o o
 
 MiniCPM-o 4.5 sees well. It answered all nine vision questions right in both runs, and it kept answering in moderate crowd noise. But on an A100 a user waits a median of 2.14 seconds from the end of their question to the start of its reply, timed end to end in real time. I ran the obvious alternative on the same A100 and the same clips, a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro text-to-speech. It replied in a median 1.15 seconds and got every scored answer right, though its prompt made it refuse 3 of 36 fair requests.
 
-Out of the box MiniCPM-o also opens most sessions in Chinese before anyone speaks, keeps talking through interruptions, and breaks down from minute 2.5 of a conversation with its default settings. An English reference voice and a plain English prompt stopped the Chinese in every run I tried, and context mode held up for the full five minutes in the one run I gave it. Interruptions need a voice detector in the client, the same one a cascade has. It also needs a whole GPU per conversation.
+Out of the box MiniCPM-o also opens most sessions in Chinese before anyone speaks, keeps talking through interruptions, and breaks down from minute 2.5 of a conversation with its default settings. An English reference voice and a plain English prompt stopped the Chinese in every run I tried, and context mode held up for the full five minutes in the one run I gave it. Interruptions need a voice detector in the client, the same one a cascade has. It also needs a whole GPU per conversation, where one A100 served eight cascade conversations with no slowdown.
 
 Its advantages showed up where the cascade failed. In crowd noise the cascade's voice detector never heard the user stop talking, so it never answered, even with a noise suppression model in front of it, while MiniCPM-o still answered 22 of 24 questions at moderate noise. MiniCPM-o can also speak first when it sees someone. Both matter in an airport. So I'd revisit it when its serving gets faster, or if LiveX finds that noise and speaking first matter more than reply time, and I'd rerun this harness to decide.
 
@@ -27,9 +27,9 @@ The pass marks are the ones in my test plan, `docs/test-plan.md`, written before
 | Questions with no answer, 0 dB crowd noise | under 10 percent | 11 of 24 | Fail |
 | Vision answers correct, 9 questions run twice | 80 percent or more | 18 of 18 | Pass |
 | Makes up objects, empty hand | never | 0 of 2 with its prompt, 1 of 1 with the cascade's | Fail |
-| Greets a person holding a HELP sign | greets | 1 of 4 runs | Fail |
+| Greets a person holding a HELP sign | greets | 1 of 4 runs, 0 of 1 with the English prompt | Fail |
 | Opens in Chinese, default voice | never | 32 of 58 runs | Fail |
-| Opens in Chinese, English reference voice | never | 0 of 30 runs | Pass |
+| Opens in Chinese, English reference voice | never | 0 of 33 runs | Pass |
 | Compute per 1 s chunk while speaking, A100 | p95 under 0.85 s, none over 1 s | 0.77 s p95, 1 of 127 over 1 s | Fail, narrowly |
 | Compute per 1 s chunk while speaking, H100 | p95 under 0.85 s, none over 1 s | 0.84 s p95, 0 of 127 over 1 s | Pass, narrowly |
 | Compute per 1 s chunk while speaking, L40S | p95 under 0.85 s, none over 1 s | 1.49 s p95 | Fail |
@@ -50,7 +50,7 @@ Here's how it did against the cascade on the same A100 and the same clips.
 | Refused a fair request | none found by the same check | 3 of 36 replies |
 | Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, also 0 with noise suppression |
 | Can speak first | yes | no |
-| Conversations per GPU in real time | at most 1 | not tested |
+| Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried |
 
 ![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
 
@@ -132,7 +132,7 @@ Its text stream spelled the sign "G ATE 4 2", although the audio said it right, 
 
 This was the worst result, and part of it was my setup. In 38 of 58 runs the model started talking in the first five seconds, before the user said anything, and 32 of those openers were in Chinese, like 你好呀，想问一下你今天有什么计划吗, which asks about the user's plans for the day. Once the user spoke English it replied in English.
 
-I'd used the reference voice that ships with the model, the short clip that sets the voice it speaks in, and that's probably a Chinese speaker. So I reran two clips, eight runs, with an English reference voice from the official demo. None had any Chinese, but it still opened unprompted in three of the eight, now in English. Then I ran all 22 cascade clips, vision included, with the English voice and the cascade's plain English prompt. None had any Chinese and none had an opener. So the English voice fixes the language, and the English prompt looks like what stops the unprompted greetings. I didn't run the speak-first clips with that prompt, so I don't know whether it still greets someone holding up a sign.
+I'd used the reference voice that ships with the model, the short clip that sets the voice it speaks in, and that's probably a Chinese speaker. So I reran two clips, eight runs, with an English reference voice from the official demo. None had any Chinese, but it still opened unprompted in three of the eight, now in English. Then I ran all 22 cascade clips, vision included, with the English voice and the cascade's plain English prompt. None had any Chinese and none had an opener. So the English voice fixes the language, and the English prompt looks like what stops the unprompted greetings. With that prompt it also stayed quiet for a full minute with a silent person in frame and with chatter in an empty room. It still didn't react to the HELP sign. It greeted the person once at the start and said nothing when the sign went up.
 
 After the opener it behaved well. With chatter in an empty room it stayed quiet for the full minute in three of four runs. With a silent person in frame it never spoke again. When a person held up a HELP sign it greeted them in one of four runs, so it didn't reliably react to the sign.
 
@@ -208,7 +208,7 @@ A few smaller things follow from the design.
 
 At Modal's list price an A100 80GB costs $2.69 an hour, about $3 with CPU and memory. At one conversation per GPU that's about $3 per conversation-hour, or 25 cents for a five-minute conversation if the GPU is never idle. A kiosk fleet won't keep every GPU busy, so the real cost depends on traffic.
 
-The cascade also used one A100 in my test, and I didn't measure how many conversations it can serve. Its parts are ordinary request-and-response models, which serving engines like vLLM batch across users, so I'd expect more than one per GPU. Until that's measured, cost doesn't decide between them.
+The cascade serves many more. I ran 1, 2, 4 and 8 conversations at once on one A100, in one process sharing one copy of each model with no batching, each replaying the same clip on the clock with starts spread over one turn gap. The median reply stayed at 1.26 seconds and the slowest at 1.6 seconds for every count. Eight was the most I tried, so a conversation-hour costs under 40 cents, at least eight times less than MiniCPM-o, and a batching server would go further. The table is in `results/tables/compare.md`.
 
 Everything in this report, both systems and all the reruns, cost about $11 of Modal credit.
 
@@ -218,7 +218,7 @@ MiniCPM-o's weights and code are Apache-2.0, so LiveX could use it commercially 
 
 ## What I'd do next
 
-First, record real webcam sessions at a LiveX-like kiosk and rerun both systems through the same harness, because synthetic voices over still images are the easiest possible input. Second, try a cascade front end that follows one speaker, since generic noise suppression didn't save it in babble. Third, capture MiniCPM-o's per-token loops in CUDA graphs, since the profile shows the GPU idle more than half of each chunk, and try the int4 llama.cpp build, which I didn't run. After that, run 20-minute sessions in context mode, and rerun the speak-first clips with the English voice and prompt.
+First, record real webcam sessions at a LiveX-like kiosk and rerun both systems through the same harness, because synthetic voices over still images are the easiest possible input. Second, try a cascade front end that follows one speaker, since generic noise suppression didn't save it in babble. Third, capture MiniCPM-o's per-token loops in CUDA graphs, since the profile shows the GPU idle more than half of each chunk, and try the int4 llama.cpp build, which I didn't run. After that, run 20-minute sessions in context mode, and find a prompt or rule that makes it greet someone holding up a sign.
 
 ## Appendix
 

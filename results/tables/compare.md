@@ -201,6 +201,18 @@ All clean-audio turns: MiniCPM-o end-to-end median 2.14 s, p90 2.7 s over 35 ans
 
 Crowd noise with SepFormer noise suppression in front of the voice detector, in 1 s blocks: 0 of 24 questions answered.
 
+## Cascade: several conversations on one A100
+
+N sessions in one process share one copy of each model, unbatched, each replaying q2_turns_1 on the clock, starts spread evenly over one 11 s turn gap. Reply time from the true end of speech.
+
+| sessions | turns | wall_p50_s | wall_p90_s | wall_max_s |
+|---|---|---|---|---|
+| 1 | 4 | 1.26 | 1.49 | 1.56 |
+| 2 | 8 | 1.26 | 1.56 | 1.58 |
+| 4 | 16 | 1.26 | 1.59 | 1.6 |
+| 8 | 32 | 1.26 | 1.58 | 1.58 |
+
+
 ## Concurrency: several MiniCPM-o sessions on one GPU
 
 Each session is its own process with its own model copy, fed a 45 s clip at real-time pace, starts staggered by 1/N s. Late is how long after a chunk arrived its compute finished. A session keeps up if no chunk finishes a full second late.

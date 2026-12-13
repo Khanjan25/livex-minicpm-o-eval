@@ -124,7 +124,7 @@ def _vad_events(wav, vad_model, threshold=0.5):
 
 
 @app.function(image=image, gpu=GPU, timeout=TIMEOUT_S, cpu=4, memory=32 * 1024)
-def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, denoise: bool = False) -> dict:
+def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, denoise: bool = False, conc_ns: list = None) -> dict:
     import threading
 
     import numpy as np
@@ -205,6 +205,54 @@ def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, d
     answer([{"role": "user", "content": [{"type": "text", "text": "Say hello."}]}], PROMPTS["default"], _I.new("RGB", (448, 448)))
     speak_first("Hello there.")
 
+    if conc_ns:
+        # Several conversations on one GPU: N threads share one copy of each model, unbatched,
+        # each replaying clip_ids[0] on the clock with starts spread over one turn gap (11 s).
+        # Each turn is handled when the voice detector ends it. Reply time is measured from the
+        # clip spec's end of speech and corrected to the true end locally, as for the main run.
+        clip = manifest[clip_ids[0]]
+        wav, _ = sf.read(os.path.join("/clips", clip["wav"]), dtype="float32")
+        frames = _frames(os.path.join("/clips", clip["mp4"]))
+        ends = [t for k, t in _vad_events(wav, vad, vad_threshold) if k == "end"]
+        utts = clip["utterances"]
+        plan = []
+        for i, u in enumerate(utts):
+            nxt = utts[i + 1]["start"] if i + 1 < len(utts) else len(wav) / SR
+            plan.append((u, next((t for t in ends if u["end"] - 0.2 <= t < nxt + 1.0), None)))
+        conc = {}
+        for n in conc_ns:
+            rows, lock = [], threading.Lock()
+
+            def session(idx, t_start):
+                history, prev = [], 0.0
+                for ti, (u, ep) in enumerate(plan):
+                    if ep is None:
+                        continue
+                    while time.time() < t_start + ep:
+                        time.sleep(0.002)
+                    seg = wav[int(prev * SR):int(ep * SR)]
+                    prev = ep
+                    text, _ = transcribe(seg)
+                    history.append({"role": "user", "content": [{"type": "text", "text": text or "(silence)"}]})
+                    ans, _, _, first, _ = answer(history, PROMPTS[clip.get("prompt", "default")], frames[min(int(ep), len(frames) - 1)])
+                    history.append({"role": "assistant", "content": [{"type": "text", "text": ans}]})
+                    speak_first(first)
+                    wall = time.time() - t_start - u["end"] + PLAYBACK_BUFFER_S
+                    with lock:
+                        rows.append({"session": idx, "turn": ti, "spec_end": u["end"], "wall_spec_s": round(wall, 3)})
+
+            t0 = time.time() + 1.0
+            ths = [threading.Thread(target=session, args=(i, t0 + i * 11.0 / n)) for i in range(n)]
+            for th in ths:
+                th.start()
+            for th in ths:
+                th.join()
+            ws = sorted(r["wall_spec_s"] for r in rows)
+            conc[str(n)] = rows
+            print("RESULT_CONC " + json.dumps({"n": n, "rows": rows}))
+            print(n, "sessions: wall p50", ws[len(ws) // 2], "max", ws[-1])
+        return {"env": {"gpu": torch.cuda.get_device_name(0), "clip": clip["id"]}, "concurrency": conc}
+
     out = {"env": {"gpu": torch.cuda.get_device_name(0), "torch": torch.__version__, "llm": LLM_ID, "asr": ASR_ID,
                    "tts": "hexgrad/Kokoro-82M", "vad": "silero-vad 6.0.0", "vad_silence_ms": VAD_SILENCE_MS, "vad_threshold": vad_threshold, "load_s": round(load_s, 1)},
            "clips": {}}
@@ -273,7 +321,14 @@ def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, d
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5, denoise: bool = False):
+def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5, denoise: bool = False, conc: str = ""):
+    if conc:
+        res = run.remote(["q2_turns_1"], conc_ns=[int(x) for x in conc.split(",")])
+        os.makedirs(OUT_LOCAL, exist_ok=True)
+        with open(os.path.join(OUT_LOCAL, "concurrency.json"), "w") as f:
+            json.dump(res, f, indent=1)
+        print("wrote concurrency")
+        return
     ids = ["q2_turns_1"] if smoke else [c for c in CLIPS if "snr" in c] if noise_only else CLIPS
     t = time.time()
     res = run.remote(ids, vad_threshold=vad_threshold, denoise=denoise)

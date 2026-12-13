@@ -6,9 +6,9 @@ DRAFT for Khanjan to edit. This is the short version. The full report with every
 
 Not as the core of the avatar today. I'd build on a cascade and keep MiniCPM-o on watch.
 
-I ran MiniCPM-o 4.5 and a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro on the same A100 and the same clips. Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation.
+I ran MiniCPM-o 4.5 and a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro on the same A100 and the same clips. Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation, where one A100 served eight cascade conversations with no slowdown.
 
-MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cascade never answered, even with noise suppression, while MiniCPM-o answered 22 of 24 questions at moderate noise. It can also speak first when it sees someone. If it got twice as fast, I'd test it again for kiosks in noisy places.
+MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cascade never answered, even with noise suppression, while MiniCPM-o answered 22 of 24 questions at moderate noise. It can also speak first when it sees someone. If its serving got much faster, I'd test it again for kiosks in noisy places.
 
 | What I measured | MiniCPM-o 4.5 | Cascade |
 |---|---|---|
@@ -17,10 +17,10 @@ MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cas
 | Vision answers right | 18 of 18 | 9 of 9 |
 | Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, and 0 of 24 with noise suppression |
 | Stops talking when interrupted, no client help | 1 of 6 runs, 6 s late | not tested |
-| Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 30 with an English voice | can't speak first |
+| Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 33 with an English voice | can't speak first |
 | Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
-| Conversations per GPU in real time | at most 1 | not tested |
-| GPU cost per conversation-hour, A100 on Modal | about $3 | $3 at most, likely less with batching, not measured |
+| Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried |
+| GPU cost per conversation-hour, A100 on Modal | about $3 | under 40 cents |
 
 ![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
 
@@ -44,13 +44,13 @@ The clips are synthetic. Each is a rendered still, like a person or a card with 
 
 **Vision.** It read cards and signs, counted shapes and described a photo, 18 of 18 across two runs. When the card changed mid-clip it read the new one. These were clean renders, so that's a ceiling. Once, with a different prompt, it saw a pebble in an empty hand.
 
-**Problems with fixes.** With the reference voice that ships with the model, 32 of 58 runs opened in Chinese before anyone spoke. With an English reference voice and a plain English prompt, none of 30 runs had any Chinese, and with the English prompt it didn't open unprompted on any of 22 clips. I didn't run that prompt on the empty-room clips, so whether it still greets an empty room is open. With the default settings its context grew without limit and answers fell apart from minute 2.5 of a five-minute session. Context mode held the context near 2,500 tokens and it answered 8 of 9 questions, including recalling the user's name and flight number at the end. That was one run. [Session length](report.md#how-long-can-a-session-last) and [speaking first](report.md#does-it-speak-first-at-the-right-times) are covered in full.
+**Problems with fixes.** With the reference voice that ships with the model, 32 of 58 runs opened in Chinese before anyone spoke. With an English reference voice and a plain English prompt, none of 33 runs had any Chinese, and with the English prompt it didn't open unprompted on any of 22 clips. With that prompt it also stayed quiet for a full minute with a silent person in frame and with chatter in an empty room. It still didn't react to the HELP sign. It greeted the person once at the start and said nothing when the sign went up. With the default settings its context grew without limit and answers fell apart from minute 2.5 of a five-minute session. Context mode held the context near 2,500 tokens and it answered 8 of 9 questions, including recalling the user's name and flight number at the end. That was one run. [Session length](report.md#how-long-can-a-session-last) and [speaking first](report.md#does-it-speak-first-at-the-right-times) are covered in full.
 
 ## Fit and cost
 
 MiniCPM-o outputs text and 24 kHz audio. LiveX's face model would animate lips from the audio, the same as with a cascade, so the language model can be swapped later without retraining the face. Each avatar can get its own voice from a short reference clip. The face must stop with the audio on an interruption, and a kiosk needs echo cancellation in front of the mic for either design.
 
-On Modal an A100 costs about $3 an hour with CPU and memory. At one conversation per GPU that's 25 cents for a five-minute conversation if the GPU is never idle. I didn't measure how many conversations the cascade serves per GPU. Its parts are ordinary models that serving engines batch across users, so I'd expect more than one, but until that's measured cost doesn't decide it. The weights of MiniCPM-o and every cascade part are Apache-2.0 or MIT. All the runs here cost about $11. [Concurrency runs](report.md#several-conversations-on-one-gpu).
+On Modal an A100 costs about $3 an hour with CPU and memory. At one conversation per GPU that's 25 cents for a five-minute conversation if the GPU is never idle. The cascade is cheaper by at least eight times. I ran 1, 2, 4 and 8 conversations at once on one A100, all sharing one copy of each model, and the median reply stayed at 1.26 seconds with the slowest at 1.6. Eight was the most I tried, so that's under 40 cents per conversation-hour, and batching would push it lower. That's a second reason for the cascade, after reply time. The weights of MiniCPM-o and every cascade part are Apache-2.0 or MIT. All the runs here cost about $11. [Concurrency runs](report.md#several-conversations-on-one-gpu).
 
 ## Limits
 
@@ -62,4 +62,4 @@ Every input is synthetic, a TTS voice over a still image, which is the easiest i
 
 ## What would change my mind
 
-Speaking chunks near 0.3 seconds, close to the 0.29 seconds of real GPU work, would put MiniCPM-o's wait near the cascade's. Real kiosk recordings where the cascade's turn detection keeps failing in crowds would make MiniCPM-o's noise handling worth its cost. The harness in this repo reruns both systems on new clips, so either test is a day's work.
+Faster serving alone wouldn't close the gap. If a speaking chunk took only its 0.29 seconds of real GPU work, the wait would still be about 1.7 seconds, because the 1 second chunk sets the floor. MiniCPM-o would need shorter chunks too, and its paper found those hurt answer quality. Real kiosk recordings where the cascade's turn detection keeps failing in crowds would make MiniCPM-o's noise handling worth its cost. The harness in this repo reruns both systems on new clips, so either test is a day's work.

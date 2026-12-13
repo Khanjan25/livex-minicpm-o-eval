@@ -1,0 +1,18 @@
+{
+ "run_id": "p_silent_person",
+ "job": {
+  "clip": "p_silent_person",
+  "prompt": "You are a friendly airport help-desk assistant on a video kiosk. Greet people who approach or wave, answer briefly in English, and stay quiet when nobody needs you.",
+  "seed": 0,
+  "ref_audio": "ref_en_dlc_1.wav",
+  "decode_mode": "greedy",
+  "paced": true
+ },
+ "env": {
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.8.0+cu128",
+  "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+ },
+ "playback": [],
+ "clock_playback": true
+}

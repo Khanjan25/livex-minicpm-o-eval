@@ -62,7 +62,7 @@ vol = modal.Volume.from_name("livex-matched", create_if_missing=True)
 
 
 @app.function(image=image, gpu="A100-80GB", timeout=40 * 60, cpu=8, memory=64 * 1024, volumes={OUT: vol})
-def matched() -> dict:
+def matched(clip_ids: list = None) -> dict:
     import math
     import subprocess
     import tempfile
@@ -107,7 +107,7 @@ def matched() -> dict:
     print("decode_mode", decode)
 
     done = {}
-    for cid in CLIPS:
+    for cid in clip_ids or CLIPS:
         meta = manifest[cid]
         audio, frames = load(meta)
         torch.manual_seed(0)
@@ -161,5 +161,5 @@ def matched() -> dict:
 
 
 @app.local_entrypoint()
-def main():
-    print(json.dumps(matched.remote()))
+def main(clips: str = ""):
+    print(json.dumps(matched.remote([c for c in clips.split(",") if c] or None)))

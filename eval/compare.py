@@ -213,6 +213,19 @@ def main():
     _, dn = cascade_rows(raw, "noise_vad50_denoised.json")
     if dn:
         md += [f"Crowd noise with SepFormer noise suppression in front of the voice detector, in 1 s blocks: {sum(not r['missed'] for r in dn)} of {len(dn)} questions answered.", ""]
+    cc = os.path.join(raw, "runs", "cascade-A100", "concurrency.json")
+    if os.path.exists(cc):
+        d = json.load(open(cc))
+        clips = {c["id"]: c for c in json.load(open(os.path.join(raw, "clips", "manifest.json")))["clips"]}
+        ends = M.speech_ends(raw, clips)[d["env"]["clip"]]
+        tab = []
+        for n, rows in d["concurrency"].items():
+            w = [r["wall_spec_s"] + r["spec_end"] - ends[r["turn"]] for r in rows]
+            tab.append({"sessions": n, "turns": len(rows), "wall_p50_s": p(w, 50), "wall_p90_s": p(w, 90), "wall_max_s": round(max(w), 2)})
+        md += ["## Cascade: several conversations on one A100", "",
+               f"N sessions in one process share one copy of each model, unbatched, each replaying {d['env']['clip']} on the clock, "
+               "starts spread evenly over one 11 s turn gap. Reply time from the true end of speech.", "",
+               M.md_table(tab, ["sessions", "turns", "wall_p50_s", "wall_p90_s", "wall_max_s"]), ""]
     conc = concurrency(raw)
     md += ["## Concurrency: several MiniCPM-o sessions on one GPU", "",
            "Each session is its own process with its own model copy, fed a 45 s clip at real-time pace, starts staggered by 1/N s. "
