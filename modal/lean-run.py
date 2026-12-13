@@ -2,13 +2,13 @@
 
 Runs the whole lean plan server-side, so the laptop can sleep:
 
-    modal run --detach modal/2026-12-13-lean-run.py::lean            # full run
-    modal run --detach modal/2026-12-13-lean-run.py::lean --dry-run  # clips + plan only, no GPU
+    modal run --detach modal/lean-run.py::lean            # full run
+    modal run --detach modal/lean-run.py::lean --dry-run  # clips + plan only, no GPU
 
-    modal run modal/2026-12-13-lean-run.py::status       # spend so far + finished runs
+    modal run modal/lean-run.py::status       # spend so far + finished runs
     modal volume get minicpm-o-45-results / results/raw   # fetch everything afterwards
 
-Cost controls (see docs/2026-12-13-lean-run.md):
+Cost controls (see docs/lean-run.md):
     - BUDGET_CAP_USD: before every paid step the orchestrator checks the larger of
       (a) Modal's own metered cost for this billing cycle and (b) its own estimate,
       plus the step's worst case (its timeout x price). If that passes the cap, the
@@ -18,7 +18,7 @@ Cost controls (see docs/2026-12-13-lean-run.md):
       loses at most one run.
 
 Clips: no webcam footage exists, so clips are rendered stills plus a synthetic
-English voice (Kokoro-82M TTS, espeak-ng fallback). Specs: data/2026-12-13-clip-specs.json.
+English voice (Kokoro-82M TTS, espeak-ng fallback). Specs: data/clip-specs.json.
 """
 
 import json
@@ -47,7 +47,7 @@ BUDGET_CAP_USD = 25.0
 # rounded up. Used for the orchestrator's own estimate and worst-case checks.
 PRICE_PER_HOUR = {"L40S": 2.45, "A100-80GB": 3.15, "H100": 4.75, "CPU": 0.25}
 
-SPEC_PATH_LOCAL = os.path.join(os.path.dirname(__file__), "..", "data", "2026-12-13-clip-specs.json")
+SPEC_PATH_LOCAL = os.path.join(os.path.dirname(__file__), "..", "data", "clip-specs.json")
 
 # ---------------------------------------------------------------- images
 gpu_image = (

@@ -1,0 +1,48 @@
+{"chunk": 0, "total_s": 0.2099, "ready_s": 1.2102, "late_s": 0.2102, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 1, "total_s": 0.2125, "ready_s": 2.2127, "late_s": 0.2127, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 2, "total_s": 0.2125, "ready_s": 3.2125, "late_s": 0.2125, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 3, "total_s": 0.2131, "ready_s": 4.2137, "late_s": 0.2137, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 4, "total_s": 0.2283, "ready_s": 5.229, "late_s": 0.229, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 5, "total_s": 0.2162, "ready_s": 6.2172, "late_s": 0.2172, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 6, "total_s": 0.2117, "ready_s": 7.2124, "late_s": 0.2124, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 7, "total_s": 0.3636, "ready_s": 8.3645, "late_s": 0.3645, "is_listen": false, "text": " Yeah, it", "audio_s": 0.0}
+{"chunk": 8, "total_s": 0.7237, "ready_s": 9.7247, "late_s": 0.7247, "is_listen": false, "text": " can get pretty cold", "audio_s": 1.0}
+{"chunk": 9, "total_s": 0.7025, "ready_s": 10.7025, "late_s": 0.7025, "is_listen": false, "text": " in December.", "audio_s": 1.0}
+{"chunk": 10, "total_s": 0.702, "ready_s": 11.7026, "late_s": 0.7026, "is_listen": false, "text": " You might want", "audio_s": 1.0}
+{"chunk": 11, "total_s": 0.7514, "ready_s": 12.7519, "late_s": 0.7519, "is_listen": false, "text": " to grab a jacket or", "audio_s": 1.0}
+{"chunk": 12, "total_s": 0.7833, "ready_s": 13.7843, "late_s": 0.7843, "is_listen": false, "text": " coat when you head outside.", "audio_s": 1.0}
+{"chunk": 13, "total_s": 0.7784, "ready_s": 14.7793, "late_s": 0.7793, "is_listen": false, "text": "", "audio_s": 1.4}
+{"chunk": 14, "total_s": 0.2151, "ready_s": 15.2157, "late_s": 0.2157, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 15, "total_s": 0.2131, "ready_s": 16.2135, "late_s": 0.2135, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 16, "total_s": 0.2127, "ready_s": 17.2132, "late_s": 0.2132, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 17, "total_s": 0.2306, "ready_s": 18.2309, "late_s": 0.2309, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 18, "total_s": 0.2446, "ready_s": 19.245, "late_s": 0.245, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 19, "total_s": 0.2287, "ready_s": 20.2295, "late_s": 0.2295, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 20, "total_s": 0.7715, "ready_s": 21.7726, "late_s": 0.7726, "is_listen": false, "text": " The train is usually faster", "audio_s": 1.0}
+{"chunk": 21, "total_s": 0.7197, "ready_s": 22.7204, "late_s": 0.7204, "is_listen": false, "text": " and cheaper for", "audio_s": 1.0}
+{"chunk": 22, "total_s": 0.7503, "ready_s": 23.751, "late_s": 0.751, "is_listen": false, "text": " getting downtown.", "audio_s": 1.0}
+{"chunk": 23, "total_s": 0.7817, "ready_s": 24.7826, "late_s": 0.7826, "is_listen": false, "text": " Just follow the signs", "audio_s": 1.0}
+{"chunk": 24, "total_s": 0.7917, "ready_s": 25.7924, "late_s": 0.7924, "is_listen": false, "text": " for the CTA.", "audio_s": 1.0}
+{"chunk": 25, "total_s": 0.6693, "ready_s": 26.6701, "late_s": 0.6701, "is_listen": false, "text": "", "audio_s": 1.12}
+{"chunk": 26, "total_s": 0.2223, "ready_s": 27.2232, "late_s": 0.2232, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 27, "total_s": 0.2244, "ready_s": 28.2252, "late_s": 0.2252, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 28, "total_s": 0.224, "ready_s": 29.2244, "late_s": 0.2244, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 29, "total_s": 0.2234, "ready_s": 30.2237, "late_s": 0.2237, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 30, "total_s": 0.2242, "ready_s": 31.2251, "late_s": 0.2251, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 31, "total_s": 0.3685, "ready_s": 32.3692, "late_s": 0.3692, "is_listen": false, "text": " It depends on", "audio_s": 0.0}
+{"chunk": 32, "total_s": 0.7907, "ready_s": 33.7911, "late_s": 0.7911, "is_listen": false, "text": " where you're headed, but", "audio_s": 1.0}
+{"chunk": 33, "total_s": 0.6879, "ready_s": 34.6883, "late_s": 0.6883, "is_listen": false, "text": " generally expect", "audio_s": 1.0}
+{"chunk": 34, "total_s": 0.768, "ready_s": 35.7683, "late_s": 0.7683, "is_listen": false, "text": " about 30 minutes", "audio_s": 1.0}
+{"chunk": 35, "total_s": 0.7428, "ready_s": 36.7432, "late_s": 0.7432, "is_listen": false, "text": " to an hour depending", "audio_s": 1.0}
+{"chunk": 36, "total_s": 0.723, "ready_s": 37.7236, "late_s": 0.7236, "is_listen": false, "text": " on your exact", "audio_s": 1.0}
+{"chunk": 37, "total_s": 0.6969, "ready_s": 38.6978, "late_s": 0.6978, "is_listen": false, "text": " destination.", "audio_s": 1.0}
+{"chunk": 38, "total_s": 0.5727, "ready_s": 39.5737, "late_s": 0.5737, "is_listen": false, "text": "", "audio_s": 0.96}
+{"chunk": 39, "total_s": 0.2311, "ready_s": 40.2316, "late_s": 0.2316, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 40, "total_s": 0.2331, "ready_s": 41.234, "late_s": 0.234, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 41, "total_s": 0.7831, "ready_s": 42.7834, "late_s": 0.7834, "is_listen": false, "text": " You're welcome!", "audio_s": 1.0}
+{"chunk": 42, "total_s": 0.7847, "ready_s": 43.7849, "late_s": 0.7849, "is_listen": false, "text": " Have a great trip.", "audio_s": 1.0}
+{"chunk": 43, "total_s": 0.5978, "ready_s": 44.5985, "late_s": 0.5985, "is_listen": false, "text": "", "audio_s": 0.92}
+{"chunk": 44, "total_s": 0.2379, "ready_s": 45.2389, "late_s": 0.2389, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 45, "total_s": 0.2398, "ready_s": 46.2399, "late_s": 0.2399, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 46, "total_s": 0.2521, "ready_s": 47.2522, "late_s": 0.2522, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 47, "total_s": 0.2407, "ready_s": 48.2416, "late_s": 0.2416, "is_listen": true, "text": "", "audio_s": 0.0}

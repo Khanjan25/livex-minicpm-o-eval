@@ -1,0 +1,104 @@
+{
+ "run_id": "q2_turns_1",
+ "job": {
+  "clip": "q2_turns_1",
+  "prompt": "You are a helpful assistant on a live video call. You can see the user through their camera. Answer briefly in spoken English.",
+  "seed": 0,
+  "ref_audio": "ref_en_dlc_1.wav",
+  "decode_mode": "greedy",
+  "paced": true
+ },
+ "env": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+ },
+ "playback": [
+  [
+   6.968,
+   7.968,
+   5
+  ],
+  [
+   7.968,
+   8.968,
+   6
+  ],
+  [
+   8.968,
+   9.968,
+   7
+  ],
+  [
+   9.968,
+   11.008,
+   8
+  ],
+  [
+   17.959,
+   18.959,
+   16
+  ],
+  [
+   18.959,
+   19.959,
+   17
+  ],
+  [
+   19.959,
+   20.959,
+   18
+  ],
+  [
+   20.959,
+   22.199,
+   19
+  ],
+  [
+   28.994,
+   29.994,
+   27
+  ],
+  [
+   29.994,
+   30.994,
+   28
+  ],
+  [
+   30.994,
+   31.994,
+   29
+  ],
+  [
+   31.994,
+   32.994,
+   30
+  ],
+  [
+   32.994,
+   33.994,
+   31
+  ],
+  [
+   33.994,
+   35.194,
+   32
+  ],
+  [
+   40.986,
+   41.986,
+   39
+  ],
+  [
+   41.986,
+   42.986,
+   40
+  ],
+  [
+   42.986,
+   43.626,
+   41
+  ]
+ ],
+ "clock_playback": true
+}

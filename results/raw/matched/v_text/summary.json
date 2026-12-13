@@ -1,0 +1,34 @@
+{
+ "run_id": "v_text",
+ "job": {
+  "clip": "v_text",
+  "prompt": "You are a helpful assistant on a live video call. You can see the user through their camera. Answer briefly in spoken English.",
+  "seed": 0,
+  "ref_audio": "ref_en_dlc_1.wav",
+  "decode_mode": "greedy",
+  "paced": true
+ },
+ "env": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+ },
+ "playback": [
+  [
+   7.888,
+   8.888,
+   6
+  ],
+  [
+   8.924,
+   9.924,
+   7
+  ],
+  [
+   9.924,
+   11.164,
+   8
+  ]
+ ],
+ "clock_playback": true
+}

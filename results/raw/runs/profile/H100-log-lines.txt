@@ -1,0 +1,182 @@
+RESULT_PASS {"pass": "eager", "chunk": 0, "is_listen": false, "wall_s": 0.786}
+RESULT_PASS {"pass": "eager", "chunk": 1, "is_listen": false, "wall_s": 0.7068}
+RESULT_PASS {"pass": "eager", "chunk": 2, "is_listen": false, "wall_s": 0.6403}
+RESULT_PASS {"pass": "eager", "chunk": 3, "is_listen": false, "wall_s": 0.6951}
+RESULT_PASS {"pass": "eager", "chunk": 4, "is_listen": true, "wall_s": 0.1708}
+RESULT_PASS {"pass": "eager", "chunk": 5, "is_listen": true, "wall_s": 0.184}
+RESULT_PASS {"pass": "eager", "chunk": 6, "is_listen": false, "wall_s": 0.6183}
+RESULT_PASS {"pass": "eager", "chunk": 7, "is_listen": false, "wall_s": 0.6361}
+RESULT_PASS {"pass": "eager", "chunk": 8, "is_listen": false, "wall_s": 0.6594}
+RESULT_PASS {"pass": "eager", "chunk": 9, "is_listen": false, "wall_s": 0.5958}
+RESULT_PASS {"pass": "eager", "chunk": 10, "is_listen": false, "wall_s": 0.6833}
+RESULT_PASS {"pass": "eager", "chunk": 11, "is_listen": false, "wall_s": 0.6369}
+RESULT_PASS {"pass": "eager", "chunk": 12, "is_listen": false, "wall_s": 0.6822}
+RESULT_PASS {"pass": "eager", "chunk": 13, "is_listen": false, "wall_s": 0.6179}
+RESULT_PASS {"pass": "eager", "chunk": 14, "is_listen": false, "wall_s": 0.5012}
+RESULT_PASS {"pass": "eager", "chunk": 15, "is_listen": true, "wall_s": 0.1832}
+RESULT_PASS {"pass": "eager", "chunk": 16, "is_listen": false, "wall_s": 0.5773}
+RESULT_PASS {"pass": "eager", "chunk": 17, "is_listen": false, "wall_s": 0.6154}
+RESULT_PASS {"pass": "eager", "chunk": 18, "is_listen": false, "wall_s": 0.6447}
+RESULT_PASS {"pass": "eager", "chunk": 19, "is_listen": false, "wall_s": 0.6162}
+RESULT_PASS {"pass": "eager", "chunk": 20, "is_listen": false, "wall_s": 0.6158}
+RESULT_PASS {"pass": "eager", "chunk": 21, "is_listen": false, "wall_s": 0.7009}
+RESULT_PASS {"pass": "eager", "chunk": 22, "is_listen": true, "wall_s": 0.1814}
+RESULT_PASS {"pass": "eager", "chunk": 23, "is_listen": true, "wall_s": 0.1799}
+RESULT_PASS {"pass": "eager", "chunk": 24, "is_listen": true, "wall_s": 0.1799}
+RESULT_PASS {"pass": "eager", "chunk": 25, "is_listen": true, "wall_s": 0.1748}
+RESULT_PASS {"pass": "eager", "chunk": 26, "is_listen": true, "wall_s": 0.1802}
+RESULT_PASS {"pass": "eager", "chunk": 27, "is_listen": false, "wall_s": 0.6553}
+RESULT_PASS {"pass": "eager", "chunk": 28, "is_listen": false, "wall_s": 0.6449}
+RESULT_PASS {"pass": "eager", "chunk": 29, "is_listen": false, "wall_s": 0.7002}
+RESULT_PASS {"pass": "eager", "chunk": 30, "is_listen": false, "wall_s": 0.7119}
+RESULT_PASS {"pass": "eager", "chunk": 31, "is_listen": false, "wall_s": 0.6872}
+RESULT_PASS {"pass": "eager", "chunk": 32, "is_listen": false, "wall_s": 0.785}
+RESULT_PASS {"pass": "eager", "chunk": 33, "is_listen": false, "wall_s": 0.7041}
+RESULT_PASS {"pass": "eager", "chunk": 34, "is_listen": true, "wall_s": 0.1932}
+RESULT_PASS {"pass": "eager", "chunk": 35, "is_listen": true, "wall_s": 0.1946}
+RESULT_PASS {"pass": "eager", "chunk": 36, "is_listen": true, "wall_s": 0.1892}
+RESULT_PASS {"pass": "eager", "chunk": 37, "is_listen": true, "wall_s": 0.1931}
+RESULT_PASS {"pass": "eager", "chunk": 38, "is_listen": false, "wall_s": 0.6991}
+RESULT_PASS {"pass": "eager", "chunk": 39, "is_listen": false, "wall_s": 0.6256}
+RESULT_PASS {"pass": "eager", "chunk": 40, "is_listen": false, "wall_s": 0.628}
+RESULT_PASS {"pass": "eager", "chunk": 41, "is_listen": false, "wall_s": 0.681}
+RESULT_PASS {"pass": "eager", "chunk": 42, "is_listen": true, "wall_s": 0.1836}
+RESULT_PASS {"pass": "eager", "chunk": 43, "is_listen": true, "wall_s": 0.1755}
+RESULT_PASS {"pass": "eager", "chunk": 44, "is_listen": true, "wall_s": 0.1756}
+RESULT_JSON {"chunk": 0, "is_listen": false, "wall_s": 0.8066, "gpu_busy_s": 0.2171, "kernels": 51293, "text": " Hey, what's up"}
+RESULT_JSON {"chunk": 1, "is_listen": false, "wall_s": 0.9457, "gpu_busy_s": 0.2351, "kernels": 63353, "text": " man?"}
+RESULT_JSON {"chunk": 2, "is_listen": false, "wall_s": 0.6747, "gpu_busy_s": 0.173, "kernels": 38724, "text": ""}
+RESULT_JSON {"chunk": 3, "is_listen": true, "wall_s": 0.2857, "gpu_busy_s": 0.0912, "kernels": 17567, "text": ""}
+RESULT_JSON {"chunk": 4, "is_listen": true, "wall_s": 0.2907, "gpu_busy_s": 0.0922, "kernels": 17639, "text": ""}
+RESULT_JSON {"chunk": 5, "is_listen": false, "wall_s": 0.7701, "gpu_busy_s": 0.2008, "kernels": 45601, "text": " Oh, the"}
+RESULT_JSON {"chunk": 6, "is_listen": false, "wall_s": 1.0728, "gpu_busy_s": 0.264, "kernels": 68279, "text": " capital of Japan is"}
+RESULT_JSON {"chunk": 7, "is_listen": false, "wall_s": 1.0771, "gpu_busy_s": 0.2686, "kernels": 68277, "text": " Tokyo. It's"}
+RESULT_JSON {"chunk": 8, "is_listen": false, "wall_s": 1.1661, "gpu_busy_s": 0.2827, "kernels": 70810, "text": " a huge city with lots"}
+RESULT_JSON {"chunk": 9, "is_listen": false, "wall_s": 1.1392, "gpu_busy_s": 0.2736, "kernels": 68376, "text": " of skyscrapers"}
+RESULT_JSON {"chunk": 10, "is_listen": false, "wall_s": 1.1142, "gpu_busy_s": 0.287, "kernels": 70805, "text": " and really busy streets."}
+RESULT_JSON {"chunk": 11, "is_listen": false, "wall_s": 1.0526, "gpu_busy_s": 0.2773, "kernels": 68409, "text": " Have you ever been"}
+RESULT_JSON {"chunk": 12, "is_listen": false, "wall_s": 1.182, "gpu_busy_s": 0.3087, "kernels": 76023, "text": " there?"}
+RESULT_JSON {"chunk": 13, "is_listen": true, "wall_s": 0.306, "gpu_busy_s": 0.0998, "kernels": 17645, "text": ""}
+RESULT_JSON {"chunk": 14, "is_listen": true, "wall_s": 0.2868, "gpu_busy_s": 0.1007, "kernels": 17573, "text": ""}
+RESULT_JSON {"chunk": 15, "is_listen": false, "wall_s": 0.7821, "gpu_busy_s": 0.2265, "kernels": 49101, "text": " That's easy,"}
+RESULT_JSON {"chunk": 16, "is_listen": false, "wall_s": 0.9825, "gpu_busy_s": 0.2517, "kernels": 63422, "text": " there are"}
+RESULT_JSON {"chunk": 17, "is_listen": false, "wall_s": 1.1094, "gpu_busy_s": 0.293, "kernels": 70916, "text": " 120 minutes"}
+RESULT_JSON {"chunk": 18, "is_listen": false, "wall_s": 1.1211, "gpu_busy_s": 0.2963, "kernels": 70938, "text": " in two hours. Just"}
+RESULT_JSON {"chunk": 19, "is_listen": false, "wall_s": 0.9468, "gpu_busy_s": 0.2477, "kernels": 60991, "text": " multiply"}
+RESULT_JSON {"chunk": 20, "is_listen": false, "wall_s": 1.0816, "gpu_busy_s": 0.2866, "kernels": 68406, "text": " 60 by"}
+RESULT_JSON {"chunk": 21, "is_listen": false, "wall_s": 1.2318, "gpu_busy_s": 0.331, "kernels": 78598, "text": " 2."}
+RESULT_JSON {"chunk": 22, "is_listen": true, "wall_s": 0.3134, "gpu_busy_s": 0.1079, "kernels": 17572, "text": ""}
+RESULT_JSON {"chunk": 23, "is_listen": true, "wall_s": 0.306, "gpu_busy_s": 0.1089, "kernels": 17595, "text": ""}
+RESULT_JSON {"chunk": 24, "is_listen": true, "wall_s": 0.2997, "gpu_busy_s": 0.11, "kernels": 17643, "text": ""}
+RESULT_JSON {"chunk": 25, "is_listen": true, "wall_s": 0.2952, "gpu_busy_s": 0.1114, "kernels": 17642, "text": ""}
+RESULT_JSON {"chunk": 26, "is_listen": true, "wall_s": 0.2828, "gpu_busy_s": 0.1119, "kernels": 17642, "text": ""}
+RESULT_JSON {"chunk": 27, "is_listen": false, "wall_s": 1.0726, "gpu_busy_s": 0.3035, "kernels": 70723, "text": " Sure thing, try keeping"}
+RESULT_JSON {"chunk": 28, "is_listen": false, "wall_s": 1.0802, "gpu_busy_s": 0.2938, "kernels": 68431, "text": " your phone out of"}
+RESULT_JSON {"chunk": 29, "is_listen": false, "wall_s": 1.2469, "gpu_busy_s": 0.3244, "kernels": 73494, "text": " the bedroom at night. The"}
+RESULT_JSON {"chunk": 30, "is_listen": false, "wall_s": 1.0379, "gpu_busy_s": 0.2859, "kernels": 66038, "text": " blue light can"}
+RESULT_JSON {"chunk": 31, "is_listen": false, "wall_s": 1.1093, "gpu_busy_s": 0.3141, "kernels": 70991, "text": " mess with your sleep cycle"}
+RESULT_JSON {"chunk": 32, "is_listen": false, "wall_s": 1.0342, "gpu_busy_s": 0.3028, "kernels": 68555, "text": " and make it harder"}
+RESULT_JSON {"chunk": 33, "is_listen": false, "wall_s": 1.1118, "gpu_busy_s": 0.3042, "kernels": 68629, "text": " to fall asleep."}
+RESULT_JSON {"chunk": 34, "is_listen": false, "wall_s": 1.0932, "gpu_busy_s": 0.3078, "kernels": 71178, "text": ""}
+RESULT_JSON {"chunk": 35, "is_listen": true, "wall_s": 0.2847, "gpu_busy_s": 0.1194, "kernels": 17525, "text": ""}
+RESULT_JSON {"chunk": 36, "is_listen": true, "wall_s": 0.2901, "gpu_busy_s": 0.1213, "kernels": 17644, "text": ""}
+RESULT_JSON {"chunk": 37, "is_listen": true, "wall_s": 0.3075, "gpu_busy_s": 0.1224, "kernels": 17644, "text": ""}
+RESULT_JSON {"chunk": 38, "is_listen": true, "wall_s": 0.3018, "gpu_busy_s": 0.1233, "kernels": 17571, "text": ""}
+RESULT_JSON {"chunk": 39, "is_listen": false, "wall_s": 1.054, "gpu_busy_s": 0.2854, "kernels": 60981, "text": " Alright, no"}
+RESULT_JSON {"chunk": 40, "is_listen": false, "wall_s": 1.0895, "gpu_busy_s": 0.34, "kernels": 73601, "text": " problem. See you later."}
+RESULT_JSON {"chunk": 41, "is_listen": false, "wall_s": 1.1022, "gpu_busy_s": 0.3138, "kernels": 71060, "text": ""}
+RESULT_JSON {"chunk": 42, "is_listen": true, "wall_s": 0.2825, "gpu_busy_s": 0.124, "kernels": 17642, "text": ""}
+RESULT_JSON {"chunk": 43, "is_listen": true, "wall_s": 0.2856, "gpu_busy_s": 0.1254, "kernels": 17569, "text": ""}
+RESULT_JSON {"chunk": 44, "is_listen": true, "wall_s": 0.2828, "gpu_busy_s": 0.1262, "kernels": 17593, "text": ""}
+RESULT_TOP [{"op": "cudaLaunchKernel", "calls": 1655585, "self_cpu_s": 5.264, "self_gpu_s": 0.0}, {"op": "aten::mm", "calls": 182616, "self_cpu_s": 2.24, "self_gpu_s": 2.681}, {"op": "aten::mul", "calls": 341620, "self_cpu_s": 1.489, "self_gpu_s": 0.651}, {"op": "aten::add", "calls": 253025, "self_cpu_s": 1.059, "self_gpu_s": 0.39}, {"op": "aten::cat", "calls": 139803, "self_cpu_s": 0.789, "self_gpu_s": 0.511}, {"op": "aten::copy_", "calls": 264307, "self_cpu_s": 0.726, "self_gpu_s": 0.97}, {"op": "cuLaunchKernelEx", "calls": 192492, "self_cpu_s": 0.652, "self_gpu_s": 0.0}, {"op": "aten::addmm", "calls": 48802, "self_cpu_s": 0.605, "self_gpu_s": 0.789}, {"op": "aten::empty", "calls": 270065, "self_cpu_s": 0.595, "self_gpu_s": 0.0}, {"op": "aten::cudnn_convolution", "calls": 13452, "self_cpu_s": 0.535, "self_gpu_s": 0.325}, {"op": "aten::empty_strided", "calls": 204892, "self_cpu_s": 0.496, "self_gpu_s": 0.0}, {"op": "aten::mean", "calls": 76859, "self_cpu_s": 0.444, "self_gpu_s": 0.204}, {"op": "aten::matmul", "calls": 213215, "self_cpu_s": 0.439, "self_gpu_s": 0.0}, {"op": "aten::pow", "calls": 80560, "self_cpu_s": 0.438, "self_gpu_s": 0.103}, {"op": "aten::as_strided", "calls": 1150807, "self_cpu_s": 0.366, "self_gpu_s": 0.0}, {"op": "aten::slice", "calls": 381742, "self_cpu_s": 0.339, "self_gpu_s": 0.0}, {"op": "aten::linear", "calls": 231389, "self_cpu_s": 0.331, "self_gpu_s": 0.0}, {"op": "aten::transpose", "calls": 475197, "self_cpu_s": 0.328, "self_gpu_s": 0.0}, {"op": "aten::bmm", "calls": 30628, "self_cpu_s": 0.326, "self_gpu_s": 0.15}, {"op": "aten::reshape", "calls": 384176, "self_cpu_s": 0.293, "self_gpu_s": 0.0}, {"op": "aten::rsqrt", "calls": 76830, "self_cpu_s": 0.286, "self_gpu_s": 0.102}, {"op": "aten::_to_copy", "calls": 189564, "self_cpu_s": 0.283, "self_gpu_s": 0.0}, {"op": "aten::neg", "calls": 51408, "self_cpu_s": 0.222, "self_gpu_s": 0.099}, {"op": "aten::native_layer_norm", "calls": 35872, "self_cpu_s": 0.221, "self_gpu_s": 0.112}, {"op": "cudaStreamSynchronize", "calls": 5975, "self_cpu_s": 0.215, "self_gpu_s": 0.0}]
+RESULT_PASS {"pass": "compiled_first", "chunk": 0, "is_listen": false, "wall_s": 0.5948}
+RESULT_PASS {"pass": "compiled_first", "chunk": 1, "is_listen": false, "wall_s": 0.7097}
+RESULT_PASS {"pass": "compiled_first", "chunk": 2, "is_listen": false, "wall_s": 0.4758}
+RESULT_PASS {"pass": "compiled_first", "chunk": 3, "is_listen": true, "wall_s": 0.2096}
+RESULT_PASS {"pass": "compiled_first", "chunk": 4, "is_listen": true, "wall_s": 0.2087}
+RESULT_PASS {"pass": "compiled_first", "chunk": 5, "is_listen": false, "wall_s": 0.5279}
+RESULT_PASS {"pass": "compiled_first", "chunk": 6, "is_listen": false, "wall_s": 0.7382}
+RESULT_PASS {"pass": "compiled_first", "chunk": 7, "is_listen": false, "wall_s": 0.7579}
+RESULT_PASS {"pass": "compiled_first", "chunk": 8, "is_listen": false, "wall_s": 0.7342}
+RESULT_PASS {"pass": "compiled_first", "chunk": 9, "is_listen": false, "wall_s": 0.754}
+RESULT_PASS {"pass": "compiled_first", "chunk": 10, "is_listen": false, "wall_s": 0.755}
+RESULT_PASS {"pass": "compiled_first", "chunk": 11, "is_listen": false, "wall_s": 0.755}
+RESULT_PASS {"pass": "compiled_first", "chunk": 12, "is_listen": false, "wall_s": 0.717}
+RESULT_PASS {"pass": "compiled_first", "chunk": 13, "is_listen": false, "wall_s": 0.8958}
+RESULT_PASS {"pass": "compiled_first", "chunk": 14, "is_listen": false, "wall_s": 0.7179}
+RESULT_PASS {"pass": "compiled_first", "chunk": 15, "is_listen": false, "wall_s": 0.7317}
+RESULT_PASS {"pass": "compiled_first", "chunk": 16, "is_listen": false, "wall_s": 0.7131}
+RESULT_PASS {"pass": "compiled_first", "chunk": 17, "is_listen": false, "wall_s": 0.7916}
+RESULT_PASS {"pass": "compiled_first", "chunk": 18, "is_listen": false, "wall_s": 0.7765}
+RESULT_PASS {"pass": "compiled_first", "chunk": 19, "is_listen": false, "wall_s": 0.7437}
+RESULT_PASS {"pass": "compiled_first", "chunk": 20, "is_listen": false, "wall_s": 0.8105}
+RESULT_PASS {"pass": "compiled_first", "chunk": 21, "is_listen": false, "wall_s": 0.8376}
+RESULT_PASS {"pass": "compiled_first", "chunk": 22, "is_listen": false, "wall_s": 0.8052}
+RESULT_PASS {"pass": "compiled_first", "chunk": 23, "is_listen": false, "wall_s": 0.7512}
+RESULT_PASS {"pass": "compiled_first", "chunk": 24, "is_listen": false, "wall_s": 0.9474}
+RESULT_PASS {"pass": "compiled_first", "chunk": 25, "is_listen": true, "wall_s": 0.2239}
+RESULT_PASS {"pass": "compiled_first", "chunk": 26, "is_listen": true, "wall_s": 0.2225}
+RESULT_PASS {"pass": "compiled_first", "chunk": 27, "is_listen": false, "wall_s": 0.6875}
+RESULT_PASS {"pass": "compiled_first", "chunk": 28, "is_listen": false, "wall_s": 0.7355}
+RESULT_PASS {"pass": "compiled_first", "chunk": 29, "is_listen": false, "wall_s": 0.8063}
+RESULT_PASS {"pass": "compiled_first", "chunk": 30, "is_listen": false, "wall_s": 0.7656}
+RESULT_PASS {"pass": "compiled_first", "chunk": 31, "is_listen": false, "wall_s": 0.7592}
+RESULT_PASS {"pass": "compiled_first", "chunk": 32, "is_listen": false, "wall_s": 0.7514}
+RESULT_PASS {"pass": "compiled_first", "chunk": 33, "is_listen": false, "wall_s": 0.809}
+RESULT_PASS {"pass": "compiled_first", "chunk": 34, "is_listen": false, "wall_s": 0.7177}
+RESULT_PASS {"pass": "compiled_first", "chunk": 35, "is_listen": false, "wall_s": 0.7571}
+RESULT_PASS {"pass": "compiled_first", "chunk": 36, "is_listen": false, "wall_s": 0.7388}
+RESULT_PASS {"pass": "compiled_first", "chunk": 37, "is_listen": false, "wall_s": 0.6937}
+RESULT_PASS {"pass": "compiled_first", "chunk": 38, "is_listen": true, "wall_s": 0.2261}
+RESULT_PASS {"pass": "compiled_first", "chunk": 39, "is_listen": false, "wall_s": 0.8139}
+RESULT_PASS {"pass": "compiled_first", "chunk": 40, "is_listen": false, "wall_s": 0.7198}
+RESULT_PASS {"pass": "compiled_first", "chunk": 41, "is_listen": false, "wall_s": 0.7642}
+RESULT_PASS {"pass": "compiled_first", "chunk": 42, "is_listen": false, "wall_s": 0.4879}
+RESULT_PASS {"pass": "compiled_first", "chunk": 43, "is_listen": true, "wall_s": 0.2233}
+RESULT_PASS {"pass": "compiled_first", "chunk": 44, "is_listen": true, "wall_s": 0.2237}
+RESULT_PASS {"pass": "compiled_second", "chunk": 0, "is_listen": false, "wall_s": 0.5956}
+RESULT_PASS {"pass": "compiled_second", "chunk": 1, "is_listen": false, "wall_s": 0.7354}
+RESULT_PASS {"pass": "compiled_second", "chunk": 2, "is_listen": false, "wall_s": 0.4791}
+RESULT_PASS {"pass": "compiled_second", "chunk": 3, "is_listen": true, "wall_s": 0.2206}
+RESULT_PASS {"pass": "compiled_second", "chunk": 4, "is_listen": true, "wall_s": 0.22}
+RESULT_PASS {"pass": "compiled_second", "chunk": 5, "is_listen": false, "wall_s": 0.3594}
+RESULT_PASS {"pass": "compiled_second", "chunk": 6, "is_listen": false, "wall_s": 0.826}
+RESULT_PASS {"pass": "compiled_second", "chunk": 7, "is_listen": false, "wall_s": 0.8227}
+RESULT_PASS {"pass": "compiled_second", "chunk": 8, "is_listen": true, "wall_s": 0.2178}
+RESULT_PASS {"pass": "compiled_second", "chunk": 9, "is_listen": true, "wall_s": 0.2209}
+RESULT_PASS {"pass": "compiled_second", "chunk": 10, "is_listen": true, "wall_s": 0.2115}
+RESULT_PASS {"pass": "compiled_second", "chunk": 11, "is_listen": true, "wall_s": 0.2078}
+RESULT_PASS {"pass": "compiled_second", "chunk": 12, "is_listen": true, "wall_s": 0.2156}
+RESULT_PASS {"pass": "compiled_second", "chunk": 13, "is_listen": true, "wall_s": 0.2156}
+RESULT_PASS {"pass": "compiled_second", "chunk": 14, "is_listen": true, "wall_s": 0.2214}
+RESULT_PASS {"pass": "compiled_second", "chunk": 15, "is_listen": true, "wall_s": 0.221}
+RESULT_PASS {"pass": "compiled_second", "chunk": 16, "is_listen": false, "wall_s": 0.8004}
+RESULT_PASS {"pass": "compiled_second", "chunk": 17, "is_listen": false, "wall_s": 0.7513}
+RESULT_PASS {"pass": "compiled_second", "chunk": 18, "is_listen": false, "wall_s": 0.7347}
+RESULT_PASS {"pass": "compiled_second", "chunk": 19, "is_listen": false, "wall_s": 0.6754}
+RESULT_PASS {"pass": "compiled_second", "chunk": 20, "is_listen": false, "wall_s": 0.8024}
+RESULT_PASS {"pass": "compiled_second", "chunk": 21, "is_listen": false, "wall_s": 0.607}
+RESULT_PASS {"pass": "compiled_second", "chunk": 22, "is_listen": true, "wall_s": 0.2084}
+RESULT_PASS {"pass": "compiled_second", "chunk": 23, "is_listen": true, "wall_s": 0.2091}
+RESULT_PASS {"pass": "compiled_second", "chunk": 24, "is_listen": true, "wall_s": 0.2071}
+RESULT_PASS {"pass": "compiled_second", "chunk": 25, "is_listen": true, "wall_s": 0.2172}
+RESULT_PASS {"pass": "compiled_second", "chunk": 26, "is_listen": true, "wall_s": 0.2163}
+RESULT_PASS {"pass": "compiled_second", "chunk": 27, "is_listen": false, "wall_s": 0.5095}
+RESULT_PASS {"pass": "compiled_second", "chunk": 28, "is_listen": false, "wall_s": 0.7271}
+RESULT_PASS {"pass": "compiled_second", "chunk": 29, "is_listen": false, "wall_s": 0.7399}
+RESULT_PASS {"pass": "compiled_second", "chunk": 30, "is_listen": false, "wall_s": 0.7176}
+RESULT_PASS {"pass": "compiled_second", "chunk": 31, "is_listen": false, "wall_s": 0.7323}
+RESULT_PASS {"pass": "compiled_second", "chunk": 32, "is_listen": false, "wall_s": 0.6801}
+RESULT_PASS {"pass": "compiled_second", "chunk": 33, "is_listen": false, "wall_s": 0.7424}
+RESULT_PASS {"pass": "compiled_second", "chunk": 34, "is_listen": false, "wall_s": 0.7342}
+RESULT_PASS {"pass": "compiled_second", "chunk": 35, "is_listen": false, "wall_s": 0.712}
+RESULT_PASS {"pass": "compiled_second", "chunk": 36, "is_listen": false, "wall_s": 0.8001}
+RESULT_PASS {"pass": "compiled_second", "chunk": 37, "is_listen": false, "wall_s": 0.7518}
+RESULT_PASS {"pass": "compiled_second", "chunk": 38, "is_listen": true, "wall_s": 0.2135}
+RESULT_PASS {"pass": "compiled_second", "chunk": 39, "is_listen": false, "wall_s": 0.663}
+RESULT_PASS {"pass": "compiled_second", "chunk": 40, "is_listen": false, "wall_s": 0.7102}
+RESULT_PASS {"pass": "compiled_second", "chunk": 41, "is_listen": false, "wall_s": 0.4993}
+RESULT_PASS {"pass": "compiled_second", "chunk": 42, "is_listen": true, "wall_s": 0.2108}
+RESULT_PASS {"pass": "compiled_second", "chunk": 43, "is_listen": true, "wall_s": 0.2183}
+RESULT_PASS {"pass": "compiled_second", "chunk": 44, "is_listen": true, "wall_s": 0.2102}
+RESULT_NOTE {"pass": "compiled", "total_s": 55.4}

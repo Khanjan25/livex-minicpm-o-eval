@@ -1,0 +1,64 @@
+{
+ "run_id": "barge_3",
+ "job": {
+  "clip": "barge_3",
+  "prompt": "You are a friendly airport help-desk assistant on a video kiosk. Greet people who approach or wave, answer briefly in English, and stay quiet when nobody needs you.",
+  "seed": 0,
+  "ref_audio": "ref_en_dlc_1.wav",
+  "decode_mode": "greedy",
+  "paced": true
+ },
+ "env": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+ },
+ "playback": [
+  [
+   9.928,
+   10.928,
+   8
+  ],
+  [
+   10.928,
+   11.928,
+   9
+  ],
+  [
+   11.928,
+   12.928,
+   10
+  ],
+  [
+   12.928,
+   13.928,
+   11
+  ],
+  [
+   13.928,
+   14.928,
+   12
+  ],
+  [
+   14.951,
+   15.951,
+   13
+  ],
+  [
+   15.951,
+   16.951,
+   14
+  ],
+  [
+   16.951,
+   17.951,
+   15
+  ],
+  [
+   18.002,
+   19.362,
+   16
+  ]
+ ],
+ "clock_playback": true
+}

@@ -6,9 +6,9 @@ from the transcript plus the latest camera frame, and Kokoro-82M speaks the firs
 sentence while the rest is still being written. Everything runs on one A100 80GB in
 plain transformers, like the MiniCPM-o run, with no serving engine on either side.
 
-    modal run modal/2026-12-13-cascade-baseline.py::main --smoke   # one clip
-    modal run modal/2026-12-13-cascade-baseline.py::main           # all clips
-    modal run modal/2026-12-13-cascade-baseline.py::main --noise-only --vad-threshold 0.9
+    modal run modal/cascade-baseline.py::main --smoke   # one clip
+    modal run modal/cascade-baseline.py::main           # all clips
+    modal run modal/cascade-baseline.py::main --noise-only --vad-threshold 0.9
 
 Results are written locally to results/raw/runs/cascade-A100/<clip>/.
 
@@ -81,6 +81,9 @@ image = (
     .run_commands(
         f"python -c \"from huggingface_hub import snapshot_download as s; s('{LLM_ID}'); s('{ASR_ID}')\"",
     )
+    # noise suppression for the --denoise run, added last so the layers above stay cached
+    .pip_install("speechbrain==1.0.3")
+    .run_commands("python -c \"from huggingface_hub import snapshot_download as s; s('speechbrain/sepformer-wham16k-enhancement')\"")
     .add_local_dir(CLIPS_LOCAL, "/clips")
 )
 
@@ -121,7 +124,7 @@ def _vad_events(wav, vad_model, threshold=0.5):
 
 
 @app.function(image=image, gpu=GPU, timeout=TIMEOUT_S, cpu=4, memory=32 * 1024)
-def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5) -> dict:
+def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, denoise: bool = False) -> dict:
     import threading
 
     import numpy as np
@@ -141,6 +144,12 @@ def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5) -
                    feature_extractor=asr_proc.feature_extractor, device="cuda", chunk_length_s=30)
     tts = KPipeline(lang_code="a", device="cuda")
     vad = load_silero_vad()
+    enhancer = None
+    if denoise:
+        # SepFormer trained on WHAM!, speech mixed with real cafe and bar noise, at 16 kHz
+        from speechbrain.inference.separation import SepformerSeparation
+        enhancer = SepformerSeparation.from_hparams("speechbrain/sepformer-wham16k-enhancement",
+                                                    savedir="/tmp/sepformer", run_opts={"device": "cuda"})
     load_s = time.time() - t_load
     manifest = {c["id"]: c for c in json.load(open("/clips/manifest.json"))["clips"]}
 
@@ -203,6 +212,22 @@ def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5) -
         clip = manifest[cid]
         wav, sr = sf.read(os.path.join("/clips", clip["wav"]), dtype="float32")
         assert sr == SR, sr
+        denoise_rtf = None
+        if enhancer is not None:
+            # enhance in 1 s blocks, as a live system would, and time it
+            t_dn = time.time()
+            blocks = []
+            for b0 in range(0, len(wav), SR):
+                blk = torch.from_numpy(wav[b0:b0 + SR]).unsqueeze(0).cuda()
+                if blk.shape[1] < 400:
+                    blocks.append(wav[b0:b0 + SR])
+                    continue
+                with torch.no_grad():
+                    est = enhancer.separate_batch(blk)[0, :, 0].float().cpu().numpy()
+                blocks.append(est[:blk.shape[1]])
+            sync()
+            wav = np.concatenate(blocks).astype(np.float32)
+            denoise_rtf = round((time.time() - t_dn) / (len(wav) / SR), 3)
         frames = _frames(os.path.join("/clips", clip["mp4"]))
         events = _vad_events(wav, vad, vad_threshold)
         ends = [t for k, t in events if k == "end"]
@@ -240,18 +265,20 @@ def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5) -
             turns.append(rec)
             print(cid, u["tag"], rec["wall_s"], "|", user_text, "->", text[:90])
         out["clips"][cid] = {"prompt": clip.get("prompt", "default"), "group": clip["group"], "turns": turns,
-                             "vad_events": events, "vram_peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)}
+                             "vad_events": events, "denoise_rtf": denoise_rtf, "vram_peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)}
+    out["env"]["denoise"] = "speechbrain/sepformer-wham16k-enhancement, 1 s blocks" if denoise else None
+    print("RESULT_JSON " + json.dumps(out, default=str, ensure_ascii=False))
     # plain JSON types only: the local client has no torch to unpickle with
     return json.loads(json.dumps(out, default=str))
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5):
+def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5, denoise: bool = False):
     ids = ["q2_turns_1"] if smoke else [c for c in CLIPS if "snr" in c] if noise_only else CLIPS
     t = time.time()
-    res = run.remote(ids, vad_threshold=vad_threshold)
+    res = run.remote(ids, vad_threshold=vad_threshold, denoise=denoise)
     res["env"]["wall_clock_s"] = round(time.time() - t, 1)
-    tag = "smoke" if smoke else "all" if not noise_only else f"noise_vad{int(vad_threshold * 100)}"
+    tag = "smoke" if smoke else "all" if not noise_only else f"noise_vad{int(vad_threshold * 100)}" + ("_denoised" if denoise else "")
     os.makedirs(OUT_LOCAL, exist_ok=True)
     with open(os.path.join(OUT_LOCAL, f"{tag}.json"), "w") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)

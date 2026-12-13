@@ -1,8 +1,8 @@
 # Test plan: MiniCPM-o 4.5 for LiveX real-time avatars
 
-The plan as written on 2026-12-09, before any GPU run. The run that actually happened was a cut-down version of it, described with what changed in [2026-12-13-lean-run.md](2026-12-13-lean-run.md).
+The plan as written on 2026-12-09, before any GPU run. The run that actually happened was a cut-down version of it, described with what changed in [lean-run.md](lean-run.md).
 
-Background and sources: [2026-12-09-research-summary.md](2026-12-09-research-summary.md). **(guess)** and **(estimate)** mark anything not read from a source.
+Background and sources: [research-summary.md](research-summary.md). **(guess)** and **(estimate)** mark anything not read from a source.
 
 ## The one question
 

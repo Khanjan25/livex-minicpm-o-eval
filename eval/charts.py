@@ -1,7 +1,7 @@
 """Draw the report charts from the lean run and comparison outputs.
 
 Usage:
-    python eval/2026-12-13-charts.py results/raw results/tables report/figures
+    python eval/charts.py results/raw results/tables report/figures
 """
 
 import csv
@@ -69,7 +69,7 @@ def speed_chart(raw, out):
     ax.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
     ax.set_title("Speaking is the bottleneck. A100 nearly keeps up, L40S doesn't", loc="left", fontsize=10, color=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "2026-12-13-compute-per-chunk.png"))
+    fig.savefig(os.path.join(out, "compute-per-chunk.png"))
     plt.close(fig)
     return dict(zip([n for _, n in batches], zip(listen, speak)))
 
@@ -102,7 +102,7 @@ def long_chart(raw, tables, out):
     a2.legend([plt.Line2D([], [], color=c, linewidth=2) for _, _, c in runs], [n for _, n, _ in runs], frameon=False, fontsize=8, loc="upper left")
     fig.suptitle("With the default setting the context grows without limit and answers fall apart from minute 2.5", x=0.01, ha="left", fontsize=10, color=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "2026-12-13-long-session.png"))
+    fig.savefig(os.path.join(out, "long-session.png"))
     plt.close(fig)
     return p95
 
@@ -136,7 +136,7 @@ def compare_chart(tables, out):
     ax.legend(frameon=False, fontsize=8, loc="upper right", ncol=2)
     ax.set_title("Same A100, same clips. The cascade replies about 0.7 s sooner", loc="left", fontsize=10, color=INK)
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "2026-12-13-cascade-vs-minicpm.png"))
+    fig.savefig(os.path.join(out, "cascade-vs-minicpm.png"))
     plt.close(fig)
 
 

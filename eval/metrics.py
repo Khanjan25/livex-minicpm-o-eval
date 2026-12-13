@@ -1,10 +1,10 @@
 """Score the lean run: per-chunk replay logs -> per-question tables.
 
 Usage:
-    python eval/2026-12-13-metrics.py results/raw            # reads results/raw/{clips,runs}
-    python eval/2026-12-13-metrics.py results/raw --out results/tables
+    python eval/metrics.py results/raw            # reads results/raw/{clips,runs}
+    python eval/metrics.py results/raw --out results/tables
 
-Inputs (written by modal/2026-12-13-lean-run.py):
+Inputs (written by modal/lean-run.py):
     clips/manifest.json                         utterance times, expected keywords, windows
     runs/<batch>/<run_id>/summary.json          job, env, playback timeline
     runs/<batch>/<run_id>/chunks.jsonl          one row per 1 s chunk
@@ -14,7 +14,7 @@ Time conventions. Chunk k carries input seconds [k, k+1). Its output can only st
 playing at k+1 (the chunk must be complete) plus compute time. "Replay" latency
 ignores compute; "wall" latency adds the measured compute of the chunk that started
 speaking plus a 0.2 s client playback buffer. Model audio queues: a chunk's audio
-plays after audio already queued. All metric definitions are in docs/2026-12-13-lean-run.md.
+plays after audio already queued. All metric definitions are in docs/lean-run.md.
 
 Pure standard library, so it runs anywhere.
 """

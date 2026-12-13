@@ -6,33 +6,36 @@ DRAFT for Khanjan to edit. Numbers come from `results/tables/summary.md` and `re
 
 Not as the core of the avatar today. I'd build on a cascade and keep MiniCPM-o on watch.
 
-MiniCPM-o 4.5 sees well. It answered all nine vision questions right in both runs, and it kept answering in moderate crowd noise. But on an A100 a user waits a median of about 1.95 seconds from the end of their question to the start of its reply. I ran the obvious alternative on the same A100 and the same clips, a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro text-to-speech. It replied in a median 1.16 seconds and got every scored answer right, though its prompt made it refuse 3 of 36 fair requests.
+MiniCPM-o 4.5 sees well. It answered all nine vision questions right in both runs, and it kept answering in moderate crowd noise. But on an A100 a user waits a median of 2.14 seconds from the end of their question to the start of its reply, timed end to end in real time. I ran the obvious alternative on the same A100 and the same clips, a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro text-to-speech. It replied in a median 1.15 seconds and got every scored answer right, though its prompt made it refuse 3 of 36 fair requests.
 
-Out of the box MiniCPM-o also opens most sessions in Chinese before anyone speaks, keeps talking through interruptions, and breaks down from minute 2.5 of a conversation with its default settings. Each has a likely fix, covered below. It also needs a whole GPU per conversation.
+Out of the box MiniCPM-o also opens most sessions in Chinese before anyone speaks, keeps talking through interruptions, and breaks down from minute 2.5 of a conversation with its default settings. An English reference voice and a plain English prompt stopped the Chinese in every run I tried, and context mode held up for the full five minutes in the one run I gave it. Interruptions need a voice detector in the client, the same one a cascade has. It also needs a whole GPU per conversation.
 
-Its advantages showed up where the cascade failed. In crowd noise the cascade's voice detector never heard the user stop talking, so it never answered, while MiniCPM-o still answered 22 of 24 questions at moderate noise. MiniCPM-o can also speak first when it sees someone. Both matter in an airport. So I'd revisit it when its serving gets faster, or if LiveX finds that noise and speaking first matter more than reply time, and I'd rerun this harness to decide.
+Its advantages showed up where the cascade failed. In crowd noise the cascade's voice detector never heard the user stop talking, so it never answered, even with a noise suppression model in front of it, while MiniCPM-o still answered 22 of 24 questions at moderate noise. MiniCPM-o can also speak first when it sees someone. Both matter in an airport. So I'd revisit it when its serving gets faster, or if LiveX finds that noise and speaking first matter more than reply time, and I'd rerun this harness to decide.
 
-This is a first pass. The clips are synthetic voices over still images, each behaviour ran twice, and MiniCPM-o's A100 reply times are built from measured parts rather than timed end to end. Those limits make both systems look better than they will on a real kiosk, but they apply to both.
+This is a first pass. The clips are synthetic voices over still images, and each behaviour ran once or twice. Those limits make both systems look better than they will on a real kiosk, but they apply to both.
 
 ## Scorecard
 
-The pass marks are the ones in my test plan, `docs/2026-12-09-test-plan.md`, written before any run. Rows without a number mark pass if the model did the job.
+The pass marks are the ones in my test plan, `docs/test-plan.md`, written before any run. Rows without a number mark pass if the model did the job.
 
 | Requirement | Pass mark | MiniCPM-o 4.5 | Verdict |
 |---|---|---|---|
-| Median wait for a reply, A100 | 1.5 s or less | 1.95 s | Fail |
+| Median wait for a reply, A100, timed end to end | 1.5 s or less | 2.14 s | Fail |
 | Median wait for a reply, L40S | 1.5 s or less | 2.39 s | Fail |
 | Questions with no answer, clean audio | under 5 percent | 0 of 32 | Pass |
-| Questions with no answer, 10 dB crowd noise | under 5 percent | 2 of 24 | Fail |
-| Questions with no answer, 0 dB crowd noise | under 5 percent | 11 of 24 | Fail |
+| Questions with no answer, 10 dB crowd noise | under 10 percent | 2 of 24 | Pass |
+| Questions with no answer, 0 dB crowd noise | under 10 percent | 11 of 24 | Fail |
 | Vision answers correct, 9 questions run twice | 80 percent or more | 18 of 18 | Pass |
+| Makes up objects, empty hand | never | 0 of 2 with its prompt, 1 of 1 with the cascade's | Fail |
+| Greets a person holding a HELP sign | greets | 1 of 4 runs | Fail |
 | Opens in Chinese, default voice | never | 32 of 58 runs | Fail |
-| Opens in Chinese, English reference voice | never | 0 of 8 runs | Pass |
+| Opens in Chinese, English reference voice | never | 0 of 30 runs | Pass |
 | Compute per 1 s chunk while speaking, A100 | p95 under 0.85 s, none over 1 s | 0.77 s p95, 1 of 127 over 1 s | Fail, narrowly |
-| Compute per 1 s chunk while speaking, L40S | under 0.85 s | 1.17 s median | Fail |
+| Compute per 1 s chunk while speaking, H100 | p95 under 0.85 s, none over 1 s | 0.84 s p95, 0 of 127 over 1 s | Pass, narrowly |
+| Compute per 1 s chunk while speaking, L40S | p95 under 0.85 s, none over 1 s | 1.49 s p95 | Fail |
 | Stops talking when interrupted, no client help | within 2 s | 1 of 6 runs, 6 s late | Fail |
 | Five-minute session, default settings | answers to the end | breaks down from minute 2.5 | Fail |
-| Five-minute session, context mode | answers to the end | 8 of 9 answered, recall right | Pass |
+| Five-minute session, context mode, one run | answers to the end | 8 of 9 answered, recall right | Pass |
 | Facts from the system prompt | answers them | 5 of 6 | Pass |
 | Audio matches its own text, English turns | within 5 percent error | 65 of 116 turns | Fail |
 | Chinese in English replies | never | 4 of 116 turns | Fail |
@@ -41,19 +44,19 @@ Here's how it did against the cascade on the same A100 and the same clips.
 
 | Requirement | MiniCPM-o 4.5 | Cascade |
 |---|---|---|
-| Median wait for a reply, everyday questions | 1.95 s | 1.16 s |
-| Slowest 10 percent of those replies start after | 2.21 s | 1.23 s |
+| Median wait for a reply, everyday questions, A100 end to end | 2.24 s | 1.16 s |
+| Slowest 10 percent of those replies start after | 2.75 s | 1.23 s |
 | Scored answers right, clean audio, interruption clips left out | 36 of 38 | 19 of 19 |
 | Refused a fair request | none found by the same check | 3 of 36 replies |
-| Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12 |
+| Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, also 0 with noise suppression |
 | Can speak first | yes | no |
 | Conversations per GPU in real time | at most 1 | not tested |
 
-![Cascade vs MiniCPM-o](figures/2026-12-13-cascade-vs-minicpm.png)
+![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
 
-![Compute per chunk](figures/2026-12-13-compute-per-chunk.png)
+![Compute per chunk](figures/compute-per-chunk.png)
 
-![Long session](figures/2026-12-13-long-session.png)
+![Long session](figures/long-session.png)
 
 ## What I tested and why
 
@@ -67,7 +70,7 @@ The official API takes one chunk at a time, so I replayed clips through it chunk
 
 I didn't record webcam footage, so the clips are synthetic. Each is a rendered still, like a person, a card with text or a shape, with a synthetic English voice asking the questions. That's the easiest input either system will ever see, so treat every accuracy number here as a ceiling.
 
-There are 20 scripted clips plus 6 noisy copies, 26 in all, listed with their expected answers in `data/2026-12-13-clip-specs.json`.
+There are 20 scripted clips plus 6 noisy copies, 26 in all, listed with their expected answers in `data/clip-specs.json`.
 - Four ask everyday questions with pauses for the answers.
 - Three ask for a long answer and then interrupt it.
 - Eight are vision questions, including a card swapped mid-clip and an empty hand to check for made-up objects.
@@ -79,7 +82,7 @@ Three of the question clips also get copies with crowd chatter mixed in at 10 dB
 
 Every behaviour clip ran twice with different seeds, 58 runs in all. Two runs show whether a behaviour happens. They aren't enough for a tight rate, so read every rate below as rough. An answer counts as correct if its text contains an expected keyword, and I read the answers to check.
 
-Reply time runs from the moment the user's voice actually stops, measured from the waveform, to the moment the reply's audio could start playing. For MiniCPM-o that's the end of the 1 second chunk where it starts speaking, plus that chunk's compute, plus a 0.2 second playback buffer. The behaviour runs were on an L40S, so for the A100 and H100 I add each GPU's median compute for a speaking chunk rather than each turn's own. The A100 numbers are therefore an estimate built from measured parts, and its p90 understates the real tail a little.
+Reply time runs from the moment the user's voice actually stops, measured from the waveform, to the moment the reply's audio could start playing. For MiniCPM-o that's the end of the 1 second chunk where it starts speaking, plus that chunk's compute, plus a 0.2 second playback buffer. The behaviour runs were on an L40S, so for the A100 and H100 I add each GPU's median compute for a speaking chunk rather than each turn's own. The A100 numbers are therefore an estimate built from measured parts, so I also timed MiniCPM-o end to end on an A100, below.
 
 MiniCPM-o ran with its official duplex prompt, "Streaming Omni Conversation.", on most clips, and with an English kiosk or FAQ prompt on the rest. The cascade got a plain English prompt that asked for brief spoken answers. That difference favours the cascade on answer length and language, so I note it wherever it matters.
 
@@ -89,19 +92,25 @@ Three speed runs crashed before the model saw anything, because ffmpeg couldn't 
 
 ### Which GPU keeps up?
 
-The A100 nearly does. Listening to a 1 second chunk takes about 0.2 seconds on an A100 or H100 and 0.33 seconds on an L40S. Speaking takes 0.67 seconds at the median on an A100 and 0.77 seconds at p95, and one of 127 chunks went over a second, which misses the plan's mark of none. The L40S can't keep up. Its speaking chunks take 1.17 seconds, so it falls further behind every second it talks.
+The A100 nearly does. Listening to a 1 second chunk takes about 0.2 seconds on an A100 or H100 and 0.33 seconds on an L40S. Speaking takes 0.67 seconds at the median on an A100 and 0.77 seconds at p95, and one of 127 chunks went over a second, which misses the plan's mark of none. The L40S can't keep up. Its speaking chunks take 1.17 seconds, so it falls further behind every second it talks. One L40S machine was the exception. The last four noise runs landed on it, with the same software, and its speaking chunks took 0.79 seconds against 1.15 on the other. The profile below explains why. Most of a chunk is the CPU launching GPU work, so the host's CPU matters as much as the GPU, and the same goes for the slow A100 in the concurrency runs.
+
+The model card's 0.6 seconds isn't comparable. Its speed table gives it as the time to the first text token under vLLM on an RTX 4090, while a chunk here also writes the speech tokens and the waveform.
 
 The model reports where a speaking chunk's time goes. On the A100, about 0.15 seconds goes to reading in the new audio and frame, 0.15 to the language model writing its tokens, 0.23 to generating speech tokens and 0.12 to turning those into a waveform. So the speech side takes more than half the time, and that's where optimization should start, not the 8B language model.
 
-The H100 was no faster, at 0.75 seconds per speaking chunk, and every one of those four stages was slightly slower on it than on the A100. When a GPU with far more compute doesn't help, the time is going somewhere other than the math, so I profiled it. I asked Modal for an H100 and it placed the run on an H200, an even faster card. A median speaking chunk launched about 68,000 GPU kernels, and the GPU was actually running them for only 0.25 seconds. Against the 0.75 seconds a speaking chunk took unprofiled on the H100, the GPU sits idle about two thirds of the time while Python decides what to launch next. Listening chunks look the same, about 17,600 kernels and 0.10 seconds of GPU work. So a faster GPU can't help much. What would help is launching less, by capturing the per-token loops in CUDA graphs or fusing the small ops, and the floor is the 0.25 seconds of real GPU work. torch.compile was the obvious first try, and it made things worse. The first chunk took 511 seconds to compile, and after that speaking chunks took 0.98 seconds, with 11 of 79 chunks over a second.
+The H100 was no faster, at 0.75 seconds per speaking chunk, and every one of those four stages was slightly slower on it than on the A100. When a GPU with far more compute doesn't help, the time is going somewhere other than the math, so I profiled it on a pinned H100, timing each chunk once without the profiler and once with it. A median speaking chunk took 0.65 seconds, launched about 68,000 GPU kernels, and kept the GPU busy for only 0.29 seconds of that. So the GPU sits idle more than half of every speaking chunk while Python decides what to launch next. Listening chunks launched about 17,600 kernels for 0.11 seconds of GPU work out of 0.18. A first run that Modal moved to an H200 showed the same pattern, 0.25 seconds of GPU work per speaking chunk. That's why a faster GPU barely helps, and why the host's CPU matters. What would help is launching less.
+
+I made one attempt at that. torch.compile in reduce-overhead mode wraps the language model in CUDA graphs, which replay a whole sequence of kernels with one launch. It didn't help. Speaking chunks went from 0.65 to 0.73 seconds on the same card. The language model is only about a fifth of a speaking chunk, and graphs need fixed shapes while the cache grows every step, so my guess is it recaptured or fell back more than it saved. I didn't dig further. A real fix means static caches and graphs around the speech decoder's token loops too, which is days of work, not an afternoon. An earlier attempt with autotuning and no graphs was worse still. The first chunk took 511 seconds to compile, and after that speaking chunks took 0.98 seconds, with 11 of 79 chunks over a second.
 
 One conversation used 23 to 24 GB of GPU memory, rising to 26 GB by the end of the five-minute session with the window off, so a 40 GB card would also fit one.
 
 ### How long does the user wait?
 
-On clean audio MiniCPM-o started speaking a median of 1.08 seconds after the user's voice stopped, before compute. Adding compute and the buffer, a user waits a median of 1.95 seconds on an A100 and 2.04 on an H100. On the L40S, where each turn's own compute is known, the median was 2.39 seconds.
+On clean audio MiniCPM-o started speaking a median of 1.08 seconds after the user's voice stopped, before compute. Adding each GPU's median compute and the buffer gives 1.95 seconds on an A100 and 2.04 on an H100. On the L40S, where each turn's own compute is known, the median was 2.39 seconds.
 
 In 8 of those 32 turns the model was still finishing an earlier answer when the user stopped, which could make a reply look early. The other 24 turns had a median of 1.09 seconds before compute, the same, so those turns don't flatter the number.
+
+To check the A100 estimate I ran every cascade clip through MiniCPM-o on an A100 in real time, one chunk a second, and read the reply time off the clock. It runs from the end of speech to the first reply audio actually playing, after compute, the buffer and any audio still queued from an earlier answer. Over 35 answered clean-audio turns the median was 2.14 seconds and the p90 2.7 seconds, against the cascade's 1.15 and 1.48 over all its turns. That's about 0.2 seconds worse than the estimate, because a reply's first chunk sometimes carries text before any audio, and the estimate counted the text. No chunk finished more than 0.86 seconds after it arrived, so the A100 never fell behind.
 
 People in conversation usually start answering within a few hundred milliseconds, according to Stivers and colleagues' 2009 study of turn-taking in ten languages. Two seconds will feel like a long pause, and LiveX's face model adds its own time on top.
 
@@ -115,7 +124,7 @@ The official demo handles this outside the model. The client runs its own voice 
 
 ### Does it see the user?
 
-This was its strongest area. It read the number and the gate sign off cards, counted three circles, named a yellow triangle and a red wall, and described the cats photo, once down to two remote controls. Both times the person held up an empty hand it said they weren't holding anything. When the card changed from STOP to EXIT, it read the new card 1.44 seconds after the follow-up question ended, in both runs. That times the answer, not how fast it noticed the swap, because the question came 2 seconds after the swap.
+This was its strongest area. It read the number and the gate sign off cards, counted three circles, named a yellow triangle and a red wall, and described the cats photo, once down to two remote controls. Both times the person held up an empty hand it said they weren't holding anything, though with the cascade's prompt it once saw a pebble there. When the card changed from STOP to EXIT, it read the new card 1.44 seconds after the follow-up question ended, in both runs. That times the answer, not how fast it noticed the swap, because the question came 2 seconds after the swap.
 
 Its text stream spelled the sign "G ATE 4 2", although the audio said it right, so captions built from the text would need cleanup. And these were clean renders. A real webcam frame has glare, motion and hands covering the card, so 18 of 18 is a ceiling. I also didn't test gestures, expressions, a second person walking in, or how quickly it notices that the scene has changed, and those matter as much as reading a card.
 
@@ -123,7 +132,7 @@ Its text stream spelled the sign "G ATE 4 2", although the audio said it right, 
 
 This was the worst result, and part of it was my setup. In 38 of 58 runs the model started talking in the first five seconds, before the user said anything, and 32 of those openers were in Chinese, like 你好呀，想问一下你今天有什么计划吗, which asks about the user's plans for the day. Once the user spoke English it replied in English.
 
-I'd used the reference voice that ships with the model, the short clip that sets the voice it speaks in, and that's probably a Chinese speaker. So I reran two clips, eight runs, with an English reference voice from the official demo. None had any Chinese, and the three openers were in English. I didn't rerun the vision clips, which had the most Chinese openers, so the English voice is the fix I'd try first, not a proven one. LiveX would also want the model to wait for the user instead of greeting an empty room, which needs a prompt that works or a short forced-listen period at the start.
+I'd used the reference voice that ships with the model, the short clip that sets the voice it speaks in, and that's probably a Chinese speaker. So I reran two clips, eight runs, with an English reference voice from the official demo. None had any Chinese, but it still opened unprompted in three of the eight, now in English. Then I ran all 22 cascade clips, vision included, with the English voice and the cascade's plain English prompt. None had any Chinese and none had an opener. So the English voice fixes the language, and the English prompt looks like what stops the unprompted greetings. I didn't run the speak-first clips with that prompt, so I don't know whether it still greets someone holding up a sign.
 
 After the opener it behaved well. With chatter in an empty room it stayed quiet for the full minute in three of four runs. With a silent person in frame it never spoke again. When a person held up a HELP sign it greeted them in one of four runs, so it didn't reliably react to the sign.
 
@@ -149,6 +158,8 @@ At 10 dB of crowd noise, where the user is clearly louder, it gave no answer to 
 
 A cascade splits the job. A voice detector decides when the user is done, a speech recognizer transcribes the turn, a language model answers, and text-to-speech speaks the first sentence while the rest is still being written. I built one from open models. Silero VAD ended a turn after half a second of silence, Whisper large-v3-turbo transcribed it, Qwen3-VL-8B answered from the transcript and the latest camera frame, and Kokoro-82M spoke. It ran on the same A100 in plain transformers, like MiniCPM-o, on the same clips, with reply time measured from the same waveform end of each question. It used 20 GB of GPU memory. Each clip ran once with greedy decoding.
 
+The table compares the cascade with the main MiniCPM-o runs, two seeds each with the official prompt. To make it fair I also ran MiniCPM-o on the cascade's terms, one run per clip with the cascade's prompts, the English voice and greedy decoding, timed end to end on the A100. Those results are in `results/tables/compare.md` and follow the table.
+
 | Clips | Cascade median | MiniCPM-o median | Cascade right | MiniCPM-o right |
 |---|---|---|---|---|
 | Everyday questions | 1.16 s | 1.95 s | 7 of 7 | 13 of 14 |
@@ -157,9 +168,11 @@ A cascade splits the job. A voice detector decides when the user is done, a spee
 | Interruption clips | 1.11 s | 1.75 s | 3 of 3 | 2 of 6 |
 | Crowd noise | no answers | 1.52 s | none | 17 of 24 |
 
+On the cascade's terms MiniCPM-o got 16 of 19 scored answers right on clean audio, against the cascade's 19 of 19. Reading them, one miss was "5 6" for 56, the text stream splitting a number, and one was the Everest answer still running when the ocean question came. The real miss was the empty hand. With the cascade's prompt it said the person held "a smooth stone or a polished pebble", where with its own prompt it got this right both times. It waited a median 2.24 seconds on everyday questions against the cascade's 1.16, and it talked over the user in 7 of 36 clean turns, down from 16 of 32, because it no longer greeted anyone unprompted. It still kept telling the dragon story when interrupted.
+
 Across all its answers, the cascade's median of 1.15 seconds splits into 0.56 seconds for the voice detector's silence wait, 0.11 for Whisper, 0.20 for Qwen3-VL to write its first sentence and 0.09 for Kokoro to start, plus the same 0.2 second buffer. Half of it is the silence wait. A smarter end-of-turn model could cut that, which is the usual next step for cascades.
 
-Noise is where the cascade broke. The crowd in my noisy clips is other people talking, and the voice detector heard that as the user still speaking, so it never ended a turn. Raising its threshold from 0.5 to 0.9 didn't help either, 0 of 24 answered. A real cascade would need noise suppression or a model that tracks the main speaker, and both add latency. MiniCPM-o did without either at 10 dB, though it lost half its answers at 0 dB. That's its clearest advantage, but it rests on one voice detector at two settings, so a cascade with noise suppression could close the gap.
+Noise is where the cascade broke. The crowd in my noisy clips is other people talking, and the voice detector heard that as the user still speaking, so it never ended a turn. Raising its threshold from 0.5 to 0.9 didn't help either, 0 of 24 answered. So I put a noise suppression model in front of it, SepFormer trained on speech mixed with cafe and bar noise, running in 1 second blocks at about 2 percent of real time. It still answered 0 of 24. SepFormer removes noise that doesn't sound like speech, and babble is speech, so the detector still heard someone talking. A cascade in a crowd needs a model that follows one speaker, or a close microphone, and I didn't test either. MiniCPM-o needed neither at 10 dB, though with its own prompt it lost half its answers at 0 dB. On the cascade's terms it answered 23 of 24 noisy questions and got 8 of 12 scored answers right. That's its clearest advantage.
 
 The cascade wasn't flawless. Its prompt asked for brief answers, and it took that too far. It refused to tell the dragon story and refused two off-topic airport questions with "Not my area", 3 of its 36 replies. It also put emoji in its text, which Kokoro would read aloud or skip. These are prompt problems, but they're real, and the brief-answer prompt also made its first sentences short, which helps its reply time.
 
@@ -197,7 +210,7 @@ At Modal's list price an A100 80GB costs $2.69 an hour, about $3 with CPU and me
 
 The cascade also used one A100 in my test, and I didn't measure how many conversations it can serve. Its parts are ordinary request-and-response models, which serving engines like vLLM batch across users, so I'd expect more than one per GPU. Until that's measured, cost doesn't decide between them.
 
-Everything in this report, both systems and all the reruns, cost about $8.40 of Modal credit.
+Everything in this report, both systems and all the reruns, cost about $11 of Modal credit.
 
 ## License
 
@@ -205,11 +218,11 @@ MiniCPM-o's weights and code are Apache-2.0, so LiveX could use it commercially 
 
 ## What I'd do next
 
-First, record real webcam sessions at a LiveX-like kiosk and rerun both systems through the same harness, because synthetic voices over still images are the easiest possible input. Second, put noise suppression in front of the cascade's voice detector, since noise is the one place it failed. Third, capture MiniCPM-o's per-token loops in CUDA graphs, since the profile shows the GPU idle most of each chunk, and try the int4 llama.cpp build, which I didn't run. After that, run 20-minute sessions in context mode, give MiniCPM-o the same English prompt the cascade had, and check whether the English reference voice stops the Chinese openers on the vision clips too.
+First, record real webcam sessions at a LiveX-like kiosk and rerun both systems through the same harness, because synthetic voices over still images are the easiest possible input. Second, try a cascade front end that follows one speaker, since generic noise suppression didn't save it in babble. Third, capture MiniCPM-o's per-token loops in CUDA graphs, since the profile shows the GPU idle more than half of each chunk, and try the int4 llama.cpp build, which I didn't run. After that, run 20-minute sessions in context mode, and rerun the speak-first clips with the English voice and prompt.
 
 ## Appendix
 
 - Reproduce: see the README. Scoring and charts run from the raw logs in the repo with no GPU.
 - Versions: Python, torch, transformers and the model revision are recorded in every run's `summary.json`.
 - Tables: `results/tables/summary.md` for MiniCPM-o, `results/tables/compare.md` for the cascade and concurrency.
-- Metric definitions: `docs/2026-12-13-lean-run.md`.
+- Metric definitions: `docs/lean-run.md`.

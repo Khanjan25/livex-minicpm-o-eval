@@ -1,0 +1,29 @@
+{
+ "run_id": "v_cats",
+ "job": {
+  "clip": "v_cats",
+  "prompt": "You are a helpful assistant on a live video call. You can see the user through their camera. Answer briefly in spoken English.",
+  "seed": 0,
+  "ref_audio": "ref_en_dlc_1.wav",
+  "decode_mode": "greedy",
+  "paced": true
+ },
+ "env": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+ },
+ "playback": [
+  [
+   8.95,
+   9.95,
+   7
+  ],
+  [
+   9.95,
+   10.87,
+   8
+  ]
+ ],
+ "clock_playback": true
+}

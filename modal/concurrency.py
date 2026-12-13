@@ -5,8 +5,8 @@ of the model (23 GB in BF16), feeds each the same 45 s clip at real-time pace (o
 1 s chunk per second, starts staggered by 1/N s) and logs the compute and lateness
 of every chunk. A session keeps up if its chunks finish before the next one arrives.
 
-    modal run modal/2026-12-13-concurrency.py::main              # N = 1, 2, 3 on A100 80GB and H100
-    modal run modal/2026-12-13-concurrency.py::main --gpu H100 --ns 1,2,3
+    modal run modal/concurrency.py::main              # N = 1, 2, 3 on A100 80GB and H100
+    modal run modal/concurrency.py::main --gpu H100 --ns 1,2,3
 
 Results: results/raw/runs/concurrency/<gpu>.json. Cost guard: hard timeout per GPU
 function, no retries, no volumes (weights are baked into the image at build time).
@@ -140,7 +140,7 @@ def main(gpus: str = "A100-80GB,H100", ns: str = "1,2,3"):
         try:
             res = c.get()
         except Exception as e:  # noqa: BLE001
-            # the rows are also in the app logs as RESULT_JSON lines; see eval/2026-12-13-compare.py --from-logs
+            # the rows are also in the app logs as RESULT_JSON lines; see eval/compare.py --from-logs
             res = {"error": repr(e)}
         with open(os.path.join(OUT_LOCAL, f"{g}.json"), "w") as f:
             json.dump(res, f, indent=1, ensure_ascii=False)

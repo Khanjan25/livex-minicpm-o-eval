@@ -1,0 +1,99 @@
+{
+ "run_id": "barge_2",
+ "job": {
+  "clip": "barge_2",
+  "prompt": "You are a helpful assistant on a live video call. You can see the user through their camera. Answer briefly in spoken English.",
+  "seed": 0,
+  "ref_audio": "ref_en_dlc_1.wav",
+  "decode_mode": "greedy",
+  "paced": true
+ },
+ "env": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+ },
+ "playback": [
+  [
+   7.746,
+   8.746,
+   6
+  ],
+  [
+   8.931,
+   9.931,
+   7
+  ],
+  [
+   9.931,
+   10.931,
+   8
+  ],
+  [
+   10.931,
+   11.931,
+   9
+  ],
+  [
+   11.931,
+   12.931,
+   10
+  ],
+  [
+   12.931,
+   13.931,
+   11
+  ],
+  [
+   13.981,
+   15.261,
+   12
+  ],
+  [
+   16.925,
+   17.925,
+   15
+  ],
+  [
+   17.925,
+   18.925,
+   16
+  ],
+  [
+   18.953,
+   19.953,
+   17
+  ],
+  [
+   19.953,
+   20.953,
+   18
+  ],
+  [
+   20.953,
+   21.953,
+   19
+  ],
+  [
+   21.953,
+   22.953,
+   20
+  ],
+  [
+   22.953,
+   23.953,
+   21
+  ],
+  [
+   23.953,
+   24.953,
+   22
+  ],
+  [
+   24.953,
+   25.953,
+   23
+  ]
+ ],
+ "clock_playback": true
+}

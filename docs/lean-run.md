@@ -1,10 +1,10 @@
 # Lean run
 
-The lean plan from `2026-12-09-test-plan.md`, cut down to fit Modal's free credit and to run unattended.
+The lean plan from `test-plan.md`, cut down to fit Modal's free credit and to run unattended.
 
 ## What changed from the plan
 
-- No webcam clips were recorded, so the clips are synthetic. Each one is a rendered still with a synthetic English voice, built on Modal from `data/2026-12-13-clip-specs.json`. Exact utterance times are known, so no VAD is needed.
+- No webcam clips were recorded, so the clips are synthetic. Each one is a rendered still with a synthetic English voice, built on Modal from `data/clip-specs.json`. Exact utterance times are known, so no VAD is needed.
 - Dropped for budget: multiple sessions per GPU, the INT4 llama.cpp build, the live demo and the voice-cloning test.
 - Speaker-similarity scoring is dropped. Whisper transcripts are kept.
 
@@ -40,6 +40,6 @@ Chunk k holds input seconds k to k+1.
 
 ## Cascade baseline and concurrency
 
-- `modal/2026-12-13-cascade-baseline.py` runs Silero VAD, Whisper large-v3-turbo, Qwen3-VL-8B and Kokoro-82M on the same clips on one A100. Latency per turn is the VAD end-of-turn time minus the true end of speech, plus Whisper time, plus time to Qwen3-VL's first sentence, plus time to Kokoro's first audio, plus the same 0.2 s buffer.
-- `modal/2026-12-13-concurrency.py` runs one, two and three MiniCPM-o sessions on one GPU, each in its own process, fed in real time. Late is how long after a chunk arrived its compute finished.
-- `eval/2026-12-13-compare.py` scores both into `results/tables/compare.md`.
+- `modal/cascade-baseline.py` runs Silero VAD, Whisper large-v3-turbo, Qwen3-VL-8B and Kokoro-82M on the same clips on one A100. Latency per turn is the VAD end-of-turn time minus the true end of speech, plus Whisper time, plus time to Qwen3-VL's first sentence, plus time to Kokoro's first audio, plus the same 0.2 s buffer.
+- `modal/concurrency.py` runs one, two and three MiniCPM-o sessions on one GPU, each in its own process, fed in real time. Late is how long after a chunk arrived its compute finished.
+- `eval/compare.py` scores both into `results/tables/compare.md`.

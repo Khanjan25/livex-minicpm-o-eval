@@ -1,0 +1,16 @@
+{"chunk": 0, "total_s": 0.2142, "ready_s": 1.215, "late_s": 0.215, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 1, "total_s": 0.2105, "ready_s": 2.2111, "late_s": 0.2111, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 2, "total_s": 0.2107, "ready_s": 3.2111, "late_s": 0.2111, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 3, "total_s": 0.2152, "ready_s": 4.2159, "late_s": 0.2159, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 4, "total_s": 0.2113, "ready_s": 5.212, "late_s": 0.212, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 5, "total_s": 0.2129, "ready_s": 6.2132, "late_s": 0.2132, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 6, "total_s": 0.2111, "ready_s": 7.2119, "late_s": 0.2119, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 7, "total_s": 0.7422, "ready_s": 8.7429, "late_s": 0.7429, "is_listen": false, "text": " The shape is a triangle", "audio_s": 1.0}
+{"chunk": 8, "total_s": 0.7559, "ready_s": 9.7562, "late_s": 0.7562, "is_listen": false, "text": " and it's yellow.", "audio_s": 1.0}
+{"chunk": 9, "total_s": 0.6201, "ready_s": 10.6203, "late_s": 0.6203, "is_listen": false, "text": "", "audio_s": 1.16}
+{"chunk": 10, "total_s": 0.2117, "ready_s": 11.2127, "late_s": 0.2127, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 11, "total_s": 0.2099, "ready_s": 12.2103, "late_s": 0.2103, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 12, "total_s": 0.2112, "ready_s": 13.212, "late_s": 0.212, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 13, "total_s": 0.2115, "ready_s": 14.2118, "late_s": 0.2118, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 14, "total_s": 0.2115, "ready_s": 15.2121, "late_s": 0.2121, "is_listen": true, "text": "", "audio_s": 0.0}
+{"chunk": 15, "total_s": 0.2105, "ready_s": 16.2112, "late_s": 0.2112, "is_listen": true, "text": "", "audio_s": 0.0}

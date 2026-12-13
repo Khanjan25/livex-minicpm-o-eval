@@ -2,7 +2,7 @@
 the concurrency sweep.
 
 Usage:
-    python eval/2026-12-13-compare.py results/raw results/tables
+    python eval/compare.py results/raw results/tables
 
 Writes results/tables/compare.md and compare.csv. MiniCPM-o wall latency on an A100
 is its replay latency on each turn plus the pooled A100 median compute of a speaking
@@ -19,7 +19,7 @@ import sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("metrics", os.path.join(HERE, "2026-12-13-metrics.py"))
+spec = importlib.util.spec_from_file_location("metrics", os.path.join(HERE, "metrics.py"))
 M = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(M)
 
@@ -72,6 +72,35 @@ def a100_speak_p50(raw):
         if os.path.exists(f):
             ch += [r["total_s"] for r in [json.loads(x) for x in open(f)][1:] if not r["is_listen"]]
     return M.pct(ch, 50)
+
+
+def matched_turns(raw):
+    """MiniCPM-o on the cascade's terms: same clips, one run each, the cascade's prompts,
+    the English reference voice, greedy decoding, chunks fed in real time on an A100.
+    Reply time is measured on the clock: when the first reply chunk's audio would start
+    playing, after its compute, the 0.2 s buffer and any audio already queued."""
+    root = os.path.join(raw, "matched")
+    if not os.path.isdir(root):
+        return None, []
+    clips, _, _ = M.load(raw)
+    out, env = [], None
+    for cid in sorted(os.listdir(root)):
+        d = os.path.join(root, cid)
+        if not os.path.exists(os.path.join(d, "summary.json")):
+            continue
+        s = json.load(open(os.path.join(d, "summary.json")))
+        env = dict(s["env"], decode_mode=s["job"]["decode_mode"])
+        rows = [json.loads(x) for x in open(os.path.join(d, "chunks.jsonl"))]
+        run = {"summary": s, "rows": rows, "clip": clips[cid]}
+        for t in M.analyse_turns(run):
+            k = t["first_speak_chunk"]
+            # first audio from chunk k onward; a reply chunk can carry text before its audio
+            st = next((st for st, _, ci in s["playback"] if k is not None and ci >= k), None)
+            t["e2e_s"] = None if st is None or t["no_answer"] else round(st - t["t_end"], 3)
+            t["refused"] = bool(re.search(r"can't tell|not my area|i can't help|i cannot", t["answer"], re.I))
+            t["max_late_s"] = max(r["late_s"] for r in rows)
+            out.append(t)
+    return env, out
 
 
 def concurrency(raw):
@@ -150,6 +179,40 @@ def main():
             w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in crows for k in r)))
             w.writeheader()
             w.writerows(crows)
+    menv, mt = matched_turns(raw)
+    if mt:
+        md += ["## MiniCPM-o on the cascade's terms, timed end to end", "",
+               f"Same clips as the cascade, one run each, the cascade's prompts, the English reference voice, {menv['decode_mode']} decoding, "
+               f"on {menv['gpu']}. Chunks were fed in real time and reply time is read off the clock: from the true end of speech to when the "
+               "first reply audio starts playing, after compute, the 0.2 s buffer and any audio already queued. "
+               f"No chunk finished more than {max(t['max_late_s'] for t in mt):.2f} s after it arrived.", ""]
+        tab = []
+        for g in ["q2", "vision", "faq", "barge", "noise"]:
+            m = [t for t in mt if t["group"] == g]
+            c = [r for r in crows if r["group"] == g]
+            e2e = [t["e2e_s"] for t in m if t["e2e_s"] is not None]
+            clean = [t["e2e_s"] for t in m if t["e2e_s"] is not None and not t["model_busy_at_end"]]
+            tab.append({"clips": GROUP_NAME[g], "turns": len(m),
+                        "minicpm_e2e_p50_s": p(e2e, 50), "minicpm_e2e_p90_s": p(e2e, 90), "minicpm_e2e_p50_clean_s": p(clean, 50),
+                        "cascade_wall_p50_s": p([r.get("wall_s") for r in c], 50),
+                        "minicpm_no_answer": M.rate([t["no_answer"] for t in m]),
+                        "minicpm_correct": M.rate([t["correct"] for t in m if "correct" in t]),
+                        "cascade_correct": M.rate([r["correct"] for r in c if "correct" in r]),
+                        "minicpm_cjk": M.rate([t["cjk"] for t in m])})
+        md += [M.md_table(tab, list(tab[0].keys())), ""]
+        allc = [t["e2e_s"] for t in mt if t["e2e_s"] is not None and t["group"] != "noise"]
+        md += [f"All clean-audio turns: MiniCPM-o end-to-end median {p(allc, 50)} s, p90 {p(allc, 90)} s over {len(allc)} answered turns. "
+               f"Refusals: {sum(t['refused'] for t in mt)} of {sum(not t['no_answer'] for t in mt)} answered turns. "
+               f"Talk-over: {sum((t['talk_over_s'] or 0) > 0 for t in mt if t['group'] != 'noise')} of {sum(t['group'] != 'noise' for t in mt)} clean turns.", "",
+               "## MiniCPM-o matched run, every turn", "",
+               M.md_table(mt, ["clip", "tag", "e2e_s", "model_busy_at_end", "no_answer", "correct", "answer"]), ""]
+        with open(os.path.join(tables, "matched.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in mt for k in r)))
+            w.writeheader()
+            w.writerows(mt)
+    _, dn = cascade_rows(raw, "noise_vad50_denoised.json")
+    if dn:
+        md += [f"Crowd noise with SepFormer noise suppression in front of the voice detector, in 1 s blocks: {sum(not r['missed'] for r in dn)} of {len(dn)} questions answered.", ""]
     conc = concurrency(raw)
     md += ["## Concurrency: several MiniCPM-o sessions on one GPU", "",
            "Each session is its own process with its own model copy, fed a 45 s clip at real-time pace, starts staggered by 1/N s. "

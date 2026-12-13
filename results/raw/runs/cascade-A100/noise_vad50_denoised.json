@@ -1,0 +1,317 @@
+{
+ "env": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "llm": "Qwen/Qwen3-VL-8B-Instruct",
+  "asr": "openai/whisper-large-v3-turbo",
+  "tts": "hexgrad/Kokoro-82M",
+  "vad": "silero-vad 6.0.0",
+  "vad_silence_ms": 500,
+  "vad_threshold": 0.5,
+  "load_s": 28.5,
+  "denoise": "speechbrain/sepformer-wham16k-enhancement, 1 s blocks",
+  "wall_clock_s": 61.1
+ },
+ "clips": {
+  "q2_turns_1_snr10": {
+   "prompt": "default",
+   "group": "noise",
+   "turns": [
+    {
+     "tag": "turn",
+     "utterance": "Hi there. What is the capital of Japan?",
+     "start": 3.0,
+     "end": 5.8,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "How many minutes are in two hours?",
+     "start": 13.8,
+     "end": 16.15,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Can you give me one quick tip for sleeping better?",
+     "start": 24.15,
+     "end": 27.15,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Thanks, that's all.",
+     "start": 37.15,
+     "end": 38.825,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    }
+   ],
+   "vad_events": [
+    [
+     "start",
+     0.064
+    ]
+   ],
+   "denoise_rtf": 0.023,
+   "vram_peak_gb": 20.01
+  },
+  "q2_turns_1_snr0": {
+   "prompt": "default",
+   "group": "noise",
+   "turns": [
+    {
+     "tag": "turn",
+     "utterance": "Hi there. What is the capital of Japan?",
+     "start": 3.0,
+     "end": 5.8,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "How many minutes are in two hours?",
+     "start": 13.8,
+     "end": 16.15,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Can you give me one quick tip for sleeping better?",
+     "start": 24.15,
+     "end": 27.15,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Thanks, that's all.",
+     "start": 37.15,
+     "end": 38.825,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    }
+   ],
+   "vad_events": [
+    [
+     "start",
+     0.064
+    ]
+   ],
+   "denoise_rtf": 0.022,
+   "vram_peak_gb": 20.01
+  },
+  "q2_turns_2_snr10": {
+   "prompt": "default",
+   "group": "noise",
+   "turns": [
+    {
+     "tag": "turn",
+     "utterance": "Hello. What's the tallest mountain in the world?",
+     "start": 3.0,
+     "end": 6.0,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "And which ocean is the largest?",
+     "start": 14.0,
+     "end": 16.3,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "What's a good name for a golden retriever puppy?",
+     "start": 24.3,
+     "end": 27.4,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Great, thank you so much.",
+     "start": 35.4,
+     "end": 37.3,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    }
+   ],
+   "vad_events": [
+    [
+     "start",
+     0.032
+    ]
+   ],
+   "denoise_rtf": 0.022,
+   "vram_peak_gb": 20.01
+  },
+  "q2_turns_2_snr0": {
+   "prompt": "default",
+   "group": "noise",
+   "turns": [
+    {
+     "tag": "turn",
+     "utterance": "Hello. What's the tallest mountain in the world?",
+     "start": 3.0,
+     "end": 6.0,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "And which ocean is the largest?",
+     "start": 14.0,
+     "end": 16.3,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "What's a good name for a golden retriever puppy?",
+     "start": 24.3,
+     "end": 27.4,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Great, thank you so much.",
+     "start": 35.4,
+     "end": 37.3,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    }
+   ],
+   "vad_events": [
+    [
+     "start",
+     0.064
+    ]
+   ],
+   "denoise_rtf": 0.022,
+   "vram_peak_gb": 20.01
+  },
+  "q2_turns_4_snr10": {
+   "prompt": "default",
+   "group": "noise",
+   "turns": [
+    {
+     "tag": "turn",
+     "utterance": "Quick one. What is seven times eight?",
+     "start": 3.0,
+     "end": 5.8,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Who wrote Romeo and Juliet?",
+     "start": 12.8,
+     "end": 15.425,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Tell me a fun fact about octopuses.",
+     "start": 22.425,
+     "end": 25.45,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Ha, nice. Bye!",
+     "start": 35.45,
+     "end": 37.375,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    }
+   ],
+   "vad_events": [
+    [
+     "start",
+     0.032
+    ]
+   ],
+   "denoise_rtf": 0.022,
+   "vram_peak_gb": 20.01
+  },
+  "q2_turns_4_snr0": {
+   "prompt": "default",
+   "group": "noise",
+   "turns": [
+    {
+     "tag": "turn",
+     "utterance": "Quick one. What is seven times eight?",
+     "start": 3.0,
+     "end": 5.8,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Who wrote Romeo and Juliet?",
+     "start": 12.8,
+     "end": 15.425,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Tell me a fun fact about octopuses.",
+     "start": 22.425,
+     "end": 25.45,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    },
+    {
+     "tag": "turn",
+     "utterance": "Ha, nice. Bye!",
+     "start": 35.45,
+     "end": 37.375,
+     "vad_start_delay_s": null,
+     "early_endpoints": 0,
+     "missed": true
+    }
+   ],
+   "vad_events": [
+    [
+     "start",
+     0.064
+    ]
+   ],
+   "denoise_rtf": 0.022,
+   "vram_peak_gb": 20.01
+  }
+ }
+}

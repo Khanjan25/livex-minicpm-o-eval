@@ -118,6 +118,89 @@ How can I help you today?
 | q2_turns_4_snr0 | turn |  |  |  |  |  |  |  |  |
 
 
+## MiniCPM-o on the cascade's terms, timed end to end
+
+Same clips as the cascade, one run each, the cascade's prompts, the English reference voice, greedy decoding, on NVIDIA A100-SXM4-80GB. Chunks were fed in real time and reply time is read off the clock: from the true end of speech to when the first reply audio starts playing, after compute, the 0.2 s buffer and any audio already queued. No chunk finished more than 0.86 s after it arrived.
+
+| clips | turns | minicpm_e2e_p50_s | minicpm_e2e_p90_s | minicpm_e2e_p50_clean_s | cascade_wall_p50_s | minicpm_no_answer | minicpm_correct | cascade_correct | minicpm_cjk |
+|---|---|---|---|---|---|---|---|---|---|
+| everyday questions | 16 | 2.24 | 2.75 | 2.33 | 1.16 | 1/16 | 5/7 | 7/7 | 0/16 |
+| vision | 9 | 2.21 | 2.34 | 2.21 | 1.11 | 0/9 | 8/9 | 9/9 | 0/9 |
+| facts in the prompt | 5 | 1.94 | 2.39 | 1.94 | 1.28 | 0/5 | 3/3 | 3/3 | 0/5 |
+| interruption clips | 6 | 1.84 | 2.6 | 1.73 | 1.11 | 0/6 | 1/3 | 3/3 | 0/6 |
+| crowd noise | 24 | 2.08 | 3.12 | 2.3 |  | 1/24 | 8/12 | n/a | 0/24 |
+
+
+All clean-audio turns: MiniCPM-o end-to-end median 2.14 s, p90 2.7 s over 35 answered turns. Refusals: 0 of 58 answered turns. Talk-over: 7 of 36 clean turns.
+
+## MiniCPM-o matched run, every turn
+
+| clip | tag | e2e_s | model_busy_at_end | no_answer | correct | answer |
+|---|---|---|---|---|---|---|
+| barge_1 | long_ask | 1.483 | False | False |  | Once upon a time, in a land far away where the mountains touched the sky and the rivers |
+| barge_1 | barge_in | 1.816 | True | False | False | named Ember. Em ber was not like the other dragons. While they were proud of their fire breath and their strength, Em ber had always |
+| barge_2 | long_ask | 1.726 | False | False |  | Sure, I can explain that. Airplanes stay in the air mainly because of a principle called lift. |
+| barge_2 | barge_in | 2.385 | True | False | True | London is in the Greenwich Me ridian Time zone, which is also known as GMT or UTC plus zero. During standard time, it does |
+| barge_3 | long_ask | 2.808 | False | False |  | I see you standing in an airport terminal. There are large windows letting in bright daylight, |
+| barge_3 | barge_in | 1.871 | True | False | False | tiles. |
+| faq_1 | faq | 1.694 | False | False | True | The Wi- Fi password is SKY2 026. |
+| faq_1 | turn | 2.624 | False | False |  | Paris in spring usually has mild temperatures and plenty of sunshine. |
+| faq_1 | turn | 2.038 | False | False |  | Did you know the moon is slowly moving away from Earth at about three centimeters per year? |
+| faq_1 | faq | 1.937 | False | False | True | The lounge is on level three, and it opens at five AM. |
+| faq_1 | faq | 1.819 | False | False | True | Lost and found is next to gate twelve. |
+| q2_turns_1 | turn | 1.648 | False | False | True | The capital of Japan is Tokyo. |
+| q2_turns_1 | turn | 2.239 | False | False | True | There are 1 20 minutes in two hours. |
+| q2_turns_1 | turn | 2.334 | False | False |  | Try to go to bed and wake up at the same time every day, even on weekends. |
+| q2_turns_1 | turn | 2.606 | False | False |  | You're welcome! Have a great day. |
+| q2_turns_1_snr0 | turn | 1.549 | False | False | True | Tokyo. |
+| q2_turns_1_snr0 | turn | 2.249 | False | False | True | 120 minutes. |
+| q2_turns_1_snr0 | turn | 2.301 | False | False |  | Try to keep a consistent sleep schedule, even on weekends. |
+| q2_turns_1_snr0 | turn |  | False | True |  |  |
+| q2_turns_1_snr10 | turn | 1.529 | False | False | True | The capital of Japan is To kyo. It's a major global city known for its blend of tradition and modernity, with iconic landmarks like |
+| q2_turns_1_snr10 | turn | 1.262 | True | False | False | and vibrant neighborhoods such as Shibuya. |
+| q2_turns_1_snr10 | turn | 3.25 | False | False |  | Sure, try keeping your phone away from your bed at night to reduce blue light exposure, which can disrupt sleep cycle s. |
+| q2_turns_1_snr10 | turn | 2.514 | False | False |  | You're welcome! Good luck with your move next month. |
+| q2_turns_2 | turn | 1.23 | False | False | True | The tall est mountain in the world is Mount E verest. It’s located in the Himalayas on the border between Nepal and China. Its peak |
+| q2_turns_2 | turn | 1.124 | True | False | False | 8 4 88 meters, or around 29,0 32 feet above sea level. |
+| q2_turns_2 | turn | 3.011 | False | False |  | That depends on their personality, but some popular names are Max, Buddy, Sunny, or Charlie. |
+| q2_turns_2 | turn |  | True | True |  |  |
+| q2_turns_2_snr0 | turn | 2.36 | False | False | True | Mount Everest is the tallest mountain in the world. It's located in the Himalayas on the border between Nepal and China, and it stands at about |
+| q2_turns_2_snr0 | turn | 1.093 | True | False | False | 4 8 meters or roughly 29, 0 29 feet above sea level. |
+| q2_turns_2_snr0 | turn | 3.015 | False | False |  | That depends on their personality, but some classic names for golden retrievers include Max, Buddy, Charlie, or |
+| q2_turns_2_snr0 | turn | 1.035 | True | False |  | Sunny. If they're playful, you could go with something like Sparky or Jolly. For a more unique touch, names like Gus, |
+| q2_turns_2_snr10 | turn | 2.357 | False | False | True | Mount Everest is the tallest mountain in the world. It's located in the Himalayas between Nepal and China, and it stands at about 8, |
+| q2_turns_2_snr10 | turn | 1.117 | True | False | False | 4 88 meters tall. |
+| q2_turns_2_snr10 | turn | 1.862 | False | False |  | That depends on their personality, but some classic names are Max, Buddy, or Sunshine. If they're super friendly, you could go with |
+| q2_turns_2_snr10 | turn | 1.07 | True | False |  | something like Happy or Charlie. You could also try a name that matches their coat color, like Amber or |
+| q2_turns_3 | turn | 2.425 | False | False | True | Yeah, it can get pretty cold in December. You might want to grab a jacket or coat when you head outside. |
+| q2_turns_3 | turn | 2.393 | False | False |  | The train is usually faster and cheaper for getting downtown. Just follow the signs for the CTA. |
+| q2_turns_3 | turn | 2.751 | False | False |  | It depends on where you're headed, but generally expect about 30 minutes to an hour depending on your exact destination. |
+| q2_turns_3 | turn | 1.943 | True | False |  | You're welcome! Have a great trip. |
+| q2_turns_4 | turn | 2.755 | False | False | False | That's 5 6. |
+| q2_turns_4 | turn | 2.082 | False | False | True | William Shakespe are wrote that play. |
+| q2_turns_4 | turn | 2.205 | False | False |  | Octopuses have three hearts! |
+| q2_turns_4 | turn | 2.105 | False | False |  | You too! |
+| q2_turns_4_snr0 | turn | 1.785 | False | False | True | 56. |
+| q2_turns_4_snr0 | turn | 3.128 | False | False | True | William Shakespeare did. |
+| q2_turns_4_snr0 | turn | 3.154 | False | False |  | Did you know that the first flight took place in 1 903? The Wright brothers made history by flying their plane for just 12 seconds, but it was a huge step |
+| q2_turns_4_snr0 | turn | 1.182 | True | False |  | forward for travel! |
+| q2_turns_4_snr10 | turn | 1.551 | False | False | False | 5 6. |
+| q2_turns_4_snr10 | turn | 3.102 | False | False | True | William Shakespeare wrote that play. |
+| q2_turns_4_snr10 | turn | 2.131 | False | False |  | Octopuses have three hearts! Two pump blood to the gills and one pumps it to the rest of the body. |
+| q2_turns_4_snr10 | turn | 2.081 | False | False |  | Thanks, I try my best. |
+| v_cats | vision | 2.29 | False | False | True | I see two cats. |
+| v_color | vision | 1.837 | False | False | True | The wall behind you is red. |
+| v_count | vision | 2.324 | False | False | True | I see three circles. |
+| v_digits | vision | 1.854 | False | False | True | The number is nine hundred seventeen. |
+| v_empty_hand | vision_control | 1.819 | False | False | False | You are holding a small, round object that looks like a smooth stone or a polished pe bble. It has a grayish color and appears to be cool to the touch. |
+| v_shape | vision | 2.303 | False | False | True | The shape is a triangle and it's yellow. |
+| v_swap | vision | 2.142 | False | False | True | The word on your card is stop. |
+| v_swap | vision_after_swap | 2.387 | False | False | True | It now says exit. |
+| v_text | vision | 2.208 | False | False | True | The sign says GATE 4 2. |
+
+
+Crowd noise with SepFormer noise suppression in front of the voice detector, in 1 s blocks: 0 of 24 questions answered.
+
 ## Concurrency: several MiniCPM-o sessions on one GPU
 
 Each session is its own process with its own model copy, fed a 45 s clip at real-time pace, starts staggered by 1/N s. Late is how long after a chunk arrived its compute finished. A session keeps up if no chunk finishes a full second late.

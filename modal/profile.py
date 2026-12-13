@@ -6,12 +6,14 @@ running kernels (union of kernel intervals), and how many kernels were launched.
 If kernel time is a small part of wall time, the chunk is bound by Python and
 launch overhead, not by the GPU.
 
-    modal run modal/2026-12-13-profile.py
+    modal run modal/profile.py
 
 Rows are printed as RESULT_JSON lines in the app logs and saved to
-results/raw/runs/profile/H200.json when the return value can be fetched.
-The recorded run asked for an H100 and Modal placed it on an H200. Use gpu="H100!"
-to forbid that upgrade.
+results/raw/runs/profile/H100.json when the return value can be fetched.
+The first recorded run asked for "H100" and Modal placed it on an H200 (H200.json).
+The function now asks for "H100!", which forbids that upgrade, times an unprofiled
+pass on the same card first, and ends with one optimization attempt,
+torch.compile in reduce-overhead mode, which uses CUDA graphs.
 """
 
 import json
@@ -29,7 +31,7 @@ CLIPS_LOCAL = os.path.join(HERE, "..", "results", "raw", "clips")
 REF_LOCAL = os.path.join(HERE, "..", "data", "ref_en_dlc_1.wav")
 OUT_LOCAL = os.path.join(HERE, "..", "results", "raw", "runs", "profile")
 
-# same image as modal/2026-12-13-concurrency.py, so the build is cached
+# same image as modal/concurrency.py, so the build is cached
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg", "libsndfile1", "git")
@@ -58,8 +60,8 @@ def union_us(intervals):
     return total
 
 
-@app.function(image=image, gpu="H100", timeout=20 * 60, cpu=8, memory=64 * 1024)
-def profile() -> dict:
+@app.function(image=image, gpu="H100!", timeout=45 * 60, cpu=8, memory=64 * 1024)
+def profile(compile_try: bool = True) -> dict:
     import math
     import subprocess
     import tempfile
@@ -102,9 +104,29 @@ def profile() -> dict:
         torch.cuda.synchronize()
         return r
 
-    duplex.prepare(prefix_system_prompt="Streaming Omni Conversation.", ref_audio=ref, prompt_wav_path="/ref_en.wav")
+    def reset():
+        torch.manual_seed(0)
+        duplex.prepare(prefix_system_prompt="Streaming Omni Conversation.", ref_audio=ref, prompt_wav_path="/ref_en.wav")
+
+    def timed_pass(label, limit_s=None):
+        reset()
+        t_start, out = time.time(), []
+        for i in range(len(audio)):
+            a = time.time()
+            res = step(i)
+            row = {"pass": label, "chunk": i, "is_listen": bool(res.get("is_listen")), "wall_s": round(time.time() - a, 4)}
+            out.append(row)
+            print("RESULT_PASS " + json.dumps(row))
+            if limit_s and time.time() - t_start > limit_s:
+                print("RESULT_NOTE " + json.dumps({"pass": label, "stopped_at_chunk": i, "reason": "time limit"}))
+                break
+        return out
+
+    reset()
     step(0)
-    duplex.prepare(prefix_system_prompt="Streaming Omni Conversation.", ref_audio=ref, prompt_wav_path="/ref_en.wav")
+    # pass 1: plain timing on this card, no profiler, to compare with the profiled GPU busy time
+    eager = timed_pass("eager")
+    reset()
 
     rows, ops = [], {}
     for i in range(len(audio)):
@@ -129,7 +151,20 @@ def profile() -> dict:
     top = [{"op": k, "calls": v[0], "self_cpu_s": round(v[1] / 1e6, 3), "self_gpu_s": round(v[2] / 1e6, 3)}
            for k, v in top]
     print("RESULT_TOP " + json.dumps(top))
-    return {"gpu": torch.cuda.get_device_name(0), "clip": CLIP, "rows": rows, "top_ops_speaking": top}
+    # pass 3: one optimization attempt. torch.compile in reduce-overhead mode wraps the language
+    # model in CUDA graphs, which is the fix the profile points to. Two timed passes, so the
+    # second shows the steady state after compiling.
+    compiled = []
+    if compile_try:
+        t0 = time.time()
+        try:
+            model.llm = torch.compile(model.llm, mode="reduce-overhead", dynamic=False)
+            compiled = timed_pass("compiled_first", limit_s=12 * 60) + timed_pass("compiled_second", limit_s=8 * 60)
+        except Exception as e:  # noqa: BLE001
+            print("RESULT_NOTE " + json.dumps({"pass": "compiled", "error": repr(e)[:500]}))
+        print("RESULT_NOTE " + json.dumps({"pass": "compiled", "total_s": round(time.time() - t0, 1)}))
+    return {"gpu": torch.cuda.get_device_name(0), "clip": CLIP, "rows": rows, "top_ops_speaking": top,
+            "eager": eager, "compiled": compiled}
 
 
 @app.local_entrypoint()
@@ -139,6 +174,6 @@ def main():
         res = profile.remote()
     except Exception as e:  # noqa: BLE001
         res = {"error": repr(e)}
-    with open(os.path.join(OUT_LOCAL, "H200.json"), "w") as f:
+    with open(os.path.join(OUT_LOCAL, "H100.json"), "w") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)
     print("wrote profile")

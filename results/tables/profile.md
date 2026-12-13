@@ -1,25 +1,27 @@
-# Where a chunk's time goes, torch.profiler
+# Where a chunk's time goes
 
-GPU: NVIDIA H200. Clip: q2_turns_1. Every chunk profiled, chunk 0 left out. Wall time includes the profiler's own overhead, so compare GPU busy time with the unprofiled compute in summary.md.
+GPU busy time is the union of kernel run times from torch.profiler. Profiled wall time includes the profiler's own overhead, so busy share is computed against the unprofiled pass on the same card.
 
-| chunk type | chunks | profiled wall p50_s | gpu_busy p50_s | kernels p50 | busy share of profiled wall |
-|---|---|---|---|---|---|
-| listening | 18 | 0.40 | 0.10 | 17605 | 0.24 |
-| speaking | 26 | 1.40 | 0.25 | 68339 | 0.18 |
+| card | chunk type | unprofiled wall p50_s | profiled gpu_busy p50_s | kernels p50 | busy share | compiled wall p50_s, 2nd pass |
+|---|---|---|---|---|---|---|
+| NVIDIA H100 80GB HBM3 | listening | 0.181 | 0.112 | 17617 | 0.62 | 0.216 |
+| NVIDIA H100 80GB HBM3 | speaking | 0.645 | 0.287 | 68493 | 0.44 | 0.732 |
+| NVIDIA H200 | listening |  | 0.098 | 17605 |  |  |
+| NVIDIA H200 | speaking |  | 0.253 | 68339 |  |  |
 
-## Top ops in speaking chunks by CPU time
+## Top ops in speaking chunks by CPU time, H100
 
 | op | calls | self_cpu_s | self_gpu_s |
 |---|---|---|---|
-| cudaLaunchKernel | 1555770 | 8.095 | 0.0 |
-| aten::mm | 175204 | 2.689 | 2.023 |
-| aten::mul | 322564 | 1.739 | 0.536 |
-| aten::add | 237533 | 1.232 | 0.314 |
-| cuLaunchKernelEx | 184676 | 1.037 | 0.0 |
-| aten::cat | 131467 | 0.932 | 0.457 |
-| aten::copy_ | 247052 | 0.866 | 0.83 |
-| aten::addmm | 43326 | 0.713 | 0.729 |
-| aten::cudnn_convolution | 11826 | 0.669 | 0.285 |
-| aten::empty | 242042 | 0.66 | 0.0 |
-| aten::empty_strided | 194401 | 0.576 | 0.0 |
-| aten::matmul | 205787 | 0.523 | 0.0 |
+| cudaLaunchKernel | 1655585 | 5.264 | 0.0 |
+| aten::mm | 182616 | 2.24 | 2.681 |
+| aten::mul | 341620 | 1.489 | 0.651 |
+| aten::add | 253025 | 1.059 | 0.39 |
+| aten::cat | 139803 | 0.789 | 0.511 |
+| aten::copy_ | 264307 | 0.726 | 0.97 |
+| cuLaunchKernelEx | 192492 | 0.652 | 0.0 |
+| aten::addmm | 48802 | 0.605 | 0.789 |
+| aten::empty | 270065 | 0.595 | 0.0 |
+| aten::cudnn_convolution | 13452 | 0.535 | 0.325 |
+| aten::empty_strided | 204892 | 0.496 | 0.0 |
+| aten::mean | 76859 | 0.444 | 0.204 |

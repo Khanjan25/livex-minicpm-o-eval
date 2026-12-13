@@ -2,67 +2,67 @@
 
 LiveX wants avatars that see the person they're talking to. MiniCPM-o 4.5 is an open 9B model that hears, sees and talks at the same time. I ran it on Modal GPUs against 26 synthetic clips, and ran a cascaded pipeline on the same clips for comparison, measuring what an avatar user would feel. That means how long they wait, whether it talks over them, whether it sees what they hold up, and how long a session lasts.
 
-**Verdict.** Not as the core of the avatar today. MiniCPM-o saw well, getting all 18 vision answers right, but on an A100 a user waits a median 1.95 seconds from the end of their question to the start of its reply. A plain cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro, run on the same A100 and the same clips, replied in 1.16 seconds with every scored answer right, though it refused 3 of 36 fair requests. Out of the box MiniCPM-o also greets most users in Chinese, keeps talking through interruptions, and breaks down from minute 2.5 with default settings. Its real advantages are crowd noise, where the cascade never answered, and speaking first. So build on a cascade and keep MiniCPM-o on watch. The clips are synthetic voices over still images and each ran twice, so treat this as a first pass.
+**Verdict.** Not as the core of the avatar today. MiniCPM-o saw well, getting all 18 vision answers right, but on an A100 a user waits a median 2.14 seconds from the end of their question to the start of its reply, timed end to end. A plain cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro, run on the same A100 and the same clips, replied in 1.15 seconds with every scored answer right, though it refused 3 of 36 fair requests. Out of the box MiniCPM-o also greets most users in Chinese until it's given an English reference voice, keeps talking through interruptions, and breaks down from minute 2.5 with default settings. Its real advantages are crowd noise, where the cascade never answered, and speaking first. So build on a cascade and keep MiniCPM-o on watch. The clips are synthetic voices over still images and each ran once or twice, so treat this as a first pass.
 
-The full report is [report/2026-12-13-report-draft.md](report/2026-12-13-report-draft.md).
+The full report is [report/report.md](report/report.md).
 
 ## Headline results
 
 | What I tested | MiniCPM-o 4.5 | Cascade |
 |---|---|---|
-| Median wait for a reply, A100 | 1.95 s | 1.16 s |
+| Median wait for a reply, A100, all clean-audio turns | 2.14 s, timed end to end | 1.15 s |
 | Scored answers right, clean audio, interruption clips left out | 36 of 38 | 19 of 19 |
 | Refused a fair request | none found | 3 of 36 replies |
 | Vision answers right, 9 questions | 18 of 18, run twice | 9 of 9 |
-| Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12 |
+| Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, and 0 with noise suppression |
 | Stops when interrupted, no client help | 1 of 6 runs, 6 s late | not tested |
-| Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 8 with an English reference voice | can't speak first |
+| Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 30 with an English reference voice | can't speak first |
 | Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
 | Conversations per GPU in real time | at most 1 | not tested |
 
-MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s on an H100 and 1.17 s on an L40S, so the L40S can't keep up. A torch.profiler trace shows why a faster GPU doesn't help. A speaking chunk launches about 68,000 kernels and the GPU is busy for only 0.25 s of it, so the time goes to launch overhead, not math. All GPU runs together cost about $8.40 of Modal credit.
+MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s on an H100 and 1.17 s on an L40S, so the L40S can't keep up. A torch.profiler trace shows why a faster GPU doesn't help. On a second H100 a speaking chunk took 0.65 s, launched about 68,000 kernels and kept the GPU busy for only 0.29 s, so most of the time goes to launch overhead, not math. One attempt at a fix, torch.compile with CUDA graphs, made it slower. All GPU runs together cost about $11 of Modal credit.
 
-![Cascade vs MiniCPM-o](report/figures/2026-12-13-cascade-vs-minicpm.png)
+![Cascade vs MiniCPM-o](report/figures/cascade-vs-minicpm.png)
 
-![Compute per chunk](report/figures/2026-12-13-compute-per-chunk.png)
+![Compute per chunk](report/figures/compute-per-chunk.png)
 
 ## What's in the repo
 
 | Path | What |
 |---|---|
 | `report/` | The report and its three charts |
-| `modal/2026-12-13-lean-run.py` | Builds the clips and replays them through the model chunk by chunk on Modal, with a budget guard |
-| `modal/2026-12-13-cascade-baseline.py` | The comparison: voice detection, Whisper, Qwen3-VL-8B and Kokoro TTS on the same clips |
-| `modal/2026-12-13-concurrency.py` | One, two and three conversations on one GPU |
-| `modal/2026-12-13-profile.py` | torch.profiler trace of every chunk, GPU busy time against wall time |
-| `eval/2026-12-13-metrics.py` | Turns the raw per-chunk logs into the tables. Standard library only |
-| `eval/2026-12-13-charts.py` | Draws the report's charts |
-| `eval/2026-12-13-compare.py` | Scores the cascade against MiniCPM-o and summarises the concurrency runs |
-| `data/2026-12-13-clip-specs.json` | Every clip, its script and the answers I scored against |
+| `modal/lean-run.py` | Builds the clips and replays them through the model chunk by chunk on Modal, with a budget guard |
+| `modal/cascade-baseline.py` | The comparison: voice detection, Whisper, Qwen3-VL-8B and Kokoro TTS on the same clips |
+| `modal/concurrency.py` | One, two and three conversations on one GPU |
+| `modal/profile.py` | torch.profiler trace of every chunk, GPU busy time against wall time |
+| `eval/metrics.py` | Turns the raw per-chunk logs into the tables. Standard library only |
+| `eval/charts.py` | Draws the report's charts |
+| `eval/compare.py` | Scores the cascade against MiniCPM-o and summarises the concurrency runs |
+| `data/clip-specs.json` | Every clip, its script and the answers I scored against |
 | `results/tables/` | Summary tables. The report quotes `summary.md` and `compare.md` |
 | `results/raw/` | Every clip, every per-chunk log, the model's audio and Whisper transcripts |
-| `docs/` | Research notes and the test plan from before the run, plus metric definitions in `2026-12-13-lean-run.md` |
+| `docs/` | Research notes and the test plan from before the run, plus metric definitions in `lean-run.md` |
 
 ## Reproduce
 
 Scoring and charts run anywhere from the raw logs in this repo, with no GPU:
 
 ```bash
-python eval/2026-12-13-metrics.py results/raw --out results/tables
-python eval/2026-12-13-charts.py results/raw results/tables report/figures
-python eval/2026-12-13-compare.py results/raw results/tables
-python eval/2026-12-13-profile-summary.py results/raw/runs/profile/H200.json results/tables
+python eval/metrics.py results/raw --out results/tables
+python eval/charts.py results/raw results/tables report/figures
+python eval/compare.py results/raw results/tables
+python eval/profile-summary.py results/raw/runs/profile results/tables
 ```
 
 The GPU runs spend Modal credit:
 
 ```bash
 pip install modal==1.7.0 && modal setup
-modal run --detach modal/2026-12-13-lean-run.py::lean
+modal run --detach modal/lean-run.py::lean
 modal volume get minicpm-o-45-results / results/raw
-modal run modal/2026-12-13-cascade-baseline.py::main
-modal run modal/2026-12-13-concurrency.py::main
-modal run modal/2026-12-13-profile.py
+modal run modal/cascade-baseline.py::main
+modal run modal/concurrency.py::main
+modal run modal/profile.py
 ```
 
 Library versions and the exact model revision are recorded in every run's `summary.json`.
