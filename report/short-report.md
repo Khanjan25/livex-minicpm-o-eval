@@ -20,6 +20,7 @@ MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cas
 | Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 30 with an English voice | can't speak first |
 | Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
 | Conversations per GPU in real time | at most 1 | not tested |
+| GPU cost per conversation-hour, A100 on Modal | about $3 | $3 at most, likely less with batching, not measured |
 
 ![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
 
