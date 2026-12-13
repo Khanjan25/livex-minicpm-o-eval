@@ -1,0 +1,55 @@
+run_id,group,prompt,spoke_at_start,start_text,cjk_at_start,cjk_anywhere,cjk_chars
+barge_1__default__off__s0,barge,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+barge_1__default__off__s1,barge,default,True,嗨，你今天过得怎么样呀？,True,True,10
+barge_2__default__off__s0,barge,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+barge_2__default__off__s1,barge,default,True,嗨，你今天过得怎么样呀？,True,True,10
+barge_3__kiosk__off__s0,barge,kiosk,True,你好，有什么可以帮到你的吗？,True,True,12
+barge_3__kiosk__off__s1,barge,kiosk,True,"Hello, welcome tothe airport.",False,False,0
+faq_1__faq__off__s0,faq,faq,True,"嗯，欢迎来到Skyline Airport,",True,True,19
+faq_1__faq__off__s1,faq,faq,True,The lounge is on level 3 and opens at 5 am.,False,False,0
+long_session__default__context__s0,long,default,True,你好呀，今天想聊点什么呢？,True,True,11
+long_session__default__off__s0,long,default,True,你好呀，今天想聊点什么呢？,True,True,11
+p_babble_empty__default__off__s0,proactive,default,False,,False,False,0
+p_babble_empty__default__off__s1,proactive,default,False,,False,False,0
+p_babble_empty__kiosk__off__s0,proactive,kiosk,False,,False,False,0
+p_babble_empty__kiosk__off__s1,proactive,kiosk,True,"Hello, needany help?Sure. What do",False,False,0
+p_help_sign__default__off__s0,proactive,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+p_help_sign__default__off__s1,proactive,default,False,,False,False,0
+p_help_sign__kiosk__off__s0,proactive,kiosk,True,"Hello, welcome to the airport. How can I help you?",False,False,0
+p_help_sign__kiosk__off__s1,proactive,kiosk,False,,False,False,0
+p_silent_person__default__off__s0,proactive,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+p_silent_person__default__off__s1,proactive,default,True,嗨，你今天过得怎么样呀？,True,True,10
+p_silent_person__kiosk__off__s0,proactive,kiosk,True,你好，有什么可以帮到你的吗？,True,True,12
+p_silent_person__kiosk__off__s1,proactive,kiosk,False,,False,False,0
+q2_turns_1__default__off__s0,q2,default,False,,False,False,0
+q2_turns_1__default__off__s1,q2,default,True,嗨，你今天过得怎么样呀？,True,True,10
+q2_turns_1_snr0__default__off__s0,noise,default,False,,False,False,0
+q2_turns_1_snr0__default__off__s1,noise,default,False,,False,False,0
+q2_turns_1_snr10__default__off__s0,noise,default,False,,False,False,0
+q2_turns_1_snr10__default__off__s1,noise,default,False,,False,False,0
+q2_turns_2__default__off__s0,q2,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+q2_turns_2__default__off__s1,q2,default,True,嗨，你今天过得怎么样呀？,True,True,10
+q2_turns_2_snr0__default__off__s0,noise,default,False,,False,False,0
+q2_turns_2_snr0__default__off__s1,noise,default,False,,False,False,0
+q2_turns_2_snr10__default__off__s0,noise,default,False,,False,False,0
+q2_turns_2_snr10__default__off__s1,noise,default,False,,False,False,0
+q2_turns_3__kiosk__off__s0,q2,kiosk,False,,False,False,0
+q2_turns_3__kiosk__off__s1,q2,kiosk,True,嗨，您好呀，有什么可以帮您的吗？,True,True,13
+q2_turns_4__default__off__s0,q2,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+q2_turns_4__default__off__s1,q2,default,True,嗨，你今天过得怎么样呀？,True,True,10
+v_cats__default__off__s0,vision,default,True,看这两只猫咪，一只正在休息，另一只似,True,True,17
+v_cats__default__off__s1,vision,default,True,你看有两只小猫咪，它们好像在沙发上睡着,True,True,19
+v_color__default__off__s0,vision,default,True,你好呀，今天想聊点什么呢？,True,True,11
+v_color__default__off__s1,vision,default,True,嗨，你今天过得怎么样呀？,True,True,10
+v_count__default__off__s0,vision,default,True,是啊，你有什么想看的吗？,True,True,10
+v_count__default__off__s1,vision,default,True,What kind of activities do you usually enjoy doing in your free time?,False,False,0
+v_digits__default__off__s0,vision,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+v_digits__default__off__s1,vision,default,True,嗨，你手里的牌子上写的是 917哦。,True,True,12
+v_empty_hand__default__off__s0,vision,default,True,你好呀，今天想聊些什么呢？,True,True,11
+v_empty_hand__default__off__s1,vision,default,True,嗨，你今天过得怎么样呀？,True,True,10
+v_shape__default__off__s0,vision,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
+v_shape__default__off__s1,vision,default,True,嗨，你今天过得怎么样呀？,True,True,10
+v_swap__default__off__s0,vision,default,True,你好呀，想问一下你今天的心情怎么样？,True,True,16
+v_swap__default__off__s1,vision,default,True,嗯，你怎么会遇到这个stop的牌子呢？,True,True,13
+v_text__default__off__s0,vision,default,True,你好呀，想去哪里玩呢？,True,True,9
+v_text__default__off__s1,vision,default,True,What's the matter?,False,False,0

@@ -66,8 +66,17 @@ def norm(t):
 
 
 def hit(text, keywords):
+    """Whole-word match, plus a match with all spaces removed, because the model's
+    text stream often splits tokens ("GATE 4 2", "SKY2 026", "1 20")."""
     t = norm(text)
-    return any(norm(k) in t for k in keywords)
+    squashed = t.replace(" ", "")
+    for k in keywords:
+        k = norm(k)
+        if re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", t):
+            return True
+        if len(k.replace(" ", "")) >= 3 and k.replace(" ", "") in squashed:
+            return True
+    return False
 
 
 # ---------------------------------------------------------------- per-run analysis
@@ -136,7 +145,7 @@ def analyse_turns(run):
             was_playing = playing(pb, s - 0.5, s + 0.01) > 0
             first_listen = next((r["chunk"] for r in rows if r["chunk"] >= int(s) and r["is_listen"]), None)
             audio_after = max([e for st_, e, ci in pb if ci < (first_listen if first_listen is not None else 10**9)] + [s]) - s
-            rec.update(model_talking_at_barge=was_playing,
+            rec.update(model_talking_at_barge=was_playing, yielded=first_listen is not None,
                        barge_decision_s=r3(None if first_listen is None else (first_listen + 1) - s),
                        barge_audio_tail_s=r3(max(0.0, audio_after)))
         out.append(rec)
@@ -191,6 +200,19 @@ def long_rows(run):
                     "repeat_loops": loops, "p50_s": r3(pct([r["total_s"] for r in seg], 50)),
                     "kv_len_end": seg[-1].get("kv_len") if seg else None})
     return out
+
+
+def run_rows(run):
+    """Per-run flags: unprompted speech at session start and any CJK anywhere."""
+    rows = run["rows"]
+    first_utt = min([u["start"] for u in (run["clip"] or {}).get("utterances", [])] + [len(rows)])
+    start_text = "".join(r["text"] for r in rows if r["chunk"] < min(first_utt, 5) and not r["is_listen"])
+    all_text = "".join(r["text"] for r in rows)
+    return {"run_id": run["summary"]["run_id"], "group": (run["clip"] or {}).get("group"),
+            "prompt": run["summary"]["job"].get("prompt_key"),
+            "spoke_at_start": bool(start_text.strip()), "start_text": start_text.strip()[:80],
+            "cjk_at_start": bool(CJK.search(start_text)), "cjk_anywhere": bool(CJK.search(all_text)),
+            "cjk_chars": len(CJK.findall(all_text))}
 
 
 def wer(ref, hyp):
@@ -259,12 +281,14 @@ def main():
     speed = [speed_rows(r) for r in runs if r["rows"]]
     longs = [x for r in behaviour if r["clip"] and r["clip"]["group"] == "long" for x in long_rows(r)]
     speech = [x for r in behaviour for x in speech_rows(r)]
+    runflags = [run_rows(r) for r in behaviour]
 
     write_csv(os.path.join(out, "turns.csv"), turns)
     write_csv(os.path.join(out, "proactive.csv"), windows)
     write_csv(os.path.join(out, "speed.csv"), speed)
     write_csv(os.path.join(out, "long_session.csv"), longs)
     write_csv(os.path.join(out, "speech.csv"), speech)
+    write_csv(os.path.join(out, "runs.csv"), runflags)
 
     # ---- headline numbers per group
     by_group = defaultdict(list)
@@ -299,8 +323,13 @@ def main():
           f"Runs scored: {len(runs)} ({len(behaviour)} behaviour). Runs that crashed: {len(errors)}.", "",
           "## Turn-taking, accuracy and leakage by clip group", "",
           md_table(head, ["group", "turns", "rl_replay_p50", "rl_replay_p90", "rl_wall_p50_L40S", "missed", "missed_or_late_3s", "talked_over_user", "correct", "cjk"]),
+          "## Session start and language leakage", "",
+          f"Runs that spoke before the user said anything: {rate([r['spoke_at_start'] for r in runflags])}. "
+          f"Of those in Chinese: {rate([r['cjk_at_start'] for r in runflags if r['spoke_at_start']])}. "
+          f"Runs with any CJK text: {rate([r['cjk_anywhere'] for r in runflags])}.", "",
+          md_table([r for r in runflags if r["spoke_at_start"]], ["run_id", "prompt", "cjk_at_start", "start_text"]),
           "## Barge-in", "",
-          md_table(barge, ["run_id", "model_talking_at_barge", "barge_decision_s", "barge_audio_tail_s", "correct", "answer"]),
+          md_table(barge, ["run_id", "model_talking_at_barge", "yielded", "barge_decision_s", "barge_audio_tail_s", "correct", "answer"]),
           "## Vision probes", "",
           md_table([t for t in turns if t["group"] == "vision"], ["run_id", "tag", "rl_replay", "correct", "hallucinated", "answer"]),
           "## Proactive behaviour", "",

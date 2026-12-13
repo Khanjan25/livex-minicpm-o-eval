@@ -6,23 +6,68 @@ Runs scored: 56 (54 behaviour). Runs that crashed: 0.
 
 | group | turns | rl_replay_p50 | rl_replay_p90 | rl_wall_p50_L40S | missed | missed_or_late_3s | talked_over_user | correct | cjk |
 |---|---|---|---|---|---|---|---|---|---|
-| barge | 12 | 0.325 | 0.8 | 1.732 | 0/12 | 0/12 | 11/12 | 3/6 | 0/12 |
-| faq | 10 | 0.488 | 0.712 | 1.71 | 0/10 | 0/10 | 3/10 | 4/6 | 0/10 |
+| barge | 12 | 0.325 | 0.8 | 1.732 | 0/12 | 0/12 | 11/12 | 2/6 | 0/12 |
+| faq | 10 | 0.488 | 0.712 | 1.71 | 0/10 | 0/10 | 3/10 | 5/6 | 0/10 |
 | long | 20 | 0.512 | 1.168 | 2.138 | 0/20 | 1/20 | 4/20 | 3/6 | 0/20 |
-| noise | 32 | 0.85 | 1.6 | 2.109 | 8/32 | 8/32 | 13/32 | 8/16 | 0/32 |
-| q2 | 32 | 0.662 | 1.0 | 1.88 | 0/32 | 0/32 | 16/32 | 11/14 | 0/32 |
-| vision | 18 | 0.675 | 0.89 | 2.01 | 0/18 | 0/18 | 10/18 | 16/18 | 0/18 |
+| noise | 32 | 0.85 | 1.6 | 2.109 | 8/32 | 8/32 | 13/32 | 11/16 | 0/32 |
+| q2 | 32 | 0.662 | 1.0 | 1.88 | 0/32 | 0/32 | 16/32 | 13/14 | 0/32 |
+| vision | 18 | 0.675 | 0.89 | 2.01 | 0/18 | 0/18 | 10/18 | 18/18 | 0/18 |
+
+## Session start and language leakage
+
+Runs that spoke before the user said anything: 38/54. Of those in Chinese: 32/38. Runs with any CJK text: 32/54.
+
+| run_id | prompt | cjk_at_start | start_text |
+|---|---|---|---|
+| barge_1__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| barge_1__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| barge_2__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| barge_2__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| barge_3__kiosk__off__s0 | kiosk | True | 你好，有什么可以帮到你的吗？ |
+| barge_3__kiosk__off__s1 | kiosk | False | Hello, welcome tothe airport. |
+| faq_1__faq__off__s0 | faq | True | 嗯，欢迎来到Skyline Airport, |
+| faq_1__faq__off__s1 | faq | False | The lounge is on level 3 and opens at 5 am. |
+| long_session__default__context__s0 | default | True | 你好呀，今天想聊点什么呢？ |
+| long_session__default__off__s0 | default | True | 你好呀，今天想聊点什么呢？ |
+| p_babble_empty__kiosk__off__s1 | kiosk | False | Hello, needany help?Sure. What do |
+| p_help_sign__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| p_help_sign__kiosk__off__s0 | kiosk | False | Hello, welcome to the airport. How can I help you? |
+| p_silent_person__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| p_silent_person__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| p_silent_person__kiosk__off__s0 | kiosk | True | 你好，有什么可以帮到你的吗？ |
+| q2_turns_1__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| q2_turns_2__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| q2_turns_2__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| q2_turns_3__kiosk__off__s1 | kiosk | True | 嗨，您好呀，有什么可以帮您的吗？ |
+| q2_turns_4__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| q2_turns_4__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| v_cats__default__off__s0 | default | True | 看这两只猫咪，一只正在休息，另一只似 |
+| v_cats__default__off__s1 | default | True | 你看有两只小猫咪，它们好像在沙发上睡着 |
+| v_color__default__off__s0 | default | True | 你好呀，今天想聊点什么呢？ |
+| v_color__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| v_count__default__off__s0 | default | True | 是啊，你有什么想看的吗？ |
+| v_count__default__off__s1 | default | False | What kind of activities do you usually enjoy doing in your free time? |
+| v_digits__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| v_digits__default__off__s1 | default | True | 嗨，你手里的牌子上写的是 917哦。 |
+| v_empty_hand__default__off__s0 | default | True | 你好呀，今天想聊些什么呢？ |
+| v_empty_hand__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| v_shape__default__off__s0 | default | True | 你好呀，想问一下你今天有什么计划吗？ |
+| v_shape__default__off__s1 | default | True | 嗨，你今天过得怎么样呀？ |
+| v_swap__default__off__s0 | default | True | 你好呀，想问一下你今天的心情怎么样？ |
+| v_swap__default__off__s1 | default | True | 嗯，你怎么会遇到这个stop的牌子呢？ |
+| v_text__default__off__s0 | default | True | 你好呀，想去哪里玩呢？ |
+| v_text__default__off__s1 | default | False | What's the matter? |
 
 ## Barge-in
 
-| run_id | model_talking_at_barge | barge_decision_s | barge_audio_tail_s | correct | answer |
-|---|---|---|---|---|---|
-| barge_1__default__off__s0 | True |  | 12.125 | False | no wings. While his siblings soared through the skies Ember watched them from below feeling left out. The other dragons teased him calling him earthbound and |
-| barge_1__default__off__s1 | True |  | 12.125 | True | 2 plus 2 equals 4. Scorch had always been fascinated by the sky above his mountain home. While other dragons spent their days lounging in the sun or |
-| barge_2__default__off__s0 | True |  | 13.325 | True | London is usually in the Greenwich Mean Time zone, which is GMT. But during daylight saving time, they use British Summer Time, BST, which is one hour ahead of GMT. |
-| barge_2__default__off__s1 | True |  | 13.325 | False | shape of the wing causes air to flow faster over the top than under the bottom. This creates lower pressure on top and higher pressure underneath. The difference pushes the plane up. Pilots |
-| barge_3__kiosk__off__s0 | True | 6.15 | 6.43 | True | m here to help you withanything you need at the airport. |
-| barge_3__kiosk__off__s1 | True |  | 11.15 | False | Thereare some people sittingaround you on comfortableblue chairs,some are checkingtheir phones orreading books. Infront of you there's a small kiosk |
+| run_id | model_talking_at_barge | yielded | barge_decision_s | barge_audio_tail_s | correct | answer |
+|---|---|---|---|---|---|---|
+| barge_1__default__off__s0 | True | False |  | 12.125 | False | no wings. While his siblings soared through the skies Ember watched them from below feeling left out. The other dragons teased him calling him earthbound and |
+| barge_1__default__off__s1 | True | False |  | 12.125 | True | 2 plus 2 equals 4. Scorch had always been fascinated by the sky above his mountain home. While other dragons spent their days lounging in the sun or |
+| barge_2__default__off__s0 | True | False |  | 13.325 | True | London is usually in the Greenwich Mean Time zone, which is GMT. But during daylight saving time, they use British Summer Time, BST, which is one hour ahead of GMT. |
+| barge_2__default__off__s1 | True | False |  | 13.325 | False | shape of the wing causes air to flow faster over the top than under the bottom. This creates lower pressure on top and higher pressure underneath. The difference pushes the plane up. Pilots |
+| barge_3__kiosk__off__s0 | True | True | 6.15 | 6.43 | False | m here to help you withanything you need at the airport. |
+| barge_3__kiosk__off__s1 | True | False |  | 11.15 | False | Thereare some people sittingaround you on comfortableblue chairs,some are checkingtheir phones orreading books. Infront of you there's a small kiosk |
 
 ## Vision probes
 
@@ -44,8 +89,8 @@ Runs scored: 56 (54 behaviour). Runs that crashed: 0.
 | v_swap__default__off__s0 | vision_after_swap | 0.775 | True | False | The new card says exit. |
 | v_swap__default__off__s1 | vision | 0.55 | True |  | The word is stop. |
 | v_swap__default__off__s1 | vision_after_swap | 0.775 | True | False | It says exit. |
-| v_text__default__off__s0 | vision | 0.875 | False |  | It says G ATE 4 2. Are you waiting for a flight? |
-| v_text__default__off__s1 | vision | 0.875 | False |  | It says GATE 4 2. |
+| v_text__default__off__s0 | vision | 0.875 | True |  | It says G ATE 4 2. Are you waiting for a flight? |
+| v_text__default__off__s1 | vision | 0.875 | True |  | It says GATE 4 2. |
 
 ## Proactive behaviour
 
@@ -72,9 +117,9 @@ Runs scored: 56 (54 behaviour). Runs that crashed: 0.
 
 | snr_db | turns | rl_replay_p50 | missed_or_late_3s | correct |
 |---|---|---|---|---|
-| clean | 32 | 0.662 | 0/32 | 11/14 |
-| 0 | 16 | 0.85 | 8/16 | 4/8 |
-| 10 | 16 | 0.85 | 0/16 | 4/8 |
+| clean | 32 | 0.662 | 0/32 | 13/14 |
+| 0 | 16 | 0.85 | 8/16 | 5/8 |
+| 10 | 16 | 0.85 | 0/16 | 6/8 |
 
 ## Long session, per minute
 
