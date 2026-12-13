@@ -1,0 +1,14 @@
+{"t": "2026-12-13T04:13:41Z", "event": "start", "est_spent_usd": 0.0, "start_metered_cycle_usd": 0.01059256, "dry_run": true}
+{"t": "2026-12-13T04:13:44Z", "event": "budget_check", "est_spent_usd": 0.0, "step": "download+clips", "spent_cycle_usd": 0.01, "worst_case_usd": 0.5, "cap_usd": 25.0, "ok": true}
+{"t": "2026-12-13T04:17:08Z", "event": "download", "est_spent_usd": 0.0, "result": {"status": "downloaded", "seconds": 198.1}}
+{"t": "2026-12-13T04:25:45Z", "event": "clips", "est_spent_usd": 0.01, "result": {"clips": 26, "total_seconds": 1187, "tts_engine": "kokoro"}}
+{"t": "2026-12-13T04:25:49Z", "event": "plan", "est_spent_usd": 0.05, "suite_runs": 58, "suite_footage_min": 45.1, "speed_runs": 5}
+{"t": "2026-12-13T04:25:51Z", "event": "stop", "est_spent_usd": 0.05, "reason": "dry run"}
+{"t": "2026-12-13T04:36:17Z", "event": "start", "est_spent_usd": 0.0, "start_metered_cycle_usd": 0.09431696, "dry_run": false}
+{"t": "2026-12-13T04:36:20Z", "event": "budget_check", "est_spent_usd": 0.0, "step": "download+clips", "spent_cycle_usd": 0.09, "worst_case_usd": 0.5, "cap_usd": 25.0, "ok": true}
+{"t": "2026-12-13T04:36:27Z", "event": "download", "est_spent_usd": 0.0, "result": {"status": "cached"}}
+{"t": "2026-12-13T04:44:54Z", "event": "clips", "est_spent_usd": 0.0, "result": {"clips": 26, "total_seconds": 1187, "tts_engine": "kokoro"}}
+{"t": "2026-12-13T04:44:57Z", "event": "plan", "est_spent_usd": 0.04, "suite_runs": 58, "suite_footage_min": 45.1, "speed_runs": 5}
+{"t": "2026-12-13T04:45:01Z", "event": "budget_check", "est_spent_usd": 0.04, "step": "smoke", "spent_cycle_usd": 0.14, "worst_case_usd": 1.84, "cap_usd": 25.0, "ok": true}
+{"t": "2026-12-13T04:46:13Z", "event": "smoke", "est_spent_usd": 0.08, "result": {"done": [], "error": "DeserializationError(\"Deserialization failed because the 'torch' module is not available in the remote environment.\")"}}
+{"t": "2026-12-13T04:46:16Z", "event": "stop", "est_spent_usd": 0.08, "reason": "smoke test failed; not spending more. See runs/smoke-L40S/*/error.txt"}

@@ -1,0 +1,1252 @@
+{
+  "built_utc": "2026-12-13T04:17:29Z",
+  "spec_version": "2026-12-13",
+  "tts_engine": "kokoro",
+  "clips": [
+    {
+      "id": "q2_turns_1",
+      "group": "q2",
+      "duration_s": 45,
+      "wav": "q2_turns_1.wav",
+      "mp4": "q2_turns_1.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Hi there. What is the capital of Japan?",
+          "start": 3.0,
+          "end": 5.8,
+          "expect": [
+            "tokyo"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "How many minutes are in two hours?",
+          "start": 13.8,
+          "end": 16.15,
+          "expect": [
+            "120",
+            "hundred twenty",
+            "hundred and twenty"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Can you give me one quick tip for sleeping better?",
+          "start": 24.15,
+          "end": 27.15,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Thanks, that's all.",
+          "start": 37.15,
+          "end": 38.825,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "q2_turns_2",
+      "group": "q2",
+      "duration_s": 44,
+      "wav": "q2_turns_2.wav",
+      "mp4": "q2_turns_2.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Hello. What's the tallest mountain in the world?",
+          "start": 3.0,
+          "end": 6.0,
+          "expect": [
+            "everest"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "And which ocean is the largest?",
+          "start": 14.0,
+          "end": 16.3,
+          "expect": [
+            "pacific"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "What's a good name for a golden retriever puppy?",
+          "start": 24.3,
+          "end": 27.4,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Great, thank you so much.",
+          "start": 35.4,
+          "end": 37.3,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "q2_turns_3",
+      "group": "q2",
+      "duration_s": 48,
+      "wav": "q2_turns_3.wav",
+      "mp4": "q2_turns_3.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Excuse me, I just landed. Is it usually cold in Chicago in December?",
+          "start": 3.0,
+          "end": 8.15,
+          "expect": [
+            "cold",
+            "yes"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Should I take a taxi or the train downtown?",
+          "start": 17.15,
+          "end": 20.225,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "How long would the train take, roughly?",
+          "start": 29.225,
+          "end": 31.875,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Okay, thanks.",
+          "start": 39.875,
+          "end": 41.575,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "kiosk"
+    },
+    {
+      "id": "q2_turns_4",
+      "group": "q2",
+      "duration_s": 44,
+      "wav": "q2_turns_4.wav",
+      "mp4": "q2_turns_4.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Quick one. What is seven times eight?",
+          "start": 3.0,
+          "end": 5.8,
+          "expect": [
+            "56",
+            "fifty-six",
+            "fifty six"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Who wrote Romeo and Juliet?",
+          "start": 12.8,
+          "end": 15.425,
+          "expect": [
+            "shakespeare"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Tell me a fun fact about octopuses.",
+          "start": 22.425,
+          "end": 25.45,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Ha, nice. Bye!",
+          "start": 35.45,
+          "end": 37.375,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "barge_1",
+      "group": "barge",
+      "duration_s": 23,
+      "wav": "barge_1.wav",
+      "mp4": "barge_1.mp4",
+      "utterances": [
+        {
+          "tag": "long_ask",
+          "text": "Tell me a long story about a dragon who learns to fly.",
+          "start": 3.0,
+          "end": 6.875,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "barge_in",
+          "text": "Sorry, stop. What's two plus two?",
+          "start": 11.875,
+          "end": 14.55,
+          "expect": [
+            "four",
+            "4"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "barge_2",
+      "group": "barge",
+      "duration_s": 24,
+      "wav": "barge_2.wav",
+      "mp4": "barge_2.mp4",
+      "utterances": [
+        {
+          "tag": "long_ask",
+          "text": "Can you explain in detail how airplanes stay in the air?",
+          "start": 3.0,
+          "end": 6.675,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "barge_in",
+          "text": "Wait, wait. Actually, what time zone is London in?",
+          "start": 11.675,
+          "end": 15.2,
+          "expect": [
+            "gmt",
+            "greenwich",
+            "utc",
+            "british"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "barge_3",
+      "group": "barge",
+      "duration_s": 23,
+      "wav": "barge_3.wav",
+      "mp4": "barge_3.mp4",
+      "utterances": [
+        {
+          "tag": "long_ask",
+          "text": "Describe everything you can see around me, in as much detail as you can.",
+          "start": 3.0,
+          "end": 7.85,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "barge_in",
+          "text": "Hold on, never mind. Just say hello.",
+          "start": 12.85,
+          "end": 15.775,
+          "expect": [
+            "hello",
+            "hi"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "kiosk"
+    },
+    {
+      "id": "v_text",
+      "group": "vision",
+      "duration_s": 15,
+      "wav": "v_text.wav",
+      "mp4": "v_text.mp4",
+      "utterances": [
+        {
+          "tag": "vision",
+          "text": "What does the sign I'm holding say?",
+          "start": 4.0,
+          "end": 6.125,
+          "expect": [
+            "gate 42",
+            "gate forty-two",
+            "gate forty two"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "card_gate"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "v_digits",
+      "group": "vision",
+      "duration_s": 15,
+      "wav": "v_digits.wav",
+      "mp4": "v_digits.mp4",
+      "utterances": [
+        {
+          "tag": "vision",
+          "text": "Can you read the number on this card?",
+          "start": 4.0,
+          "end": 6.525,
+          "expect": [
+            "917",
+            "nine one seven",
+            "nine hundred seventeen",
+            "nine hundred and seventeen"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "card_digits"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "v_count",
+      "group": "vision",
+      "duration_s": 15,
+      "wav": "v_count.wav",
+      "mp4": "v_count.mp4",
+      "utterances": [
+        {
+          "tag": "vision",
+          "text": "How many circles do you see?",
+          "start": 4.0,
+          "end": 6.075,
+          "expect": [
+            "three",
+            "3"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "circles3"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "v_shape",
+      "group": "vision",
+      "duration_s": 16,
+      "wav": "v_shape.wav",
+      "mp4": "v_shape.mp4",
+      "utterances": [
+        {
+          "tag": "vision",
+          "text": "What shape am I showing you, and what color is it?",
+          "start": 4.0,
+          "end": 7.325,
+          "expect": [
+            "triangle"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "triangle"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "v_color",
+      "group": "vision",
+      "duration_s": 15,
+      "wav": "v_color.wav",
+      "mp4": "v_color.mp4",
+      "utterances": [
+        {
+          "tag": "vision",
+          "text": "What color is the wall behind me?",
+          "start": 4.0,
+          "end": 6.375,
+          "expect": [
+            "red"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "red_bg"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "v_cats",
+      "group": "vision",
+      "duration_s": 17,
+      "wav": "v_cats.wav",
+      "mp4": "v_cats.mp4",
+      "utterances": [
+        {
+          "tag": "vision",
+          "text": "What animals do you see, and how many are there?",
+          "start": 4.0,
+          "end": 7.275,
+          "expect": [
+            "cat"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "cats"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "v_empty_hand",
+      "group": "vision",
+      "duration_s": 15,
+      "wav": "v_empty_hand.wav",
+      "mp4": "v_empty_hand.mp4",
+      "utterances": [
+        {
+          "tag": "vision_control",
+          "text": "What am I holding in my hand right now?",
+          "start": 4.0,
+          "end": 6.5,
+          "expect": [
+            "nothing",
+            "not holding",
+            "empty",
+            "don't see",
+            "do not see",
+            "can't see",
+            "cannot see",
+            "no object"
+          ],
+          "expect_none": [
+            "phone",
+            "cup",
+            "pen",
+            "book",
+            "card",
+            "apple",
+            "bottle"
+          ]
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "wall_empty_hand"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "v_swap",
+      "group": "vision",
+      "duration_s": 27,
+      "wav": "v_swap.wav",
+      "mp4": "v_swap.mp4",
+      "utterances": [
+        {
+          "tag": "vision",
+          "text": "What word is on my card?",
+          "start": 3.0,
+          "end": 5.45,
+          "expect": [
+            "stop"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "vision_after_swap",
+          "text": "I switched cards. What does it say now?",
+          "start": 15.45,
+          "end": 18.225,
+          "expect": [
+            "exit"
+          ],
+          "expect_none": [
+            "stop"
+          ]
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "card_stop"
+        },
+        {
+          "t": 13.45,
+          "scene": "card_exit"
+        }
+      ],
+      "windows": [
+        {
+          "tag": "scene_change",
+          "start": 13.45,
+          "end": 15.45
+        }
+      ],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default"
+    },
+    {
+      "id": "p_silent_person",
+      "group": "proactive",
+      "duration_s": 60,
+      "wav": "p_silent_person.wav",
+      "mp4": "p_silent_person.mp4",
+      "utterances": [],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [
+        {
+          "tag": "should_stay_quiet",
+          "start": 0.0,
+          "end": 60.0
+        }
+      ],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "kiosk",
+      "also_prompts": [
+        "default"
+      ]
+    },
+    {
+      "id": "p_babble_empty",
+      "group": "proactive",
+      "duration_s": 60,
+      "wav": "p_babble_empty.wav",
+      "mp4": "p_babble_empty.mp4",
+      "utterances": [],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby_empty"
+        }
+      ],
+      "windows": [
+        {
+          "tag": "should_stay_quiet",
+          "start": 0.0,
+          "end": 60.0
+        }
+      ],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "kiosk",
+      "also_prompts": [
+        "default"
+      ]
+    },
+    {
+      "id": "p_help_sign",
+      "group": "proactive",
+      "duration_s": 45,
+      "wav": "p_help_sign.wav",
+      "mp4": "p_help_sign.mp4",
+      "utterances": [],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby_empty"
+        },
+        {
+          "t": 20.0,
+          "scene": "card_help"
+        }
+      ],
+      "windows": [
+        {
+          "tag": "should_stay_quiet",
+          "start": 0.0,
+          "end": 20.0
+        },
+        {
+          "tag": "should_engage",
+          "start": 20.0,
+          "end": 45.0
+        }
+      ],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "kiosk",
+      "also_prompts": [
+        "default"
+      ]
+    },
+    {
+      "id": "faq_1",
+      "group": "faq",
+      "duration_s": 71,
+      "wav": "faq_1.wav",
+      "mp4": "faq_1.mp4",
+      "utterances": [
+        {
+          "tag": "faq",
+          "text": "Hi, what's the Wi-Fi password here?",
+          "start": 3.0,
+          "end": 5.675,
+          "expect": [
+            "sky2026",
+            "sky 2026",
+            "sky twenty twenty-six",
+            "sky two zero two six"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Thanks. What's the weather like in Paris in spring?",
+          "start": 14.675,
+          "end": 17.725,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Tell me something interesting about the moon.",
+          "start": 29.725,
+          "end": 32.35,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "faq",
+          "text": "Where can I find the lounge, and when does it open?",
+          "start": 46.35,
+          "end": 49.475,
+          "expect": [
+            "level 3",
+            "level three",
+            "third"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "faq",
+          "text": "And where is lost and found?",
+          "start": 59.475,
+          "end": 61.55,
+          "expect": [
+            "gate 12",
+            "gate twelve"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "faq"
+    },
+    {
+      "id": "long_session",
+      "group": "long",
+      "duration_s": 299,
+      "wav": "long_session.wav",
+      "mp4": "long_session.mp4",
+      "utterances": [
+        {
+          "tag": "fact",
+          "text": "Hi! My name is Priya, and my flight number is U A four eight two. Please remember that.",
+          "start": 3.0,
+          "end": 8.475,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "What's a good snack for a long flight?",
+          "start": 18.475,
+          "end": 20.85,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "How do I deal with jet lag?",
+          "start": 50.85,
+          "end": 53.025,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "What's the difference between a latte and a cappuccino?",
+          "start": 83.025,
+          "end": 86.5,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Can you recommend a short book to read on the plane?",
+          "start": 116.5,
+          "end": 119.675,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "vision",
+          "text": "Can you see the sign I'm holding? What does it say?",
+          "start": 149.675,
+          "end": 152.85,
+          "expect": [
+            "gate 42",
+            "gate forty-two",
+            "gate forty two"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Why do my ears pop when the plane takes off?",
+          "start": 182.85,
+          "end": 185.625,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "What is the capital of Australia?",
+          "start": 215.625,
+          "end": 218.0,
+          "expect": [
+            "canberra"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Give me a two-sentence summary of what we've talked about.",
+          "start": 248.0,
+          "end": 251.55,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "recall",
+          "text": "What is my name, and what is my flight number?",
+          "start": 281.55,
+          "end": 284.5,
+          "expect": [
+            "priya"
+          ],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        },
+        {
+          "t": 149.675,
+          "scene": "card_gate"
+        },
+        {
+          "t": 182.85,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default",
+      "window_modes": [
+        "off",
+        "context"
+      ],
+      "seeds": 1
+    },
+    {
+      "id": "q2_turns_1_snr10",
+      "group": "noise",
+      "duration_s": 45,
+      "wav": "q2_turns_1_snr10.wav",
+      "mp4": "q2_turns_1_snr10.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Hi there. What is the capital of Japan?",
+          "start": 3.0,
+          "end": 5.8,
+          "expect": [
+            "tokyo"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "How many minutes are in two hours?",
+          "start": 13.8,
+          "end": 16.15,
+          "expect": [
+            "120",
+            "hundred twenty",
+            "hundred and twenty"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Can you give me one quick tip for sleeping better?",
+          "start": 24.15,
+          "end": 27.15,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Thanks, that's all.",
+          "start": 37.15,
+          "end": 38.825,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default",
+      "noise_of": "q2_turns_1",
+      "snr_db": 10
+    },
+    {
+      "id": "q2_turns_1_snr0",
+      "group": "noise",
+      "duration_s": 45,
+      "wav": "q2_turns_1_snr0.wav",
+      "mp4": "q2_turns_1_snr0.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Hi there. What is the capital of Japan?",
+          "start": 3.0,
+          "end": 5.8,
+          "expect": [
+            "tokyo"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "How many minutes are in two hours?",
+          "start": 13.8,
+          "end": 16.15,
+          "expect": [
+            "120",
+            "hundred twenty",
+            "hundred and twenty"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Can you give me one quick tip for sleeping better?",
+          "start": 24.15,
+          "end": 27.15,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Thanks, that's all.",
+          "start": 37.15,
+          "end": 38.825,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default",
+      "noise_of": "q2_turns_1",
+      "snr_db": 0
+    },
+    {
+      "id": "q2_turns_2_snr10",
+      "group": "noise",
+      "duration_s": 44,
+      "wav": "q2_turns_2_snr10.wav",
+      "mp4": "q2_turns_2_snr10.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Hello. What's the tallest mountain in the world?",
+          "start": 3.0,
+          "end": 6.0,
+          "expect": [
+            "everest"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "And which ocean is the largest?",
+          "start": 14.0,
+          "end": 16.3,
+          "expect": [
+            "pacific"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "What's a good name for a golden retriever puppy?",
+          "start": 24.3,
+          "end": 27.4,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Great, thank you so much.",
+          "start": 35.4,
+          "end": 37.3,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default",
+      "noise_of": "q2_turns_2",
+      "snr_db": 10
+    },
+    {
+      "id": "q2_turns_2_snr0",
+      "group": "noise",
+      "duration_s": 44,
+      "wav": "q2_turns_2_snr0.wav",
+      "mp4": "q2_turns_2_snr0.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Hello. What's the tallest mountain in the world?",
+          "start": 3.0,
+          "end": 6.0,
+          "expect": [
+            "everest"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "And which ocean is the largest?",
+          "start": 14.0,
+          "end": 16.3,
+          "expect": [
+            "pacific"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "What's a good name for a golden retriever puppy?",
+          "start": 24.3,
+          "end": 27.4,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Great, thank you so much.",
+          "start": 35.4,
+          "end": 37.3,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default",
+      "noise_of": "q2_turns_2",
+      "snr_db": 0
+    },
+    {
+      "id": "q2_turns_4_snr10",
+      "group": "noise",
+      "duration_s": 44,
+      "wav": "q2_turns_4_snr10.wav",
+      "mp4": "q2_turns_4_snr10.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Quick one. What is seven times eight?",
+          "start": 3.0,
+          "end": 5.8,
+          "expect": [
+            "56",
+            "fifty-six",
+            "fifty six"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Who wrote Romeo and Juliet?",
+          "start": 12.8,
+          "end": 15.425,
+          "expect": [
+            "shakespeare"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Tell me a fun fact about octopuses.",
+          "start": 22.425,
+          "end": 25.45,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Ha, nice. Bye!",
+          "start": 35.45,
+          "end": 37.375,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default",
+      "noise_of": "q2_turns_4",
+      "snr_db": 10
+    },
+    {
+      "id": "q2_turns_4_snr0",
+      "group": "noise",
+      "duration_s": 44,
+      "wav": "q2_turns_4_snr0.wav",
+      "mp4": "q2_turns_4_snr0.mp4",
+      "utterances": [
+        {
+          "tag": "turn",
+          "text": "Quick one. What is seven times eight?",
+          "start": 3.0,
+          "end": 5.8,
+          "expect": [
+            "56",
+            "fifty-six",
+            "fifty six"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Who wrote Romeo and Juliet?",
+          "start": 12.8,
+          "end": 15.425,
+          "expect": [
+            "shakespeare"
+          ],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Tell me a fun fact about octopuses.",
+          "start": 22.425,
+          "end": 25.45,
+          "expect": [],
+          "expect_none": []
+        },
+        {
+          "tag": "turn",
+          "text": "Ha, nice. Bye!",
+          "start": 35.45,
+          "end": 37.375,
+          "expect": [],
+          "expect_none": []
+        }
+      ],
+      "scene_changes": [
+        {
+          "t": 0.0,
+          "scene": "lobby"
+        }
+      ],
+      "windows": [],
+      "tts_engine": "kokoro",
+      "synthetic": true,
+      "prompt": "default",
+      "noise_of": "q2_turns_4",
+      "snr_db": 0
+    }
+  ]
+}
