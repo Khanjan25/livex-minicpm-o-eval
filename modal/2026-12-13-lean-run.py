@@ -548,7 +548,12 @@ def replay(jobs: list, batch_name: str, asr: bool = False, compile_model: bool =
             torch.manual_seed(seed)
             torch.cuda.manual_seed_all(seed)
             window = _set_window(duplex, job.get("window", "off"))
-            duplex.prepare(prefix_system_prompt=job["prompt"], ref_audio=ref_audio, prompt_wav_path=ref_audio_path)
+            # optional per-job reference voice (path inside the results volume)
+            job_ref_path, job_ref = ref_audio_path, ref_audio
+            if job.get("ref_audio"):
+                job_ref_path = os.path.join(RESULTS_DIR, job["ref_audio"])
+                job_ref, _ = librosa.load(job_ref_path, sr=16000, mono=True)
+            duplex.prepare(prefix_system_prompt=job["prompt"], ref_audio=job_ref, prompt_wav_path=job_ref_path)
 
             rows, out_audio = [], []
             torch.cuda.reset_peak_memory_stats()
@@ -557,7 +562,7 @@ def replay(jobs: list, batch_name: str, asr: bool = False, compile_model: bool =
                 a = time.perf_counter()
                 duplex.streaming_prefill(audio_waveform=audio[i], frame_list=[frames[i]], max_slice_nums=1, batch_vision_feed=False)
                 b = time.perf_counter()
-                res = duplex.streaming_generate(prompt_wav_path=ref_audio_path, max_new_speak_tokens_per_chunk=20, decode_mode="sampling")
+                res = duplex.streaming_generate(prompt_wav_path=job_ref_path, max_new_speak_tokens_per_chunk=20, decode_mode="sampling")
                 torch.cuda.synchronize()
                 c = time.perf_counter()
                 wav = res.get("audio_waveform")
@@ -848,3 +853,33 @@ def status():
             print(line.decode(errors="replace"), end="")
     except Exception as e:  # noqa: BLE001
         print("no log yet:", repr(e))
+
+
+# ================================================================ follow-up: English reference voice
+ENREF_LOCAL = os.path.join(os.path.dirname(__file__), "..", "data", "ref_en_dlc_1.wav")
+
+
+@app.function(image=modal.Image.debian_slim(python_version="3.11"), volumes={RESULTS_DIR: results_volume}, cpu=0.25, memory=512, timeout=60 * 60)
+def enref_run(prompts: dict, cap_usd: float = BUDGET_CAP_USD) -> dict:
+    """Rerun a few clips with an English reference voice instead of the default one,
+    to test whether the Chinese openers come from the voice prompt."""
+    start = _metered_cost()
+    worst = PRICE_PER_HOUR["L40S"] * 0.75
+    if start is None or start + worst > cap_usd:
+        return {"stopped": "budget", "metered": start}
+    jobs = []
+    for clip in ("p_silent_person", "q2_turns_1"):
+        for pk in ("default", "kiosk"):
+            for seed in (0, 1):
+                jobs.append({"clip": clip, "prompt": prompts[pk], "prompt_key": pk, "seed": seed, "window": "off",
+                             "ref_audio": "ref/ref_en_dlc_1.wav", "run_id": f"{clip}__{pk}__off__s{seed}"})
+    r = replay.with_options(timeout=45 * 60).remote(jobs, "suite-L40S-enref", asr=True, max_wall_s=35 * 60)
+    return {"start_metered": start, "result": {k: v for k, v in r.items() if k != "done"}, "done": r.get("done", [])}
+
+
+@app.local_entrypoint()
+def enref():
+    spec = json.load(open(SPEC_PATH_LOCAL))
+    with results_volume.batch_upload(force=True) as b:
+        b.put_file(ENREF_LOCAL, "/ref/ref_en_dlc_1.wav")
+    print(enref_run.remote(spec["prompts"]))
