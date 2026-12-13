@@ -1,0 +1,96 @@
+{
+  "run_id": "speed_official1",
+  "batch": "speed-A100",
+  "job": {
+    "clip": "official:assets/omni_duplex1.mp4",
+    "prompt": "Streaming Omni Conversation.",
+    "prompt_key": "default",
+    "seed": 0,
+    "window": "off",
+    "run_id": "speed_official1"
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": false,
+    "load_s": 16.9,
+    "vram_after_load_gb": 20.8
+  },
+  "window_effective": "off",
+  "chunks": 36,
+  "playback": [
+    [
+      6.0,
+      7.0,
+      5
+    ],
+    [
+      7.0,
+      8.0,
+      6
+    ],
+    [
+      8.0,
+      9.0,
+      7
+    ],
+    [
+      9.0,
+      10.32,
+      8
+    ],
+    [
+      12.0,
+      13.0,
+      11
+    ],
+    [
+      13.0,
+      14.0,
+      12
+    ],
+    [
+      14.0,
+      15.0,
+      13
+    ],
+    [
+      15.0,
+      15.6,
+      14
+    ],
+    [
+      30.0,
+      31.0,
+      29
+    ],
+    [
+      31.0,
+      32.0,
+      30
+    ],
+    [
+      32.0,
+      33.0,
+      31
+    ],
+    [
+      33.0,
+      34.0,
+      32
+    ],
+    [
+      34.0,
+      34.4,
+      33
+    ]
+  ],
+  "clip_meta": {
+    "id": "official:assets/omni_duplex1.mp4"
+  },
+  "vram_peak_gb": 23.35,
+  "finished_utc": "2026-12-13T05:56:42Z"
+}

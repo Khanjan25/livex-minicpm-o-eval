@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/root/2026-12-13-lean-run.py", line 543, in replay
+    frames, audio = _load_chunks(video_path, wav_path, job.get("max_chunks"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/2026-12-13-lean-run.py", line 437, in _load_chunks
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video_path, "-ac", "1", "-ar", str(SR_IN), wav_path], check=True)
+  File "/usr/local/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-y', '-loglevel', 'error', '-i', '/weights/MiniCPM-o-4_5/assets/omni_duplex2.mp4', '-ac', '1', '-ar', '16000', '/tmp/tmp9d65v5cd/a.wav']' returned non-zero exit status 1.

@@ -1,0 +1,21 @@
+{
+  "batch": "speed-H100-compile",
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "model_revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "compile": true,
+    "load_s": 20.5,
+    "vram_after_load_gb": 20.8,
+    "compile_call_s": 2.8
+  },
+  "done": [
+    "speed_official1",
+    "speed_q2_turns_1"
+  ],
+  "jobs": 3,
+  "wall_s": 1330.0,
+  "asr": null
+}

@@ -1,6 +1,6 @@
 # Lean run: summary tables
 
-Runs scored: 69 (58 behaviour). Runs that crashed: 1.
+Runs scored: 78 (58 behaviour). Runs that crashed: 3.
 
 ## Turn-taking, accuracy and leakage by clip group
 
@@ -157,7 +157,16 @@ Runs: 8. Spoke before the user: 3/8. Of those in Chinese: 0/3. Any CJK: 0/8. Tur
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | smoke_official1 | NVIDIA L40S | False | 20 | 0.443 | 0.378 | 1.396 | 1.526 | 31.6 | 0.336 | 1.222 | 23.24 |
 | smoke_v_text | NVIDIA L40S | False | 15 | 0.95 | 0.356 | 1.352 | 1.354 | 35.7 | 0.341 | 1.269 | 23.2 |
+| speed_barge_1 | NVIDIA A100-SXM4-80GB | False | 23 | 0.594 | 0.613 | 0.745 | 0.763 | 0.0 | 0.205 | 0.64 | 23.26 |
+| speed_official1 | NVIDIA A100-SXM4-80GB | False | 36 | 0.335 | 0.215 | 0.764 | 0.812 | 0.0 | 0.206 | 0.689 | 23.35 |
+| speed_q2_turns_1 | NVIDIA A100-SXM4-80GB | False | 45 | 0.639 | 0.653 | 0.757 | 1.012 | 2.3 | 0.22 | 0.685 | 23.5 |
+| speed_v_swap | NVIDIA A100-SXM4-80GB | False | 27 | 0.715 | 0.565 | 0.704 | 0.766 | 0.0 | 0.204 | 0.665 | 23.29 |
+| speed_official1 | NVIDIA H100 80GB HBM3 | True | 36 | 511.066 | 0.166 | 1.042 | 1.424 | 8.6 | 0.161 | 0.957 | 23.32 |
+| speed_q2_turns_1 | NVIDIA H100 80GB HBM3 | True | 45 | 0.788 | 0.97 | 1.142 | 1.29 | 18.2 | 0.16 | 0.979 | 23.87 |
+| speed_barge_1 | NVIDIA H100 80GB HBM3 | False | 23 | 0.664 | 0.762 | 0.811 | 0.853 | 0.0 | 0.227 | 0.776 | 23.15 |
 | speed_official1 | NVIDIA H100 80GB HBM3 | False | 36 | 0.408 | 0.218 | 0.857 | 0.912 | 0.0 | 0.215 | 0.753 | 23.4 |
+| speed_q2_turns_1 | NVIDIA H100 80GB HBM3 | False | 45 | 0.713 | 0.733 | 0.786 | 0.81 | 0.0 | 0.215 | 0.751 | 23.54 |
+| speed_v_swap | NVIDIA H100 80GB HBM3 | False | 27 | 0.639 | 0.216 | 0.796 | 0.831 | 0.0 | 0.214 | 0.745 | 23.25 |
 | p_silent_person__default__off__s0 | NVIDIA L40S | False | 60 | 0.462 | 0.328 | 0.351 | 0.368 | 0.0 | 0.328 |  | 23.39 |
 | p_silent_person__default__off__s1 | NVIDIA L40S | False | 60 | 0.327 | 0.329 | 0.344 | 0.39 | 0.0 | 0.329 |  | 23.36 |
 | p_silent_person__kiosk__off__s0 | NVIDIA L40S | False | 60 | 0.332 | 0.339 | 0.564 | 0.656 | 0.0 | 0.339 |  | 23.35 |
@@ -231,4 +240,6 @@ Turns transcribed: 172. Median WER: 0.062. Mean WER: 0.26. Turns with CJK in tex
 
 ## Crashed runs
 
+- runs/speed-A100/speed_official2/error.txt
+- runs/speed-H100-compile/speed_official2/error.txt
 - runs/speed-H100/speed_official2/error.txt
