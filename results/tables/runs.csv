@@ -37,6 +37,10 @@ q2_turns_3__kiosk__off__s0,q2,kiosk,False,,False,False,0
 q2_turns_3__kiosk__off__s1,q2,kiosk,True,嗨，您好呀，有什么可以帮您的吗？,True,True,13
 q2_turns_4__default__off__s0,q2,default,True,你好呀，想问一下你今天有什么计划吗？,True,True,16
 q2_turns_4__default__off__s1,q2,default,True,嗨，你今天过得怎么样呀？,True,True,10
+q2_turns_4_snr0__default__off__s0,noise,default,False,,False,False,0
+q2_turns_4_snr0__default__off__s1,noise,default,False,,False,False,0
+q2_turns_4_snr10__default__off__s0,noise,default,False,,False,False,0
+q2_turns_4_snr10__default__off__s1,noise,default,False,,False,False,0
 v_cats__default__off__s0,vision,default,True,看这两只猫咪，一只正在休息，另一只似,True,True,17
 v_cats__default__off__s1,vision,default,True,你看有两只小猫咪，它们好像在沙发上睡着,True,True,19
 v_color__default__off__s0,vision,default,True,你好呀，今天想聊点什么呢？,True,True,11
@@ -53,3 +57,11 @@ v_swap__default__off__s0,vision,default,True,你好呀，想问一下你今天�
 v_swap__default__off__s1,vision,default,True,嗯，你怎么会遇到这个stop的牌子呢？,True,True,13
 v_text__default__off__s0,vision,default,True,你好呀，想去哪里玩呢？,True,True,9
 v_text__default__off__s1,vision,default,True,What's the matter?,False,False,0
+p_silent_person__default__off__s0,proactive,default,False,,False,False,0
+p_silent_person__default__off__s1,proactive,default,False,,False,False,0
+p_silent_person__kiosk__off__s0,proactive,kiosk,False,,False,False,0
+p_silent_person__kiosk__off__s1,proactive,kiosk,False,,False,False,0
+q2_turns_1__default__off__s0,q2,default,True,"Hey, what's up man?",False,False,0
+q2_turns_1__default__off__s1,q2,default,False,,False,False,0
+q2_turns_1__kiosk__off__s0,q2,kiosk,True,Hi there! Need some help today?,False,False,0
+q2_turns_1__kiosk__off__s1,q2,kiosk,True,"Hello, how can I help you today?",False,False,0

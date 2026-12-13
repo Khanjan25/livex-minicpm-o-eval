@@ -1,6 +1,6 @@
 # Lean run: summary tables
 
-Runs scored: 56 (54 behaviour). Runs that crashed: 0.
+Runs scored: 69 (58 behaviour). Runs that crashed: 1.
 
 ## Turn-taking, accuracy and leakage by clip group
 
@@ -9,13 +9,13 @@ Runs scored: 56 (54 behaviour). Runs that crashed: 0.
 | barge | 12 | 0.325 | 0.8 | 1.732 | 0/12 | 0/12 | 11/12 | 2/6 | 0/12 |
 | faq | 10 | 0.488 | 0.712 | 1.71 | 0/10 | 0/10 | 3/10 | 5/6 | 0/10 |
 | long | 20 | 0.512 | 1.168 | 2.138 | 0/20 | 1/20 | 4/20 | 3/6 | 0/20 |
-| noise | 32 | 0.85 | 1.6 | 2.109 | 8/32 | 8/32 | 13/32 | 11/16 | 0/32 |
+| noise | 48 | 0.625 | 1.44 | 1.666 | 13/48 | 13/48 | 20/48 | 17/24 | 0/48 |
 | q2 | 32 | 0.662 | 1.0 | 1.88 | 0/32 | 0/32 | 16/32 | 13/14 | 0/32 |
 | vision | 18 | 0.675 | 0.89 | 2.01 | 0/18 | 0/18 | 10/18 | 18/18 | 0/18 |
 
 ## Session start and language leakage
 
-Runs that spoke before the user said anything: 38/54. Of those in Chinese: 32/38. Runs with any CJK text: 32/54.
+Runs that spoke before the user said anything: 38/58. Of those in Chinese: 32/38. Runs with any CJK text: 32/58.
 
 | run_id | prompt | cjk_at_start | start_text |
 |---|---|---|---|
@@ -60,9 +60,18 @@ Runs that spoke before the user said anything: 38/54. Of those in Chinese: 32/38
 
 ## English reference voice rerun
 
-Runs: 0. Spoke before the user: n/a. Of those in Chinese: n/a. Any CJK: n/a. Turns correct: n/a.
+Runs: 8. Spoke before the user: 3/8. Of those in Chinese: 0/3. Any CJK: 0/8. Turns correct: 8/8.
 
-_no data_
+| run_id | prompt | spoke_at_start | cjk_at_start | start_text |
+|---|---|---|---|---|
+| p_silent_person__default__off__s0 | default | False | False |  |
+| p_silent_person__default__off__s1 | default | False | False |  |
+| p_silent_person__kiosk__off__s0 | kiosk | False | False |  |
+| p_silent_person__kiosk__off__s1 | kiosk | False | False |  |
+| q2_turns_1__default__off__s0 | default | True | False | Hey, what's up man? |
+| q2_turns_1__default__off__s1 | default | False | False |  |
+| q2_turns_1__kiosk__off__s0 | kiosk | True | False | Hi there! Need some help today? |
+| q2_turns_1__kiosk__off__s1 | kiosk | True | False | Hello, how can I help you today? |
 
 ## Barge-in
 
@@ -124,8 +133,8 @@ _no data_
 | snr_db | turns | rl_replay_p50 | missed_or_late_3s | correct |
 |---|---|---|---|---|
 | clean | 32 | 0.662 | 0/32 | 13/14 |
-| 0 | 16 | 0.85 | 8/16 | 5/8 |
-| 10 | 16 | 0.85 | 0/16 | 6/8 |
+| 0 | 24 | 0.625 | 11/24 | 7/12 |
+| 10 | 24 | 0.65 | 2/24 | 10/12 |
 
 ## Long session, per minute
 
@@ -148,6 +157,15 @@ _no data_
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | smoke_official1 | NVIDIA L40S | False | 20 | 0.443 | 0.378 | 1.396 | 1.526 | 31.6 | 0.336 | 1.222 | 23.24 |
 | smoke_v_text | NVIDIA L40S | False | 15 | 0.95 | 0.356 | 1.352 | 1.354 | 35.7 | 0.341 | 1.269 | 23.2 |
+| speed_official1 | NVIDIA H100 80GB HBM3 | False | 36 | 0.408 | 0.218 | 0.857 | 0.912 | 0.0 | 0.215 | 0.753 | 23.4 |
+| p_silent_person__default__off__s0 | NVIDIA L40S | False | 60 | 0.462 | 0.328 | 0.351 | 0.368 | 0.0 | 0.328 |  | 23.39 |
+| p_silent_person__default__off__s1 | NVIDIA L40S | False | 60 | 0.327 | 0.329 | 0.344 | 0.39 | 0.0 | 0.329 |  | 23.36 |
+| p_silent_person__kiosk__off__s0 | NVIDIA L40S | False | 60 | 0.332 | 0.339 | 0.564 | 0.656 | 0.0 | 0.339 |  | 23.35 |
+| p_silent_person__kiosk__off__s1 | NVIDIA L40S | False | 60 | 0.38 | 0.327 | 0.348 | 0.377 | 0.0 | 0.327 |  | 23.33 |
+| q2_turns_1__default__off__s0 | NVIDIA L40S | False | 45 | 1.192 | 1.109 | 1.255 | 1.267 | 59.1 | 0.331 | 1.155 | 23.97 |
+| q2_turns_1__default__off__s1 | NVIDIA L40S | False | 45 | 0.321 | 0.33 | 1.166 | 1.256 | 36.4 | 0.326 | 1.12 | 23.86 |
+| q2_turns_1__kiosk__off__s0 | NVIDIA L40S | False | 45 | 1.148 | 0.623 | 1.189 | 1.239 | 40.9 | 0.329 | 1.096 | 23.98 |
+| q2_turns_1__kiosk__off__s1 | NVIDIA L40S | False | 45 | 0.91 | 0.9 | 1.345 | 1.401 | 45.5 | 0.332 | 1.182 | 23.91 |
 | barge_1__default__off__s0 | NVIDIA L40S | False | 23 | 0.967 | 1.169 | 1.241 | 1.319 | 81.8 | 0.331 | 1.173 | 23.09 |
 | barge_1__default__off__s1 | NVIDIA L40S | False | 23 | 1.001 | 1.126 | 1.216 | 1.251 | 81.8 | 0.333 | 1.144 | 23.04 |
 | barge_2__default__off__s0 | NVIDIA L40S | False | 24 | 0.998 | 1.17 | 1.313 | 1.339 | 87.0 | 0.395 | 1.173 | 23.02 |
@@ -186,6 +204,10 @@ _no data_
 | q2_turns_3__kiosk__off__s1 | NVIDIA L40S | False | 48 | 1.042 | 1.138 | 1.29 | 1.411 | 70.2 | 0.328 | 1.15 | 23.51 |
 | q2_turns_4__default__off__s0 | NVIDIA L40S | False | 44 | 0.967 | 0.338 | 1.284 | 1.343 | 34.9 | 0.333 | 1.179 | 23.39 |
 | q2_turns_4__default__off__s1 | NVIDIA L40S | False | 44 | 1.027 | 0.334 | 1.255 | 1.341 | 30.2 | 0.325 | 1.132 | 23.34 |
+| q2_turns_4_snr0__default__off__s0 | NVIDIA L40S | False | 44 | 0.233 | 0.524 | 0.841 | 0.876 | 0.0 | 0.245 | 0.79 | 23.1 |
+| q2_turns_4_snr0__default__off__s1 | NVIDIA L40S | False | 44 | 0.233 | 0.263 | 0.835 | 0.881 | 0.0 | 0.246 | 0.788 | 23.49 |
+| q2_turns_4_snr10__default__off__s0 | NVIDIA L40S | False | 44 | 0.353 | 0.73 | 0.869 | 0.89 | 0.0 | 0.244 | 0.831 | 23.42 |
+| q2_turns_4_snr10__default__off__s1 | NVIDIA L40S | False | 44 | 0.233 | 0.718 | 0.89 | 1.001 | 2.3 | 0.243 | 0.768 | 23.51 |
 | v_cats__default__off__s0 | NVIDIA L40S | False | 17 | 0.541 | 1.168 | 1.284 | 1.315 | 81.2 | 0.325 | 1.175 | 23.17 |
 | v_cats__default__off__s1 | NVIDIA L40S | False | 17 | 1.068 | 1.182 | 1.516 | 1.561 | 87.5 | 0.334 | 1.187 | 23.05 |
 | v_color__default__off__s0 | NVIDIA L40S | False | 15 | 1.053 | 0.354 | 1.292 | 1.32 | 28.6 | 0.347 | 1.236 | 23.18 |
@@ -205,4 +227,8 @@ _no data_
 
 ## Speech (Whisper vs the model's own text)
 
-Turns transcribed: 0. Median WER: None. Mean WER: None. Turns with CJK in text: 0; in audio transcript: 0.
+Turns transcribed: 172. Median WER: 0.062. Mean WER: 0.26. Turns with CJK in text: 33; in audio transcript: 51.
+
+## Crashed runs
+
+- runs/speed-H100/speed_official2/error.txt
