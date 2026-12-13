@@ -51,7 +51,7 @@ SPEC_PATH_LOCAL = os.path.join(os.path.dirname(__file__), "..", "data", "2026-12
 
 # ---------------------------------------------------------------- images
 gpu_image = (
-    modal.Image.debian_slim(python_version="3.10")
+    modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg", "libsndfile1", "git")
     .pip_install("setuptools<81", "wheel")
     .pip_install(
