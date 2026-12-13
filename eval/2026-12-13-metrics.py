@@ -275,7 +275,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     clips, runs, errors = load(a.root)
 
-    behaviour = [r for r in runs if r["summary"]["batch"].startswith("suite")]
+    behaviour = [r for r in runs if r["summary"]["batch"] == "suite-L40S"]
+    enref = [r for r in runs if r["summary"]["batch"] == "suite-L40S-enref"]
+    enref_flags = [run_rows(r) for r in enref]
+    enref_turns = [t for r in enref for t in analyse_turns(r)]
     turns = [t for r in behaviour for t in analyse_turns(r)]
     windows = [w for r in behaviour for w in analyse_windows(r)]
     speed = [speed_rows(r) for r in runs if r["rows"]]
@@ -288,7 +291,7 @@ def main():
     write_csv(os.path.join(out, "speed.csv"), speed)
     write_csv(os.path.join(out, "long_session.csv"), longs)
     write_csv(os.path.join(out, "speech.csv"), speech)
-    write_csv(os.path.join(out, "runs.csv"), runflags)
+    write_csv(os.path.join(out, "runs.csv"), runflags + enref_flags)
 
     # ---- headline numbers per group
     by_group = defaultdict(list)
@@ -328,6 +331,12 @@ def main():
           f"Of those in Chinese: {rate([r['cjk_at_start'] for r in runflags if r['spoke_at_start']])}. "
           f"Runs with any CJK text: {rate([r['cjk_anywhere'] for r in runflags])}.", "",
           md_table([r for r in runflags if r["spoke_at_start"]], ["run_id", "prompt", "cjk_at_start", "start_text"]),
+          "## English reference voice rerun", "",
+          f"Runs: {len(enref)}. Spoke before the user: {rate([r['spoke_at_start'] for r in enref_flags])}. "
+          f"Of those in Chinese: {rate([r['cjk_at_start'] for r in enref_flags if r['spoke_at_start']])}. "
+          f"Any CJK: {rate([r['cjk_anywhere'] for r in enref_flags])}. "
+          f"Turns correct: {rate([t['correct'] for t in enref_turns if 'correct' in t])}.", "",
+          md_table(enref_flags, ["run_id", "prompt", "spoke_at_start", "cjk_at_start", "start_text"]),
           "## Barge-in", "",
           md_table(barge, ["run_id", "model_talking_at_barge", "yielded", "barge_decision_s", "barge_audio_tail_s", "correct", "answer"]),
           "## Vision probes", "",

@@ -58,6 +58,12 @@ Runs that spoke before the user said anything: 38/54. Of those in Chinese: 32/38
 | v_text__default__off__s0 | default | True | 你好呀，想去哪里玩呢？ |
 | v_text__default__off__s1 | default | False | What's the matter? |
 
+## English reference voice rerun
+
+Runs: 0. Spoke before the user: n/a. Of those in Chinese: n/a. Any CJK: n/a. Turns correct: n/a.
+
+_no data_
+
 ## Barge-in
 
 | run_id | model_talking_at_barge | yielded | barge_decision_s | barge_audio_tail_s | correct | answer |

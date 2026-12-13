@@ -30,7 +30,7 @@ The official API takes one 1 second chunk at a time and reports what the model d
 
 The clips are synthetic. I didn't record webcam footage, so each clip is a rendered still of a person, a card with text, or a shape, with a synthetic English voice asking the questions. That's weaker than a real face and a real room, and I'd expect real webcam video to be harder for the vision tests. The upside is that I know exactly when each question ends, so reply latency is measured from the true end of speech, with no detector in between. All the clips and their expected answers are in `data/2026-12-13-clip-specs.json`.
 
-There are 21 clips. Four ask everyday questions with pauses for the answers. Three ask for a long answer and then interrupt it. Eight are vision questions, including a card that gets swapped mid-clip and an empty hand to check for made-up objects. Three test speaking first, with someone sitting silently, background chatter in an empty room, and a person holding up a sign that says HELP. One gives the model facts in its system prompt and then asks about them. One runs a six-minute session that starts with a name and a flight number and asks for them back at the end. Three of the question clips also get crowd noise mixed in at 10 dB and 0 dB.
+There are 20 clips. Four ask everyday questions with pauses for the answers. Three ask for a long answer and then interrupt it. Eight are vision questions, including a card that gets swapped mid-clip and an empty hand to check for made-up objects. Three test speaking first, with someone sitting silently, background chatter in an empty room, and a person holding up a sign that says HELP. One gives the model facts in its system prompt and then asks about them. One runs a six-minute session that starts with a name and a flight number and asks for them back at the end. Three of the question clips also get a copy with crowd noise mixed in at 10 dB and another at 0 dB.
 
 The model samples its output, so every behaviour clip runs twice with different seeds. The proactive clips run with two system prompts, the default one and a kiosk greeter prompt. The long session runs with the sliding window off and in its context mode.
 
@@ -40,45 +40,68 @@ Hardware was Modal. Behaviour tests ran on an L40S. Speed was measured on an L40
 
 ## Results
 
+These numbers come from 54 behaviour runs on an L40S. Each clip ran twice with different seeds, except the long session, which ran once per window mode. Full tables are in `results/tables/`.
+
 ### Does it keep up in real time?
 
-`[RESULT]` Table from the speed section. Compute per 1 second chunk at p50, p95 and max, the share of chunks over 1 second, listening versus speaking chunks, and peak memory, for each GPU. Say which GPU keeps real time with margin.
+`[RESULT]` Waiting on the H100 and A100 runs. The L40S already shows the shape of the problem. When the model is listening, a 1 second chunk takes about 0.33 seconds. When it's speaking, the same chunk takes about 1.15 seconds, because it also has to generate speech tokens and turn them into audio. So on an L40S the model falls behind every second it talks, and audio would arrive later and later through a long answer. Peak GPU memory was about 23 GB in every short run and 26 GB at the end of the long one, so one conversation fits easily on a 48 GB card.
 
 ### How long does the user wait?
 
-`[RESULT]` Replay and wall-clock latency at p50 and p90, missed turns, late turns over 3 seconds, and talk-over, by clip group.
+On clean audio the model never missed a question. Across 32 turns in the everyday question clips, it started speaking a median of 0.66 seconds after the user stopped, and 90 percent of replies started within 1 second. That's measured in replay time, which leaves out compute. On the L40S, adding the measured compute for that chunk and a 0.2 second playback buffer gives a median wait of 1.9 seconds. `[RESULT]` H100 wall-clock number.
+
+The model also talked over the user in 16 of those 32 turns. Seven of them were the first question in a clip, when the model was still in the middle of a greeting it started before anyone spoke, which I come back to below. The other nine were long answers still playing when the next question came, 8 to 10 seconds later.
 
 ### Does it stop when interrupted?
 
-`[RESULT]` For each barge-in clip, whether the model was talking when the user cut in, how long until it went back to listening, how much queued audio would still play, and whether it answered the new question.
+Mostly not. In all six interruption runs the model was in the middle of a long answer when the user cut in with a new question. In five of the six it kept talking until the clip ended, 8 seconds later. Sometimes it heard the interruption and answered it inside the same stream. In one run it said "2 plus 2 equals 4" and then went straight back to the dragon story. In one run it did stop and go back to listening, about 6 seconds after the interruption started.
+
+The official demo handles this outside the model. It has a break signal the client sends when it hears the user, which stops generation and flushes the queued audio. So LiveX would need its own voice activity detection on the client to handle barge-in. The model won't do it by itself, at least with these settings.
 
 ### Does it see the user?
 
-`[RESULT]` Each vision question with the answer and whether it was right. The swapped card shows how fast the model notices a change. The empty hand shows whether it makes things up.
+This was its strongest area. It answered all 18 vision questions correctly. It read a number off a card, counted three circles, named a yellow triangle and a red wall, and described the cats photo down to the two remote controls. When the card changed from STOP to EXIT mid-clip, it read the new card correctly 0.8 seconds after the question ended, in both runs. When the person held up an empty hand, it said they weren't holding anything instead of making up an object.
+
+One caveat on reading text. It saw GATE 42 correctly, but its text stream spelled it "G ATE 4 2". The spoken audio is probably fine, and the Whisper check will confirm it. But anything LiveX does with the text, like captions or logging, would need cleanup.
+
+These are clean rendered images, much easier than a real webcam frame with glare, motion and a hand half covering the card. I'd treat 18 of 18 as a ceiling, not a forecast.
 
 ### Does it speak first at the right times?
 
-`[RESULT]` Times it started talking per minute when it should have stayed quiet, and whether it engaged when the HELP sign appeared, for both prompts.
+This is the worst result in the run. In 38 of 54 runs the model started talking in the first second, before the user said anything, and 32 of those openers were in Chinese, like 你好呀，想问一下你今天有什么计划吗, which asks what the user's plans are for today. It happened with the default system prompt and with the English kiosk and FAQ prompts too, though less often with the English ones. After the opener it switched to English as soon as the user spoke English, and I saw no Chinese in any reply to an English question.
+
+My guess is that the reference voice is the cause. Every session starts by feeding the model a short clip of the voice it should use, and I used the sample voice that ships with the model, which is probably a Chinese speaker. `[RESULT]` English reference voice rerun, if it ran.
+
+After the opener, the model was well behaved. With background chatter in an empty room it stayed quiet for the full minute in three of four runs. When a person sat silently in frame, it never spoke again after the opener. When a person appeared holding a HELP sign, it greeted them in one of four runs, so it didn't reliably react to the sign either.
 
 ### Is the English speech clean?
 
-`[RESULT]` Whisper transcript of the model's audio against its own text, as word error rate, and any turns with Chinese in the text or the audio.
+`[RESULT]` Whisper word error rate against the model's own text, and any Chinese in the audio.
 
 ### How long can a session last?
 
-`[RESULT]` Per-minute table for the six-minute session, with the window off and in context mode. Whether it still remembers the name and flight number at the end.
+This is where the sliding window decides everything. I ran the same five-minute session twice. It opens with "My name is Priya, and my flight number is U A four eight two", then asks a question every 30 seconds, shows a GATE 42 sign at minute 2.5, and asks for the name and flight number back at the end.
+
+With the window off, which is the default, the context grew by about 5,000 tokens a minute and reached 24,700 tokens by minute five. Compute grew with it, and by minute five the slowest 5 percent of chunks took 2.8 seconds each. The answers fell apart at about the same point. Up to minute two it answered every question well. At minute 2.5 it gave no answer to the sign question, then said "Your ears ear are popping" to the question about flying, nothing to the capital of Australia, "It's a The" when asked for a summary, and nothing when asked for the name and flight number.
+
+With the window in its context mode, the context stayed flat at about 2,400 tokens and compute stayed at its usual level. It answered eight of the nine questions, skipping only the coffee one, and it read the sign and answered the recall question with "Your name is Priya and your flight number is UAF 482." It added an F to the flight number, and it had made the same mistake when it first repeated it, so that's a hearing error, not forgetting.
+
+So the default setting fails a kiosk-length conversation, and context mode fixes it, at least for five minutes and one remembered fact.
 
 ### Can it hold business facts?
 
-`[RESULT]` Answers to the three questions about the system-prompt facts, one asked early and two asked after about a minute.
+Yes, when the facts are in the system prompt. Asked for the Wi-Fi password, the lounge and lost and found, it got five of six answers right, and the facts asked after a minute of unrelated questions were as accurate as the first one. The miss was the very first question in one run, which landed while the model was still giving its unprompted opener. In the other run it spelled the password "SKY2 026", the same token splitting as GATE 42.
 
 ### Noise
 
-`[RESULT]` Latency, late turns and accuracy at clean, 10 dB and 0 dB.
+At 10 dB of crowd noise, which is roughly a busy airport, the model still answered every question and got six of eight scored answers right, against 13 of 14 on clean audio. At 0 dB, where the crowd is as loud as the user, it missed half the questions completely.
 
 ## What goes wrong
 
-`[RESULT]` The three or four worst moments from the logs, each with the clip, what the user said, what the model did, and the time.
+- **It greets in Chinese.** In most sessions the first thing it says, before anyone has spoken, is a Chinese greeting. For a US kiosk that's a showstopper until it's fixed.
+- **It won't be interrupted.** In five of six runs it kept talking through an interruption. In one it answered the new question and went back to the story mid-sentence.
+- **It fades in long sessions with default settings.** By minute five with the window off it stopped answering, and each chunk took up to 2.8 seconds.
+- **It can't keep up on an L40S while speaking.** About 1.15 seconds of compute for every 1 second of speech.
 
 ## Cost
 
