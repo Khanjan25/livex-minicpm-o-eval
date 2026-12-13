@@ -384,6 +384,12 @@ def make_noise_variant(src: dict, snr_db: float, voice: "Voice", out_dir: str) -
 @app.function(image=tts_image, volumes={RESULTS_DIR: results_volume}, cpu=4, memory=8 * 1024, timeout=40 * 60)
 def build_clips(spec: dict) -> dict:
     os.makedirs(CLIPS_DIR, exist_ok=True)
+    mpath = os.path.join(CLIPS_DIR, "manifest.json")
+    if os.path.exists(mpath):
+        old = json.load(open(mpath))
+        if old.get("spec_version") == spec["version"]:
+            print("clips already built for this spec version, reusing")
+            return {"clips": len(old["clips"]), "total_seconds": sum(c["duration_s"] for c in old["clips"]), "tts_engine": old["tts_engine"], "reused": True}
     voice = Voice()
     cache: dict = {}
     manifest = {"built_utc": _now(), "spec_version": spec["version"], "tts_engine": voice.engine, "clips": []}
@@ -482,8 +488,8 @@ def replay(jobs: list, batch_name: str, asr: bool = False, compile_model: bool =
     os.makedirs(batch_dir, exist_ok=True)
     env = {
         "python": platform.python_version(),
-        "torch": torch.__version__,
-        "transformers": transformers.__version__,
+        "torch": str(torch.__version__),
+        "transformers": str(transformers.__version__),
         "gpu": torch.cuda.get_device_name(0),
         "model_revision": MODEL_REVISION,
         "compile": compile_model,
@@ -524,6 +530,7 @@ def replay(jobs: list, batch_name: str, asr: bool = False, compile_model: bool =
         run_dir = os.path.join(batch_dir, run_id)
         if os.path.exists(os.path.join(run_dir, "summary.json")):
             print(f"{run_id}: already done, skipping")
+            done.append(run_id)
             continue
         os.makedirs(run_dir, exist_ok=True)
         try:
@@ -622,7 +629,8 @@ def replay(jobs: list, batch_name: str, asr: bool = False, compile_model: bool =
     with open(os.path.join(batch_dir, f"batch-{int(time.time())}.json"), "w") as f:
         json.dump(out, f, indent=2)
     results_volume.commit()
-    return out
+    # plain JSON types only: the orchestrator image has no torch to unpickle with
+    return json.loads(json.dumps(out, default=str))
 
 
 def _transcribe_runs(batch_dir: str, run_ids: list, model) -> dict:
