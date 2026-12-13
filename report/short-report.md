@@ -1,0 +1,64 @@
+# Should LiveX build its avatars on MiniCPM-o 4.5?
+
+DRAFT for Khanjan to edit. This is the short version. The full report with every result is [report.md](report.md), and the code, raw logs and tables are in this repo.
+
+## Verdict
+
+Not as the core of the avatar today. I'd build on a cascade and keep MiniCPM-o on watch.
+
+I ran MiniCPM-o 4.5 and a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro on the same A100 and the same clips. Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation.
+
+MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cascade never answered, even with noise suppression, while MiniCPM-o answered 22 of 24 questions at moderate noise. It can also speak first when it sees someone. If it got twice as fast, I'd test it again for kiosks in noisy places.
+
+| What I measured | MiniCPM-o 4.5 | Cascade |
+|---|---|---|
+| Median wait for a reply, A100, timed end to end | 2.14 s | 1.15 s |
+| Scored answers right, clean audio | 36 of 38 | 19 of 19 |
+| Vision answers right | 18 of 18 | 9 of 9 |
+| Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, and 0 of 24 with noise suppression |
+| Stops talking when interrupted, no client help | 1 of 6 runs, 6 s late | not tested |
+| Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 30 with an English voice | can't speak first |
+| Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
+| Conversations per GPU in real time | at most 1 | not tested |
+
+![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
+
+## What I tested
+
+A LiveX avatar stands in for a person at a help desk. You expect that person to answer in about a second, stop when you interrupt, notice what you hold up, and stay quiet while you're on the phone. So I measured those things.
+
+MiniCPM-o takes a conversation in 1 second chunks. Each second it gets one video frame and one second of audio, decides whether to listen or speak, and writes that second's text and speech. Its official API works one chunk at a time, so I replayed clips through it chunk by chunk on Modal GPUs and logged every decision, word and piece of audio.
+
+The clips are synthetic. Each is a rendered still, like a person or a card with text, with a synthetic English voice asking questions. There are 26 of them, covering everyday questions, interruptions, vision, speaking first, facts in the prompt, crowd noise at two levels and a five-minute session. Reply time runs from when the voice actually stops in the waveform to when reply audio starts playing, with a 0.2 second playback buffer. The full scorecard against my test plan's pass marks is in the [full report](report.md#scorecard).
+
+## What decided it
+
+**Reply time.** The cascade's 1.15 seconds is half the voice detector waiting for half a second of silence, and a better end-of-turn model can shrink that. MiniCPM-o's floor is in its design. It only decides at the end of each second, so a question that ends early in a chunk waits out the rest of that second before compute starts. A face model and the network add a few hundred milliseconds to either system. Stivers and colleagues found in 2009 that people in conversation usually answer within a few hundred milliseconds, so two and a half seconds will feel slow. [More on reply time](report.md#how-long-does-the-user-wait).
+
+**Why a faster GPU doesn't help.** The H100 was no faster than the A100, so I profiled it. A speaking chunk took 0.65 seconds on an H100 and launched about 68,000 GPU kernels, but the GPU was busy for only 0.29 seconds of that. The rest is Python deciding what to launch next. That's also why the same GPU ran 30 percent faster or 2.5 times slower on different machines. I tried torch.compile with CUDA graphs on the language model, the standard fix for launch overhead, and it made chunks slower, 0.73 seconds. A real fix means static caches and graphs around the speech decoder's loops too, which is days of work. The L40S can't keep up at all. [GPU and profile details](report.md#which-gpu-keeps-up).
+
+**Interruptions.** In five of six interruption runs MiniCPM-o kept going, and its queued audio would have played for another 11 to 13 seconds. The official demo handles this with a voice detector in the client that cuts generation, which is the same part a cascade already has. So it isn't a reason to choose MiniCPM-o. [Interruption details](report.md#does-it-stop-when-interrupted).
+
+**Noise.** The crowd in my noisy clips is other people talking. The cascade's voice detector heard that as the user still speaking and never ended a turn, at either threshold I tried. A noise suppression model trained on cafe and bar noise didn't help, because babble is speech. A cascade in a crowd would need a model that follows one speaker, or a close mic. MiniCPM-o needed neither at 10 dB, though it lost about half its answers at 0 dB, where the crowd is as loud as the user. [The cascade comparison in full](report.md#compared-with-a-cascade).
+
+**Vision.** It read cards and signs, counted shapes and described a photo, 18 of 18 across two runs. When the card changed mid-clip it read the new one. These were clean renders, so that's a ceiling. Once, with a different prompt, it saw a pebble in an empty hand.
+
+**Problems with fixes.** With the reference voice that ships with the model, 32 of 58 runs opened in Chinese before anyone spoke. With an English reference voice and a plain English prompt, none of 30 runs had any Chinese, and with the English prompt it didn't open unprompted on any of 22 clips. I didn't run that prompt on the empty-room clips, so whether it still greets an empty room is open. With the default settings its context grew without limit and answers fell apart from minute 2.5 of a five-minute session. Context mode held the context near 2,500 tokens and it answered 8 of 9 questions, including recalling the user's name and flight number at the end. That was one run. [Session length](report.md#how-long-can-a-session-last) and [speaking first](report.md#does-it-speak-first-at-the-right-times) are covered in full.
+
+## Fit and cost
+
+MiniCPM-o outputs text and 24 kHz audio. LiveX's face model would animate lips from the audio, the same as with a cascade, so the language model can be swapped later without retraining the face. Each avatar can get its own voice from a short reference clip. The face must stop with the audio on an interruption, and a kiosk needs echo cancellation in front of the mic for either design.
+
+On Modal an A100 costs about $3 an hour with CPU and memory. At one conversation per GPU that's 25 cents for a five-minute conversation if the GPU is never idle. I didn't measure how many conversations the cascade serves per GPU. Its parts are ordinary models that serving engines batch across users, so I'd expect more than one, but until that's measured cost doesn't decide it. The weights of MiniCPM-o and every cascade part are Apache-2.0 or MIT. All the runs here cost about $11. [Concurrency runs](report.md#several-conversations-on-one-gpu).
+
+## Limits
+
+Every input is synthetic, a TTS voice over a still image, which is the easiest input either system will see. Most behaviour clips ran twice and the cascade ran once, so the rates are rough. I didn't test gestures, expressions, a second person walking in, real webcam footage, or the int4 llama.cpp build.
+
+## Live check with a webcam
+
+[Khanjan to fill in after recording. Ten minutes on OpenBMB's hosted demo with a real webcam. Interrupt it mid-answer, hold up a boarding pass and a phone, wave, and step out of frame. Say that it ran on OpenBMB's servers, not ours, so the latency isn't comparable. Link the screen recording.]
+
+## What would change my mind
+
+Speaking chunks near 0.3 seconds, close to the 0.29 seconds of real GPU work, would put MiniCPM-o's wait near the cascade's. Real kiosk recordings where the cascade's turn detection keeps failing in crowds would make MiniCPM-o's noise handling worth its cost. The harness in this repo reruns both systems on new clips, so either test is a day's work.

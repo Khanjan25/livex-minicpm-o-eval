@@ -4,7 +4,7 @@ LiveX wants avatars that see the person they're talking to. MiniCPM-o 4.5 is an 
 
 **Verdict.** Not as the core of the avatar today. MiniCPM-o saw well, getting all 18 vision answers right, but on an A100 a user waits a median 2.14 seconds from the end of their question to the start of its reply, timed end to end. A plain cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro, run on the same A100 and the same clips, replied in 1.15 seconds with every scored answer right, though it refused 3 of 36 fair requests. Out of the box MiniCPM-o also greets most users in Chinese until it's given an English reference voice, keeps talking through interruptions, and breaks down from minute 2.5 with default settings. Its real advantages are crowd noise, where the cascade never answered, and speaking first. So build on a cascade and keep MiniCPM-o on watch. The clips are synthetic voices over still images and each ran once or twice, so treat this as a first pass.
 
-The full report is [report/report.md](report/report.md).
+Start with the short report, [report/short-report.md](report/short-report.md), about a 6 minute read. The full report with every result is [report/report.md](report/report.md).
 
 ## Headline results
 
@@ -30,7 +30,7 @@ MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s o
 
 | Path | What |
 |---|---|
-| `report/` | The report and its three charts |
+| `report/` | The short report to read first, the full report, and three charts |
 | `modal/lean-run.py` | Builds the clips and replays them through the model chunk by chunk on Modal, with a budget guard |
 | `modal/cascade-baseline.py` | The comparison: voice detection, Whisper, Qwen3-VL-8B and Kokoro TTS on the same clips |
 | `modal/concurrency.py` | One, two and three conversations on one GPU |
