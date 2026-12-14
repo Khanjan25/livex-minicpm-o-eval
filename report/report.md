@@ -4,7 +4,7 @@ Numbers come from `results/tables/summary.md` and `results/tables/compare.md`. T
 
 ## Recommendation
 
-Not as the core of the avatar today. I'd build on a cascade and keep MiniCPM-o on watch.
+I would not use it as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
 
 MiniCPM-o 4.5 sees well. It answered all nine vision questions right in both runs, and it kept answering in moderate crowd noise. But on an A100 a user waits a median of 2.14 seconds from the end of their question to the start of its reply, timed end to end in real time. I ran the obvious alternative on the same A100 and the same clips, a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro text-to-speech. It replied in a median 1.15 seconds and got every scored answer right, though its prompt made it refuse 3 of 36 fair requests.
 
@@ -18,7 +18,7 @@ This is a first pass. The clips are synthetic voices over still images, and each
 
 The pass marks are the ones in my test plan, `docs/test-plan.md`, written before any run. Rows without a number mark pass if the model did the job.
 
-| Requirement | Pass mark | MiniCPM-o 4.5 | Verdict |
+| Requirement | Pass mark | MiniCPM-o 4.5 | Result |
 |---|---|---|---|
 | Median wait for a reply, A100, timed end to end | 1.5 s or less | 2.14 s | Fail |
 | Median wait for a reply, L40S | 1.5 s or less | 2.39 s | Fail |

@@ -2,9 +2,9 @@
 
 This is the short version. The full report with every result is [report.md](report.md), and the code, raw logs and tables are in this repo.
 
-## Verdict
+## Recommendation
 
-Not as the core of the avatar today. I'd build on a cascade and keep MiniCPM-o on watch.
+I would not use it as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
 
 I ran MiniCPM-o 4.5 and a cascade of a voice detector, Whisper, Qwen3-VL-8B and Kokoro on the same A100 and the same clips. Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. Both replies open with a little silence, and timed to audible speech the numbers are about 2.7 and 1.5 seconds, so the gap holds. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation, where one A100 served eight cascade conversations with no slowdown.
 
