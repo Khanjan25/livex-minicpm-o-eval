@@ -8,7 +8,7 @@ Every clip both systems were evaluated on is in this repo, so you can watch and 
 | `clip-specs.json` | The scripts the clips were built from |
 | `ref_en_dlc_1.wav` | The English reference voice from the official demo, used for the English-voice runs |
 | `../results/raw/runs/*/*/model_audio.wav` | MiniCPM-o's spoken replies for every main run, placed on the clip's timeline |
-| `../results/demos/` | Six videos with the user and the model on one timeline, left and right channels |
+| `../results/demos/` | Six clips answered by both systems, the user and the reply on one timeline, left and right channels |
 | `../results/raw/matched/*/model_audio.wav` | MiniCPM-o's replies in the run on the cascade's terms, on the real clock |
 
 ## How the clips were made

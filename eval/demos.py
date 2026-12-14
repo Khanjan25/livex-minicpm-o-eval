@@ -1,5 +1,5 @@
-"""Build listenable demos: the clip's video, the user on the left channel and the model's
-reply on the right, on one timeline, so overlap and interruptions can be heard.
+"""Build listenable demos: the clip's video, the user on the left channel and the reply on
+the right, one video for MiniCPM-o and one for the cascade per clip, on one timeline, so overlap and interruptions can be heard.
 
     python eval/demos.py results/raw results/demos
 
@@ -59,6 +59,52 @@ def model_track(run_dir, summary):
     return out
 
 
+def cascade_track(raw, cid, n):
+    """The cascade's replies on the same timeline. Each answer starts when the cascade's
+    first audio was ready in the timed A100 run, and stops when its voice detector hears
+    the user start the next turn, as a cascade cuts playback on barge-in."""
+    d = json.load(open(os.path.join(raw, "runs", "cascade-A100", "all.json")))["clips"][cid]["turns"]
+    out = np.zeros(n + SR * 20, np.float32)
+    for i, t in enumerate(d):
+        f = os.path.join(raw, "runs", "cascade-A100", "voiced", f"{cid}__{i}.wav")
+        if t.get("missed") or not os.path.exists(f):
+            continue
+        x, sr = read_wav(f)
+        x = resample(x, sr)
+        start = t["end"] + t["wall_s"]
+        stop = None
+        for nt in d[i + 1:]:
+            if nt.get("vad_start_delay_s") is not None and nt["start"] + nt["vad_start_delay_s"] > start:
+                stop = nt["start"] + nt["vad_start_delay_s"]
+                break
+        if stop is not None:
+            x = x[:max(0, int((stop - start) * SR))]
+        k = int(start * SR)
+        out[k:k + len(x)] = x[:len(out) - k]
+    return out
+
+
+def write_demo(out_dir, name, mp4_in, user, model):
+    n = max(len(user), len(np.trim_zeros(model, "b")))
+    st = np.zeros((n, 2), np.float32)
+    st[:len(user), 0] = user[:n]
+    m = model[:n]
+    st[:len(m), 1] = m
+    st /= max(1e-6, np.abs(st).max()) / 0.9
+    tmp = os.path.join(out_dir, name + ".wav")
+    with wave.open(tmp, "w") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((st * 32767).astype(np.int16).tobytes())
+    mp4 = os.path.join(out_dir, name + ".mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4_in, "-i", tmp,
+                    "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-tune", "stillimage",
+                    "-c:a", "aac", "-b:a", "96k", mp4], check=True)
+    os.remove(tmp)
+    print(name, round(n / SR, 1), "s", os.path.getsize(mp4) // 1024, "KB")
+
+
 def main():
     raw, out_dir = sys.argv[1:3]
     os.makedirs(out_dir, exist_ok=True)
@@ -70,24 +116,9 @@ def main():
         user, usr = read_wav(os.path.join(raw, "clips", clip["wav"]))
         user = resample(user, usr)
         model = model_track(d, s)
-        n = max(len(user), len(np.trim_zeros(model, "b")))
-        st = np.zeros((n, 2), np.float32)
-        st[:len(user), 0] = user[:n]
-        m = model[:n]
-        st[:len(m), 1] = m
-        st /= max(1e-6, np.abs(st).max()) / 0.9
-        tmp = os.path.join(out_dir, name + ".wav")
-        with wave.open(tmp, "w") as w:
-            w.setnchannels(2)
-            w.setsampwidth(2)
-            w.setframerate(SR)
-            w.writeframes((st * 32767).astype(np.int16).tobytes())
-        mp4 = os.path.join(out_dir, name + ".mp4")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(raw, "clips", clip["mp4"]), "-i", tmp,
-                        "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-tune", "stillimage",
-                        "-c:a", "aac", "-b:a", "96k", mp4], check=True)
-        os.remove(tmp)
-        print(name, round(n / SR, 1), "s", os.path.getsize(mp4) // 1024, "KB")
+        mp4_in = os.path.join(raw, "clips", clip["mp4"])
+        write_demo(out_dir, name + "-minicpm", mp4_in, user, model)
+        write_demo(out_dir, name + "-cascade", mp4_in, user, cascade_track(raw, clip["id"], len(user)))
 
 
 if __name__ == "__main__":

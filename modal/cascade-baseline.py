@@ -320,6 +320,37 @@ def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, d
     return json.loads(json.dumps(out, default=str))
 
 
+tts_vol = modal.Volume.from_name("livex-cascade-tts", create_if_missing=True)
+
+
+@app.function(image=image, cpu=4, memory=8 * 1024, timeout=20 * 60, volumes={"/tts": tts_vol})
+def voice_answers(items: list) -> int:
+    """Speak the cascade's logged answers in full with the same Kokoro voice, for the demo
+    videos. The timed runs only synthesized each answer's first sentence."""
+    import numpy as np
+    import soundfile as sf
+    from kokoro import KPipeline
+
+    tts = KPipeline(lang_code="a", device="cpu")
+    for it in items:
+        parts = [a for _, _, a in tts(it["text"], voice="af_heart")]
+        audio = np.concatenate([np.asarray(p, dtype=np.float32) for p in parts]) if parts else np.zeros(0, np.float32)
+        sf.write(f"/tts/{it['key']}.wav", audio, 24000, subtype="PCM_16")
+    tts_vol.commit()
+    return len(items)
+
+
+@app.local_entrypoint()
+def voice(clips: str = "barge_1,q2_turns_2,q2_turns_1_snr0,v_swap,v_empty_hand,v_cats"):
+    d = json.load(open(os.path.join(OUT_LOCAL, "all.json")))
+    items = []
+    for cid in clips.split(","):
+        for i, t in enumerate(d["clips"][cid]["turns"]):
+            if not t.get("missed"):
+                items.append({"key": f"{cid}__{i}", "text": re.sub(r"[^\x00-\x7F]+", "", t["answer"]).strip() or "Okay."})
+    print("voiced", voice_answers.remote(items))
+
+
 @app.local_entrypoint()
 def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5, denoise: bool = False, conc: str = ""):
     if conc:
