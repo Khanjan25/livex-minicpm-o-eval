@@ -21,12 +21,11 @@ import metrics as M  # noqa: E402
 
 SR = 24000
 DEMOS = [
-    ("1-talk-over", "matched", "q2_turns_2", "Everyday questions on the cascade's prompt. The Everest answer is still playing when \"And which ocean is the largest?\" comes, so that question gets the rest of the old answer."),
-    ("2-crowd-noise-0db", "matched", "q2_turns_1_snr0", "Crowd as loud as the user. The model still answers most questions, where the cascade never ended a turn."),
-    ("3-card-swap", "matched", "v_swap", "The card changes from STOP to EXIT mid-clip and the model reads the new one after the follow-up question."),
-    ("4-empty-hand", "matched", "v_empty_hand", "With the cascade's prompt the model says the person holds a pebble. The hand is empty."),
-    ("5-real-interruption", "matched", "barge_2", "Both systems give a long answer and the user cuts in at 0:12. The cascade stops within half a second, MiniCPM-o after about 3.5 s."),
-    ("6-chinese-opener", "runs/suite-L40S", "v_cats__default__off__s0", "Default reference voice. The model starts talking in Chinese as the user starts asking, then answers the cats question in English."),
+    ("1-crowd-noise-0db", "matched", "q2_turns_1_snr0", "Crowd as loud as the user. The model still answers most questions, where the cascade never ended a turn."),
+    ("2-card-swap", "matched", "v_swap", "The card changes from STOP to EXIT mid-clip and the model reads the new one after the follow-up question."),
+    ("3-empty-hand", "matched", "v_empty_hand", "With the cascade's prompt the model says the person holds a pebble. The hand is empty."),
+    ("4-real-interruption", "matched", "barge_2", "Both systems give a long answer and the user cuts in at 0:12. The cascade stops within half a second, MiniCPM-o after about 3.5 s."),
+    ("5-chinese-opener", "runs/suite-L40S", "v_cats__default__off__s0", "Default reference voice. The model starts talking in Chinese as the user starts asking, then answers the cats question in English."),
 ]
 
 
