@@ -39,7 +39,7 @@ If MiniCPM-o's serving got much faster, I'd test it again for kiosks in noisy pl
 
 ## What I tested
 
-A LiveX avatar stands in for a person at a help desk. You expect that person to answer in about a second, stop when you interrupt, notice what you hold up, and stay quiet while you're on the phone. So I measured those things.
+A LiveX avatar stands in for a person at a help desk. You expect that person to answer in about a second, stop when you interrupt, notice what you hold up, and not interrupt while you're on the phone. So I measured those things.
 
 MiniCPM-o takes a conversation in 1 second chunks. Each second it gets one video frame and one second of audio, decides whether to listen or speak, and writes that second's text and speech. Its official API works one chunk at a time, so I replayed clips through it chunk by chunk on Modal GPUs and logged every decision, word and piece of audio.
 
