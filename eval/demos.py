@@ -24,7 +24,7 @@ DEMOS = [
     ("4-card-swap", "matched", "v_swap", "The card changes from STOP to EXIT mid-clip and the model reads the new one after the follow-up question."),
     ("5-empty-hand", "matched", "v_empty_hand", "With the cascade's prompt the model says the person holds a pebble. The hand is empty."),
     ("7-real-interruption", "matched", "barge_2", "Both systems give a long answer and the user cuts in at 0:12. The cascade stops within half a second, MiniCPM-o after about 3.5 s."),
-    ("6-chinese-opener", "runs/suite-L40S", "v_cats__default__off__s0", "Default reference voice. The model starts talking in Chinese before the user says anything, then answers the cats question in English."),
+    ("6-chinese-opener", "runs/suite-L40S", "v_cats__default__off__s0", "Default reference voice. The model starts talking in Chinese as the user starts asking, then answers the cats question in English."),
 ]
 
 
