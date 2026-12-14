@@ -39,7 +39,7 @@ def cascade_rows(raw, name="all.json"):
     if not os.path.exists(path):
         return None, []
     d = json.load(open(path))
-    clips = {c["id"]: c for c in json.load(open(os.path.join(raw, "clips", "manifest.json")))["clips"]}
+    clips = {c["id"]: c for c in json.load(open(os.path.join(M.clips_dir(raw), "manifest.json")))["clips"]}
     ends = M.speech_ends(raw, clips)
     rows = []
     for cid, c in d["clips"].items():
@@ -216,7 +216,7 @@ def main():
     cc = os.path.join(raw, "runs", "cascade-A100", "concurrency.json")
     if os.path.exists(cc):
         d = json.load(open(cc))
-        clips = {c["id"]: c for c in json.load(open(os.path.join(raw, "clips", "manifest.json")))["clips"]}
+        clips = {c["id"]: c for c in json.load(open(os.path.join(M.clips_dir(raw), "manifest.json")))["clips"]}
         ends = M.speech_ends(raw, clips)[d["env"]["clip"]]
         tab = []
         for n, rows in d["concurrency"].items():

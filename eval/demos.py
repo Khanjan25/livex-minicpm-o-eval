@@ -16,6 +16,9 @@ import wave
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import metrics as M  # noqa: E402
+
 SR = 24000
 DEMOS = [
     ("1-interruption", "matched", "barge_1", "The user cuts in at about 12 s with \"Sorry, stop. What's two plus two?\" and the model keeps telling the dragon story."),
@@ -109,15 +112,15 @@ def write_demo(out_dir, name, mp4_in, user, model):
 def main():
     raw, out_dir = sys.argv[1:3]
     os.makedirs(out_dir, exist_ok=True)
-    clips = {c["id"]: c for c in json.load(open(os.path.join(raw, "clips", "manifest.json")))["clips"]}
+    clips = {c["id"]: c for c in json.load(open(os.path.join(M.clips_dir(raw), "manifest.json")))["clips"]}
     for name, where, run, _ in DEMOS:
         d = os.path.join(raw, where, run)
         s = json.load(open(os.path.join(d, "summary.json")))
         clip = clips[s["job"]["clip"]]
-        user, usr = read_wav(os.path.join(raw, "clips", clip["wav"]))
+        user, usr = read_wav(os.path.join(M.clips_dir(raw), clip["wav"]))
         user = resample(user, usr)
         model = model_track(d, s)
-        mp4_in = os.path.join(raw, "clips", clip["mp4"])
+        mp4_in = os.path.join(M.clips_dir(raw), clip["mp4"])
         write_demo(out_dir, name + "-minicpm", mp4_in, user, model)
         write_demo(out_dir, name + "-cascade", mp4_in, user, cascade_track(raw, clip["id"], len(user)))
 

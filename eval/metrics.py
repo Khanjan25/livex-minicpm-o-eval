@@ -5,7 +5,7 @@ Usage:
     python eval/metrics.py results/raw --out results/tables
 
 Inputs (written by modal/lean-run.py):
-    clips/manifest.json                         utterance times, expected keywords, windows
+    ../../data/clips/manifest.json              utterance times, expected keywords, windows
     runs/<batch>/<run_id>/summary.json          job, env, playback timeline
     runs/<batch>/<run_id>/chunks.jsonl          one row per 1 s chunk
     runs/<batch>/<run_id>/asr.json (optional)   Whisper transcript of each model turn
@@ -31,6 +31,12 @@ import statistics as st
 import wave
 from collections import Counter, defaultdict
 
+def clips_dir(raw):
+    """Input clips live in data/clips. raw is results/raw, so look two levels up."""
+    d = os.path.join(raw, "clips")
+    return d if os.path.isdir(d) else os.path.normpath(os.path.join(raw, "..", "..", "data", "clips"))
+
+
 PLAYBACK_BUFFER_S = 0.2
 MISSED_TURN_S = 3.0
 CJK = re.compile(r"[぀-ヿ㐀-䶿一-鿿가-힯]")
@@ -48,7 +54,7 @@ def speech_ends(root, clips):
     for cid, c in clips.items():
         src = c.get("noise_of") or cid
         if src not in cache:
-            path = os.path.join(root, "clips", clips[src]["wav"])
+            path = os.path.join(clips_dir(root), clips[src]["wav"])
             if not os.path.exists(path):
                 continue
             w = wave.open(path)
@@ -68,7 +74,7 @@ def speech_ends(root, clips):
 
 # ---------------------------------------------------------------- loading
 def load(root):
-    manifest_path = os.path.join(root, "clips", "manifest.json")
+    manifest_path = os.path.join(clips_dir(root), "manifest.json")
     clips = {c["id"]: c for c in json.load(open(manifest_path))["clips"]} if os.path.exists(manifest_path) else {}
     runs = []
     for sp in sorted(glob.glob(os.path.join(root, "runs", "*", "*", "summary.json"))):

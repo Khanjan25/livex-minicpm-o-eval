@@ -26,7 +26,7 @@ MODEL_DIR = "/model"
 OUT = "/out"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLIPS_LOCAL = os.path.join(HERE, "..", "results", "raw", "clips")
+CLIPS_LOCAL = os.path.join(HERE, "..", "data", "clips")
 REF_LOCAL = os.path.join(HERE, "..", "data", "ref_en_dlc_1.wav")
 sys.path.insert(0, HERE)
 

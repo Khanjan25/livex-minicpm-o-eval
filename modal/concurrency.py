@@ -25,7 +25,7 @@ CLIP = "q2_turns_1"
 TIMEOUT_S = 35 * 60
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLIPS_LOCAL = os.path.join(HERE, "..", "results", "raw", "clips")
+CLIPS_LOCAL = os.path.join(HERE, "..", "data", "clips")
 REF_LOCAL = os.path.join(HERE, "..", "data", "ref_en_dlc_1.wav")
 OUT_LOCAL = os.path.join(HERE, "..", "results", "raw", "runs", "concurrency")
 

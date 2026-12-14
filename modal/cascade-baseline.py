@@ -40,7 +40,7 @@ VAD_SILENCE_MS = 500
 PLAYBACK_BUFFER_S = 0.2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLIPS_LOCAL = os.path.join(HERE, "..", "results", "raw", "clips")
+CLIPS_LOCAL = os.path.join(HERE, "..", "data", "clips")
 OUT_LOCAL = os.path.join(HERE, "..", "results", "raw", "runs", "cascade-A100")
 
 CLIPS = [

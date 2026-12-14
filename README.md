@@ -42,7 +42,7 @@ MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s o
 | `data/README.md` | The test data. All 26 clips and the model's spoken replies are in the repo, and this says where and what each set tests |
 | `data/clip-specs.json` | Every clip, its script and the answers I scored against |
 | `results/tables/` | Summary tables. The report quotes `summary.md` and `compare.md` |
-| `results/raw/` | Every clip, every per-chunk log, the model's audio and Whisper transcripts |
+| `results/raw/` | Every per-chunk log, the model's audio and Whisper transcripts |
 | `docs/` | Research notes and the test plan from before the run, plus metric definitions in `lean-run.md` |
 
 ## Reproduce

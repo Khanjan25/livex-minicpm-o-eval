@@ -4,7 +4,7 @@ Every clip both systems were evaluated on is in this repo, so you can watch and 
 
 | Path | What |
 |---|---|
-| `../results/raw/clips/` | All 26 clips as `.mp4` with audio, plus the 16 kHz `.wav` fed to the models, and `manifest.json` with every utterance's start and end time and the expected answers |
+| `clips/` | All 26 clips as `.mp4` with audio, plus the 16 kHz `.wav` fed to the models, and `manifest.json` with every utterance's start and end time and the expected answers |
 | `clip-specs.json` | The scripts the clips were built from |
 | `ref_en_dlc_1.wav` | The English reference voice from the official demo, used for the English-voice runs |
 | `../results/raw/runs/*/*/model_audio.wav` | MiniCPM-o's spoken replies for every main run, placed on the clip's timeline |
