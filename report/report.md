@@ -194,6 +194,8 @@ MiniCPM-o produces text and 24 kHz audio, one second at a time. It doesn't produ
 
 The timing is the hard part. A user's wait is the language model's reply time, plus the face model's first frame, plus the network to the kiosk, plus any echo cancellation in front of the mic. The face and the network might add a few hundred milliseconds between them, so MiniCPM-o lands near two and a half seconds and the cascade near one and a half. MiniCPM-o's floor is built into its design. It decides only at the end of each 1 second chunk, so a question that ends early in a chunk waits for the rest of that second before compute even starts. A cascade's floor is the voice detector's silence wait, which a better end-of-turn model can shrink.
 
+A kiosk will also need to look things up, like the nearest coffee shop or a flight's gate. I didn't test that. MiniCPM-o can't call tools in duplex mode, since its maintainers say duplex wasn't trained on text input or tool calls, which exist only in its turn-by-turn mode. So anything beyond the system prompt needs a workaround, while the cascade's Qwen3-VL supports tool calls between turns.
+
 A few smaller things follow from the design.
 - The face has to stop when the user interrupts, not only the audio. The client's voice detector should cut the audio queue and the animation together.
 - The camera gets one frame a second, so a wave shorter than a second can fall between frames. A held-up card is fine.
