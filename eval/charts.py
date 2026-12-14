@@ -108,18 +108,19 @@ def long_chart(raw, tables, out):
 
 
 def compare_chart(tables, out):
-    """Median reply time by clip group, MiniCPM-o vs the cascade, from compare.md's first table."""
+    """Median reply time by clip group, MiniCPM-o vs the cascade, from compare.md's measured
+    real-time A100 table (MiniCPM-o on the cascade's terms)."""
     lines = open(os.path.join(tables, "compare.md")).read().split("\n")
-    i = next(k for k, l in enumerate(lines) if l.startswith("| clips |"))
+    i = next(k for k, l in enumerate(lines) if l.startswith("| clips |") and "minicpm_e2e_p50_s" in l)
     hdr = [h.strip() for h in lines[i].strip("|").split("|")]
     rows = []
     for l in lines[i + 2:]:
         if not l.startswith("|"):
             break
         rows.append(dict(zip(hdr, [c.strip() for c in l.strip("|").split("|")])))
-    rows = [r for r in rows if r["cascade_wall_p50_s"]]
+    rows = [r for r in rows if r["cascade_wall_p50_s"] and r["minicpm_e2e_p50_s"] and "noise" not in r["clips"].lower()]
     names = [r["clips"] for r in rows]
-    mc = [float(r["minicpm_wall_p50_s"]) for r in rows]
+    mc = [float(r["minicpm_e2e_p50_s"]) for r in rows]
     cc = [float(r["cascade_wall_p50_s"]) for r in rows]
     fig, ax = plt.subplots(figsize=(7, 3.4), dpi=200)
     x = range(len(rows))
@@ -134,7 +135,7 @@ def compare_chart(tables, out):
     ax.set_ylim(0, 2.6)
     style(ax)
     ax.legend(frameon=False, fontsize=8, loc="upper right", ncol=2)
-    ax.set_title("Same A100, same clips. The cascade replies about 0.7 s sooner", loc="left", fontsize=10, color=INK)
+    ax.set_title("Same A100, same clips, timed in real time. The cascade replies about 1 s sooner", loc="left", fontsize=10, color=INK)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "cascade-vs-minicpm.png"))
     plt.close(fig)

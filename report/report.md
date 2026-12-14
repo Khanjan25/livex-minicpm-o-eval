@@ -1,6 +1,6 @@
 # Should LiveX build its avatars on MiniCPM-o 4.5?
 
-DRAFT for Khanjan to edit. Numbers come from `results/tables/summary.md` and `results/tables/compare.md`. The profile is in `results/tables/profile.md`. The stage timings, memory use and Modal spend come from the run logs in `results/raw/`.
+Numbers come from `results/tables/summary.md` and `results/tables/compare.md`. The profile is in `results/tables/profile.md`. The stage timings, memory use and Modal spend come from the run logs in `results/raw/`.
 
 ## Recommendation
 
@@ -46,7 +46,7 @@ Here's how it did against the cascade on the same A100 and the same clips.
 |---|---|---|
 | Median wait for a reply, everyday questions, A100 end to end | 2.24 s | 1.16 s |
 | Slowest 10 percent of those replies start after | 2.75 s | 1.23 s |
-| Scored answers right, clean audio, interruption clips left out | 36 of 38 | 19 of 19 |
+| Scored answers right, clean audio, interruption clips left out | 16 of 19 with the cascade's prompt, 36 of 38 with its own | 19 of 19 |
 | Refused a fair request | none found by the same check | 3 of 36 replies |
 | Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, also 0 with noise suppression |
 | Can speak first | yes | no |
@@ -132,7 +132,7 @@ Its text stream spelled the sign "G ATE 4 2", although the audio said it right, 
 
 This was the worst result, and part of it was my setup. In 38 of 58 runs the model started talking in the first five seconds, before the user said anything, and 32 of those openers were in Chinese, like 你好呀，想问一下你今天有什么计划吗, which asks about the user's plans for the day. Once the user spoke English it replied in English.
 
-I'd used the reference voice that ships with the model, the short clip that sets the voice it speaks in, and that's probably a Chinese speaker. So I reran two clips, eight runs, with an English reference voice from the official demo. None had any Chinese, but it still opened unprompted in three of the eight, now in English. Then I ran all 22 cascade clips, vision included, with the English voice and the cascade's plain English prompt. None had any Chinese and none had an opener. So the English voice fixes the language, and the English prompt looks like what stops the unprompted greetings. With that prompt it also stayed quiet for a full minute with a silent person in frame and with chatter in an empty room. It still didn't react to the HELP sign. It greeted the person once at the start and said nothing when the sign went up.
+I'd used the reference voice that ships with the model, the short clip that sets the voice it speaks in, and that's probably a Chinese speaker. So I reran two clips, eight runs, with an English reference voice from the official demo. None had any Chinese, but it still opened unprompted in three of the eight, now in English. Then I ran all 22 cascade clips, vision included, with the English voice and the cascade's plain English prompt. None had any Chinese and none had an opener. So the English voice fixes the language, and the English prompt looks like what stops the unprompted greetings. With that prompt it also stayed quiet for a full minute with a silent person in frame and with chatter in an empty room. It still didn't react to the HELP sign. It greeted the empty lobby once at the start and said nothing when a person held up the sign.
 
 After the opener it behaved well. With chatter in an empty room it stayed quiet for the full minute in three of four runs. With a silent person in frame it never spoke again. When a person held up a HELP sign it greeted them in one of four runs, so it didn't reliably react to the sign.
 
@@ -201,6 +201,10 @@ A few smaller things follow from the design.
 - The camera gets one frame a second, so a wave shorter than a second can fall between frames. A held-up card is fine.
 - Each avatar can have its own voice from a short reference clip, which matters for a brand. The clip also sets the opening language, so it has to be chosen with care.
 - A kiosk speaker feeds the avatar's own voice back into the mic, so either design needs echo cancellation in front of it.
+
+## Safety
+
+I didn't red-team it, so this rests on published work. [Omni-SafetyBench](https://arxiv.org/abs/2508.07173) tested the older MiniCPM-o 2.6, not 4.5. Harmful requests got through 18 percent of the time as plain text and 60 percent of the time when the same request was split across audio and video, against 37 percent for Gemini 2.5 Flash on the audio and video split. [Omni-UBench](https://arxiv.org/abs/2610.31713) used MiniCPM-o 4.5 as a filter that flags unsafe requests, and it wrongly flagged the fewest safe requests of any model there but caught fewer unsafe ones than most. For a kiosk in a public place the design matters more than either number. A cascade turns the user's words into text before the language model sees them, so a standard text moderation filter can sit in between, and MiniCPM-o's audio goes straight into the model with no such place to put one.
 
 ## Live check with a webcam
 

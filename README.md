@@ -11,11 +11,11 @@ Start with the short report, [report/short-report.md](report/short-report.md), a
 | What I tested | MiniCPM-o 4.5 | Cascade |
 |---|---|---|
 | Median wait for a reply, A100, all clean-audio turns | 2.14 s, timed end to end | 1.15 s |
-| Scored answers right, clean audio, interruption clips left out | 36 of 38 | 19 of 19 |
+| Scored answers right, clean audio, interruption clips left out | 16 of 19 with the cascade's prompt, 36 of 38 with its own | 19 of 19 |
 | Refused a fair request | none found | 3 of 36 replies |
 | Vision answers right, 9 questions | 18 of 18, run twice | 9 of 9 |
 | Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, and 0 with noise suppression |
-| Stops when interrupted, no client help | 1 of 6 runs, 6 s late | not tested |
+| Stops when interrupted, no client help | 1 of 6 runs, 6 s late. 2 of 3, 2 to 5 s late, with the cascade's prompt | cuts its audio when its voice detector hears the user, a median 0.37 s in |
 | Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 33 with an English reference voice | can't speak first |
 | Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
 | Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried, with turns spread evenly |
