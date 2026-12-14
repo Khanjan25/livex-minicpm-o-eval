@@ -75,7 +75,7 @@ Every input is synthetic, a TTS voice over a still image, which is the easiest i
 
 ## Live check with a webcam
 
-I tried OpenBMB's public demo with a real webcam from New York on December 13. It's served from mainland China, and each reply took 30 seconds or more, so a live check wasn't possible and its timing says nothing about the model next to the numbers above. Testing with real camera footage on our own GPU is the first next step.
+I tried OpenBMB's public demo with a real webcam from Florida on December 13. It's served from mainland China, and each reply took 30 seconds or more, so a live check wasn't possible and its timing says nothing about the model next to the numbers above. Testing with real camera footage on our own GPU is the first next step.
 
 ## What would change my mind
 
