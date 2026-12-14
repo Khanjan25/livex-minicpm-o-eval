@@ -26,6 +26,8 @@ MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s o
 
 ![Compute per chunk](report/figures/compute-per-chunk.png)
 
+*MiniCPM-o works through the conversation in 1-second slices. If a slice takes more than 1 second of GPU time, the model falls behind live speech.*
+
 ## What's in the repo
 
 | Path | What |

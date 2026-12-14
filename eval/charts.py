@@ -55,19 +55,19 @@ def speed_chart(raw, out):
     fig, ax = plt.subplots(figsize=(7, 3.6), dpi=200)
     x = range(len(batches))
     w = 0.36
-    b1 = ax.bar([i - w / 2 - 0.01 for i in x], listen, w, color=BLUE, label="listening chunk")
-    b2 = ax.bar([i + w / 2 + 0.01 for i in x], speak, w, color=ORANGE, label="speaking chunk")
+    b1 = ax.bar([i - w / 2 - 0.01 for i in x], listen, w, color=BLUE, label="while the user talks (model listening)")
+    b2 = ax.bar([i + w / 2 + 0.01 for i in x], speak, w, color=ORANGE, label="while the model talks (generating speech)")
     for bars in (b1, b2):
         for r in bars:
             ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.02, f"{r.get_height():.2f}", ha="center", va="bottom", fontsize=8, color=INK)
     ax.axhline(1.0, color=INK, linewidth=1, linestyle=(0, (4, 3)))
-    ax.text(-0.45, 1.02, "real time: 1 s of compute per 1 s of input", ha="left", va="bottom", fontsize=8, color=INK)
+    ax.text(-0.45, 1.02, "Above this line the model falls behind live speech", ha="left", va="bottom", fontsize=8, color=INK)
     ax.set_xticks(list(x), [n for _, n in batches])
-    ax.set_ylabel("median compute per 1 s chunk (s)", color=INK2, fontsize=9)
-    ax.set_ylim(0, 1.45)
+    ax.set_ylabel("seconds of GPU work per\n1 second of conversation (median)", color=INK2, fontsize=8)
+    ax.set_ylim(0, 1.6)
     style(ax)
-    ax.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
-    ax.set_title("Speaking is the bottleneck. A100 nearly keeps up, L40S doesn't", loc="left", fontsize=10, color=INK)
+    ax.legend(frameon=False, fontsize=8, loc="upper left", ncol=1)
+    ax.set_title("Can each GPU keep up with a live conversation? (MiniCPM-o)", loc="left", fontsize=10, color=INK)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "compute-per-chunk.png"))
     plt.close(fig)
@@ -76,7 +76,7 @@ def speed_chart(raw, out):
 
 def long_chart(raw, tables, out):
     """Context size and slowest chunks per minute, sliding window off vs context mode."""
-    runs = [("long_session__default__off__s0", "window off (default)", ORANGE), ("long_session__default__context__s0", "window in context mode", BLUE)]
+    runs = [("long_session__default__off__s0", "default setting", ORANGE), ("long_session__default__context__s0", "context mode", BLUE)]
     kv = {r[0]: [] for r in runs}
     for row in csv.DictReader(open(os.path.join(tables, "long_session.csv"))):
         if row["run_id"] in kv:
@@ -92,15 +92,15 @@ def long_chart(raw, tables, out):
         a1.text(xs[-1] + 0.12, ys[-1] / 1000, name, color=INK, fontsize=8, va="center")
         xs, ys = zip(*p95[rid])
         a2.plot(xs, ys, color=c, linewidth=2, marker="o", markersize=5)
-    a1.set_title("Context size (thousand tokens)", loc="left", fontsize=10, color=INK)
-    a2.set_title("Slowest 5% of chunks, L40S (s)", loc="left", fontsize=10, color=INK)
+    a1.set_title("Conversation memory (thousand tokens)", loc="left", fontsize=10, color=INK)
+    a2.set_title("GPU seconds per 1 s of talk, slowest 5%, L40S", loc="left", fontsize=10, color=INK)
     a1.set_xlim(0.7, 7.2)
     for a in (a1, a2):
         a.set_xlabel("minute of session", color=INK2, fontsize=9)
         a.set_xticks([1, 2, 3, 4, 5])
         style(a)
     a2.legend([plt.Line2D([], [], color=c, linewidth=2) for _, _, c in runs], [n for _, n, _ in runs], frameon=False, fontsize=8, loc="upper left")
-    fig.suptitle("With the default setting the context grows without limit and answers fall apart from minute 2.5", x=0.01, ha="left", fontsize=10, color=INK)
+    fig.suptitle("Five-minute session (MiniCPM-o). By default its memory keeps growing and answers fall apart from minute 2.5", x=0.01, ha="left", fontsize=10, color=INK)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "long-session.png"))
     plt.close(fig)

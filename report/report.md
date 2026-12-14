@@ -69,7 +69,11 @@ Here's how it did against the cascade on the same A100 and the same clips.
 
 ![Compute per chunk](figures/compute-per-chunk.png)
 
+*MiniCPM-o works through the conversation in 1-second slices. If a slice takes more than 1 second of GPU time, the model falls behind live speech.*
+
 ![Long session](figures/long-session.png)
+
+*Over a five-minute session, the default setting keeps the whole conversation in memory, so each second costs more GPU time and answers fall apart from minute 2.5. Context mode keeps only recent turns, so both stay flat.*
 
 ## What I tested and why
 
