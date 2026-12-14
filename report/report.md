@@ -4,7 +4,7 @@ Numbers come from `results/tables/summary.md` and `results/tables/compare.md`. T
 
 ## What I did
 
-This report, written for the LiveX AI take-home assessment, evaluates MiniCPM-o 4.5 for LiveX's real-time conversational avatars and recommends whether to use it. MiniCPM-o is an open-source, full-duplex model, meaning one model that hears, sees and speaks at the same time. I compared it with the usual alternative, a cascade, which is a chain of four small models. One detects when you stop talking (Silero VAD), one turns speech into text (Whisper), one reads the text and camera image and writes a reply (Qwen3-VL-8B), and one speaks it (Kokoro). I ran both on the same A100 GPU with the same 26 test clips and measured how fast they reply, whether they answer right, and how they handle interruptions, crowd noise and long sessions.
+This report, written for the LiveX AI take-home assessment, evaluates MiniCPM-o 4.5 for LiveX's real-time conversational avatars and recommends whether to use it. MiniCPM-o is an open-source, full-duplex model, meaning one model that hears, sees and speaks at the same time. I compared it with the usual alternative, a cascade, which is a chain of four small models. One detects when you stop talking (Silero VAD), one turns speech into text (Whisper), one reads the text and camera image and writes a reply (Qwen3-VL-8B), and one speaks it (Kokoro). I ran both on the same A100 GPU with the same 26 test clips and measured how fast they reply, whether they answer right, and how they handle interruptions, crowd noise and long sessions. MiniCPM-o ran twice, once with its official prompt, a short phrase that switches it into duplex mode, and once with the cascade's plain English prompts for a like-for-like comparison.
 
 ## Recommendation
 
@@ -13,7 +13,7 @@ I would not use MiniCPM-o 4.5 as the core of the avatar today. Building on the c
 Key reasons behind this recommendation:
 
 1. **Latency.** A user waits a median **2.14 s** for MiniCPM-o to start replying and **1.15 s** for the cascade, on the same A100. Timed to audible speech it's about **2.7 s vs 1.5 s**, so the gap stays more or less the same.
-2. **Accuracy.** On the same clips and prompt the cascade got **19 of 19** scored answers right and MiniCPM-o **16 of 19**. The cascade's prompt made it refuse **3 of 36** fair requests. MiniCPM-o ran twice, first with its official prompt, the short phrase "Streaming Omni Conversation." that switches it into duplex mode, and then with the cascade's plain English prompts for a like-for-like comparison. The cascade has no special phrase of its own, so it only needed the plain prompts.
+2. **Accuracy.** On the cascade's prompts the cascade got **19 of 19** scored answers right and MiniCPM-o **16 of 19**. With its official prompt MiniCPM-o got **36 of 38**. The cascade's prompt made it refuse **3 of 36** fair requests.
 3. **Interruptions.** MiniCPM-o kept talking in **5 of 6** interruption runs with its own prompt, and stopped **2 to 5 s** late with the cascade's prompt. The cascade cuts its audio as soon as its voice detector hears the user.
 4. **Cost per live conversation.** MiniCPM-o needs a **whole A100 per live conversation** (one user talking to one avatar). One A100 running the cascade kept up with **2 live conversations** happening at the same instant, and slowed sharply at 4.
 5. **Language.** With the voice sample it ships with, MiniCPM-o started talking in Chinese in **32 of 58** runs. An English voice sample fixed it, **0 of 33**.
