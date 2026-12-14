@@ -85,7 +85,7 @@ MiniCPM-o 4.5 is a 9 billion parameter model from OpenBMB, built from Qwen3-8B w
 
 The official API takes one chunk at a time, so I replayed clips through it chunk by chunk and logged every decision, word and piece of audio. The model's decisions don't depend on GPU speed, so I ran the behaviour tests on an L40S and measured speed separately on an L40S, an A100 80GB and an H100.
 
-I didn't record webcam footage, so the clips are synthetic. Each is a rendered still, like a person, a card with text or a shape, with a synthetic English voice asking the questions. That's the easiest input either system will ever see, so treat every accuracy number here as a ceiling.
+I didn't record webcam footage, so the clips are synthetic. Each is a rendered still, like a person, a card with text or a shape, with a synthetic English voice asking the questions. That's the easiest input either system will ever see, so every accuracy number here is best-case performance, and real camera footage will likely score lower.
 
 There are 20 scripted clips plus 6 noisy copies, 26 in all, listed with their expected answers in `data/clip-specs.json`. The clips themselves and the model's spoken replies are in the repo, described in [data/README.md](../data/README.md).
 - Four ask everyday questions with pauses for the answers.
@@ -145,7 +145,7 @@ The official demo handles this outside the model. The client runs its own voice 
 
 This was its strongest area. It read the number and the gate sign off cards, counted three circles, named a yellow triangle and a red wall, and described the cats photo, once down to two remote controls. I left the empty-hand test out of the scores. The drawn palm looks like a round object, so when MiniCPM-o once called it a pebble with the cascade's prompt, that isn't clearly wrong. When the card changed from STOP to EXIT, it read the new card 1.44 seconds after the follow-up question ended, in both runs. That times the answer, not how fast it noticed the swap, because the question came 2 seconds after the swap.
 
-Its text stream spelled the sign "G ATE 4 2", although the audio said it right, so captions built from the text would need cleanup. And these were clean renders. A real webcam frame has glare, motion and hands covering the card, so 18 of 18 is a ceiling. I also didn't test gestures, expressions, a second person walking in, or how quickly it notices that the scene has changed, and those matter as much as reading a card.
+Its text stream spelled the sign "G ATE 4 2", although the audio said it right, so captions built from the text would need cleanup. And these were clean renders. A real webcam frame has glare, motion and hands covering the card, so 18 of 18 is best-case performance, and real camera footage will likely score lower. I also didn't test gestures, expressions, a second person walking in, or how quickly it notices that the scene has changed, and those matter as much as reading a card.
 
 ### Does it speak first at the right times?
 
@@ -211,7 +211,7 @@ So plan on at most one conversation per GPU. A single session missed real time i
 
 MiniCPM-o produces text and 24 kHz audio, one second at a time. It doesn't produce lip shapes, expressions or gestures. So LiveX's face model would animate the lips from the audio, as audio-driven talking heads do today. The same is true of a cascade. Either way the language model can be swapped later without retraining the face.
 
-The timing is the hard part. A user's wait is the language model's reply time, plus the face model's first frame, plus the network to the kiosk, plus any echo cancellation in front of the mic. The face and the network might add a few hundred milliseconds between them, so MiniCPM-o lands near two and a half seconds and the cascade near one and a half. MiniCPM-o's floor is built into its design. It decides only at the end of each 1 second chunk, so a question that ends early in a chunk waits for the rest of that second before compute even starts. A cascade's floor is the voice detector's silence wait, which a better end-of-turn model can shrink.
+The timing is the hard part. A user's wait is the language model's reply time, plus the face model's first frame, plus the network to the kiosk, plus any echo cancellation in front of the mic. The face and the network might add a few hundred milliseconds between them, so MiniCPM-o lands near two and a half seconds and the cascade near one and a half. MiniCPM-o's shortest possible wait is set by its design. It decides only at the end of each 1 second chunk, so a question that ends early in a chunk waits for the rest of that second before compute even starts. A cascade's shortest wait is set by the voice detector's silence wait, which a better end-of-turn model can shrink.
 
 A kiosk will also need to look things up, like the nearest coffee shop or a flight's gate. I didn't test that. MiniCPM-o can't call tools in duplex mode, listening and speaking at the same time, since its maintainers say duplex wasn't trained on text input or tool calls, which exist only in its turn-by-turn mode. So anything beyond the system prompt needs a workaround, while the cascade's Qwen3-VL supports tool calls between turns.
 
