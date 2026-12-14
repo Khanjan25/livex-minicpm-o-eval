@@ -101,7 +101,7 @@ MiniCPM-o ran with its official duplex prompt, "Streaming Omni Conversation.", o
 
 Three speed runs crashed before the model saw anything, because ffmpeg couldn't extract audio from one of the official sample videos, so speed comes from the remaining clips on each GPU.
 
-**Side-by-side demos (qualitative comparison).** Seven clips in [results/demos](../results/demos/README.md) are each answered by both systems on identical input, with the user and the reply on one timeline, so you can hear the talk-over and interruptions described below.
+**Side-by-side demos (qualitative comparison).** Six clips in [results/demos](../results/demos/README.md) are each answered by both systems on identical input, with the user and the reply on one timeline, so you can hear the talk-over and interruptions described below.
 
 ## Results
 
