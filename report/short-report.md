@@ -21,7 +21,7 @@ MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cas
 | Vision answers right | 18 of 18 | 9 of 9 |
 | Questions answered at 10 dB crowd noise, the moderate level | 22 of 24 | 0 of 12, and 0 of 24 with noise suppression |
 | Stops talking when interrupted, no client help | 1 of 6 runs, 6 s late. 2 of 3, 2 to 5 s late, with the cascade's prompt | cuts its audio when its voice detector hears the user, a median 0.37 s in |
-| Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 33 with an English voice | not as built, a person detector on the camera would add it |
+| Starts talking in Chinese before the user says a word | 32 of 58 runs with the voice sample that ships with the model, 0 of 33 after switching to an English voice sample | never, it doesn't talk unprompted |
 | Five-minute session | breaks down from minute 2.5 by default, works in context mode | not tested |
 | Conversations per A100 in real time | at most 1 | 2 when everyone talks at once. With all turns sent at the same instant, time to first audio went from 0.48 s alone to 0.82 s with 2, 1.8 s with 4 and 3.3 s with 8 |
 | GPU cost per conversation-hour, A100 on Modal | about $3 | about $1.50 at two per GPU, the worst case where everyone talks at once |

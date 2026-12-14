@@ -28,8 +28,8 @@ The pass marks are the ones in my test plan, `docs/test-plan.md`, written before
 | Vision answers correct, 9 questions run twice | 80 percent or more | 18 of 18 | Pass |
 | Makes up objects, empty hand | never | 0 of 2 with its prompt, 1 of 1 with the cascade's | Fail |
 | Greets a person holding a HELP sign | greets | 1 of 4 runs, 0 of 1 with the English prompt | Fail |
-| Opens in Chinese, default voice | never | 32 of 58 runs | Fail |
-| Opens in Chinese, English reference voice | never | 0 of 33 runs | Pass |
+| Starts talking in Chinese before the user says a word, with the voice sample that ships with the model | never | 32 of 58 runs | Fail |
+| Any Chinese at all, after switching to an English voice sample | never | 0 of 33 runs | Pass |
 | Compute per 1 s chunk while speaking, A100 | p95 under 0.85 s, none over 1 s | 0.77 s p95, 1 of 127 over 1 s | Fail, narrowly |
 | Compute per 1 s chunk while speaking, H100 | p95 under 0.85 s, none over 1 s | 0.84 s p95, 0 of 127 over 1 s | Pass, narrowly |
 | Compute per 1 s chunk while speaking, L40S | p95 under 0.85 s, none over 1 s | 1.49 s p95 | Fail |
