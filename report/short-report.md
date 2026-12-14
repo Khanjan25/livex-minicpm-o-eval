@@ -19,7 +19,7 @@ MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cas
 | Stops talking when interrupted, no client help | 1 of 6 runs, 6 s late | not tested |
 | Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 33 with an English voice | can't speak first |
 | Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
-| Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried |
+| Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried, with turns spread evenly |
 | GPU cost per conversation-hour, A100 on Modal | about $3 | under 40 cents |
 
 ![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
@@ -52,7 +52,7 @@ The clips are synthetic. Each is a rendered still, like a person or a card with 
 
 MiniCPM-o outputs text and 24 kHz audio. LiveX's face model would animate lips from the audio, the same as with a cascade, so the language model can be swapped later without retraining the face. Each avatar can get its own voice from a short reference clip. The face must stop with the audio on an interruption, and a kiosk needs echo cancellation in front of the mic for either design.
 
-On Modal an A100 costs about $3 an hour with CPU and memory. At one conversation per GPU that's 25 cents for a five-minute conversation if the GPU is never idle. The cascade is cheaper by at least eight times. I ran 1, 2, 4 and 8 conversations at once on one A100, all sharing one copy of each model, and the median reply stayed at 1.26 seconds with the slowest at 1.6. Eight was the most I tried, so that's under 40 cents per conversation-hour, and batching would push it lower. That's a second reason for the cascade, after reply time. The weights of MiniCPM-o and every cascade part are Apache-2.0 or MIT. All the runs here cost about $11. [Concurrency runs](report.md#several-conversations-on-one-gpu).
+On Modal an A100 costs about $3 an hour with CPU and memory. At one conversation per GPU that's 25 cents for a five-minute conversation if the GPU is never idle. The cascade is cheaper by at least eight times. I ran 1, 2, 4 and 8 conversations at once on one A100, all sharing one copy of each model, and the median reply stayed at 1.26 seconds with the slowest at 1.6. Their turns were spread evenly, so it never saw a burst of users asking at the same moment, which would be harder. Eight was the most I tried, so that's under 40 cents per conversation-hour, and batching would push it lower. That's a second reason for the cascade, after reply time. The weights of MiniCPM-o and every cascade part are Apache-2.0 or MIT. All the runs here cost about $11. [Concurrency runs](report.md#several-conversations-on-one-gpu).
 
 ## Limits
 

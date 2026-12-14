@@ -50,7 +50,7 @@ Here's how it did against the cascade on the same A100 and the same clips.
 | Refused a fair request | none found by the same check | 3 of 36 replies |
 | Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, also 0 with noise suppression |
 | Can speak first | yes | no |
-| Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried |
+| Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried, with turns spread evenly |
 
 ![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
 
@@ -210,7 +210,7 @@ A few smaller things follow from the design.
 
 At Modal's list price an A100 80GB costs $2.69 an hour, about $3 with CPU and memory. At one conversation per GPU that's about $3 per conversation-hour, or 25 cents for a five-minute conversation if the GPU is never idle. A kiosk fleet won't keep every GPU busy, so the real cost depends on traffic.
 
-The cascade serves many more. I ran 1, 2, 4 and 8 conversations at once on one A100, in one process sharing one copy of each model with no batching, each replaying the same clip on the clock with starts spread over one turn gap. The median reply stayed at 1.26 seconds and the slowest at 1.6 seconds for every count. Eight was the most I tried, so a conversation-hour costs under 40 cents, at least eight times less than MiniCPM-o, and a batching server would go further. The table is in `results/tables/compare.md`.
+The cascade serves many more. I ran 1, 2, 4 and 8 conversations at once on one A100, in one process sharing one copy of each model with no batching, each replaying the same clip on the clock with starts spread over one turn gap. The median reply stayed at 1.26 seconds and the slowest at 1.6 seconds for every count. Because the starts were spread evenly, this doesn't test a burst of users asking at the same moment, which would be harder. Eight was the most I tried, so a conversation-hour costs under 40 cents, at least eight times less than MiniCPM-o, and a batching server would go further. The table is in `results/tables/compare.md`.
 
 Everything in this report, both systems and all the reruns, cost about $11 of Modal credit.
 
