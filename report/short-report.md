@@ -6,7 +6,7 @@ This is the short version. The full report with every result is [report.md](repo
 
 I would not use it as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
 
-I ran MiniCPM-o 4.5 and a cascade of a voice detector (Silero VAD, which hears when the user starts and stops talking), Whisper (speech to text), Qwen3-VL-8B (the language model that sees the camera frame and writes the reply) and Kokoro (text to speech) on the same A100 and the same clips. Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. Both replies open with a little silence, and timed to audible speech the numbers are about 2.7 and 1.5 seconds, so the gap holds. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation, where one A100 served eight cascade conversations with no slowdown.
+I ran MiniCPM-o 4.5 and a cascade of a voice detector (Silero VAD, which hears when the user starts and stops talking), Whisper (speech to text), Qwen3-VL-8B (the language model that sees the camera frame and writes the reply) and Kokoro (text to speech) on the same A100 and the same clips. Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. Both replies open with a little silence, and timed to audible speech the numbers are about 2.7 and 1.5 seconds so the gap stays more or less the same. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation, where one A100 served eight cascade conversations with no slowdown.
 
 MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cascade never answered, even with noise suppression, while MiniCPM-o answered 22 of 24 questions at moderate noise. It can also speak first when it sees someone. If its serving got much faster, I'd test it again for kiosks in noisy places.
 
@@ -18,7 +18,7 @@ MiniCPM-o wins in one place that matters at an airport. In crowd chatter the cas
 | Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, and 0 of 24 with noise suppression |
 | Stops talking when interrupted, no client help | 1 of 6 runs, 6 s late. 2 of 3, 2 to 5 s late, with the cascade's prompt | cuts its audio when its voice detector hears the user, a median 0.37 s in |
 | Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 33 with an English voice | can't speak first |
-| Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
+| Five-minute session | breaks down from minute 2.5 by default, works in context mode | not tested |
 | Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried, with turns spread evenly |
 | GPU cost per conversation-hour, A100 on Modal | about $3 | under 40 cents |
 

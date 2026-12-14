@@ -17,7 +17,7 @@ Start with the short report, [report/short-report.md](report/short-report.md), a
 | Questions answered at 10 dB crowd noise | 22 of 24 | 0 of 12, and 0 with noise suppression |
 | Stops when interrupted, no client help | 1 of 6 runs, 6 s late. 2 of 3, 2 to 5 s late, with the cascade's prompt | cuts its audio when its voice detector hears the user, a median 0.37 s in |
 | Opens in Chinese before anyone speaks | 32 of 58 runs, 0 of 33 with an English reference voice | can't speak first |
-| Five-minute session | breaks down from minute 2.5 by default, holds up in context mode | not tested |
+| Five-minute session | breaks down from minute 2.5 by default, works in context mode | not tested |
 | Conversations per A100 in real time | at most 1 | 8 with no slowdown, the most I tried, with turns spread evenly |
 
 MiniCPM-o's compute per 1 s chunk while speaking was 0.67 s on an A100, 0.75 s on an H100 and 1.17 s on an L40S, so the L40S can't keep up. A torch.profiler trace shows why a faster GPU doesn't help. On a second H100 a speaking chunk took 0.65 s, launched about 68,000 kernels and kept the GPU busy for only 0.29 s, so most of the time goes to launch overhead, not math. One attempt at a fix, torch.compile with CUDA graphs, made it slower. All GPU runs together cost about $11 of Modal credit.
