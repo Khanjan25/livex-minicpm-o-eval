@@ -208,7 +208,7 @@ I didn't red-team it, so this rests on published work. MiniCPM-o's own [technica
 
 ## Live check with a webcam
 
-[Khanjan to fill in after recording. Ten minutes on OpenBMB's hosted demo with a real webcam. Interrupt it mid-answer, hold up a boarding pass and a phone, wave, and step out of frame. Say that it ran on OpenBMB's servers, not ours, so the latency isn't comparable. Link the screen recording.]
+I tried OpenBMB's public demo with a real webcam from New York on December 13. It's served from mainland China, and each reply took 30 seconds or more, so a live check wasn't possible and its timing says nothing about the model next to the numbers above. Testing with real camera footage on our own GPU is the first next step.
 
 ## Cost
 
