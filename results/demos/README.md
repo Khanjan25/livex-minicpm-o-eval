@@ -1,6 +1,6 @@
-# Listen to it
+# Side-by-side demos (qualitative comparison)
 
-Each clip comes as two videos with the same input, one answered by MiniCPM-o and one by the cascade, so you can play them back to back. The user is on the left channel and the reply on the right, so headphones make overlap easy to hear. Both channels start at the clip's first frame.
+These demos are a qualitative comparison of the two systems on identical input, to hear what the numbers in the reports mean in practice. Each clip comes as two videos with the same input, one answered by MiniCPM-o and one by the cascade, so you can play them back to back. The user is on the left channel and the reply on the right, so headphones make overlap easy to hear. Both channels start at the clip's first frame.
 
 Timing comes from each run's own log. MiniCPM-o's replies in clips 1 to 6 come from the run on the cascade's terms, fed in real time on an A100, and start when their audio was really ready plus the 0.2 s playback buffer. Clip 7 comes from the main L40S run, placed at the end of each 1 s chunk plus that chunk's measured compute plus the buffer. The cascade's replies start when its first audio was ready in its timed A100 run. Its timed run only synthesized each answer's first sentence, so the full answers were voiced afterwards with the same Kokoro voice, and each stops when its voice detector hears the user start talking, as a cascade cuts playback. Neither system includes a face model or network delay. MiniCPM-o's audio chunks often open with up to about 1 s of near-silence, so you hear it a little after its playback starts. The times below are when speech is actually audible, measured from the files.
 
