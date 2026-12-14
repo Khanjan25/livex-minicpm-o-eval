@@ -4,7 +4,7 @@ Numbers come from `results/tables/summary.md` and `results/tables/compare.md`. T
 
 ## Recommendation
 
-I would not use it as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
+I would not use MiniCPM-o 4.5 as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
 
 MiniCPM-o 4.5 sees well. It answered all nine vision questions right in both runs, and it kept answering in background chatter 10 dB quieter than the user. But on an A100 a user waits a median of 2.14 seconds from the end of their question to the start of its reply, timed end to end in real time. I ran the obvious alternative on the same A100 and the same clips, a cascade, a chain of four small models. One detects when you stop talking (Silero VAD), one turns speech into text (Whisper), one reads the text and camera image and writes a reply (Qwen3-VL-8B), and one speaks it (Kokoro). It replied in a median 1.15 seconds and got every scored answer right, though its prompt made it refuse 3 of 36 fair requests.
 

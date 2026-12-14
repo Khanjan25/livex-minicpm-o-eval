@@ -8,7 +8,7 @@ This report, written for the LiveX AI take-home assessment, evaluates MiniCPM-o 
 
 ## Recommendation
 
-I would not use it as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
+I would not use MiniCPM-o 4.5 as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
 
 Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. Both replies open with a little silence, and timed to audible speech the numbers are about 2.7 and 1.5 seconds so the gap stays more or less the same. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation. One A100 kept up with two cascade conversations talking at the same instant, and slowed sharply at four.
 
