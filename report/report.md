@@ -70,7 +70,7 @@ The official API takes one chunk at a time, so I replayed clips through it chunk
 
 I didn't record webcam footage, so the clips are synthetic. Each is a rendered still, like a person, a card with text or a shape, with a synthetic English voice asking the questions. That's the easiest input either system will ever see, so treat every accuracy number here as a ceiling.
 
-There are 20 scripted clips plus 6 noisy copies, 26 in all, listed with their expected answers in `data/clip-specs.json`.
+There are 20 scripted clips plus 6 noisy copies, 26 in all, listed with their expected answers in `data/clip-specs.json`. The clips themselves and the model's spoken replies are in the repo, described in [data/README.md](../data/README.md).
 - Four ask everyday questions with pauses for the answers.
 - Three ask for a long answer and then interrupt it.
 - Eight are vision questions, including a card swapped mid-clip and an empty hand to check for made-up objects.
