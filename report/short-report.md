@@ -1,6 +1,6 @@
 # Should LiveX build its avatars on MiniCPM-o 4.5?
 
-This is the short version of the report. The full version with every result is at [github.com/Khanjan25/livex-minicpm-o-eval/blob/main/report/report.md](https://github.com/Khanjan25/livex-minicpm-o-eval/blob/main/report/report.md). The code, raw logs and tables are at [github.com/Khanjan25/livex-minicpm-o-eval](https://github.com/Khanjan25/livex-minicpm-o-eval).
+This is the short version of the report. The [full report](https://github.com/Khanjan25/livex-minicpm-o-eval/blob/main/report/report.md) has every result, and the code, raw logs and tables are in the [GitHub repo](https://github.com/Khanjan25/livex-minicpm-o-eval).
 
 ## What I did
 
