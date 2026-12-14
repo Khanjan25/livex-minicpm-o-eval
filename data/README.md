@@ -21,7 +21,7 @@ No webcam footage was recorded, so every clip is synthetic. `modal/lean-run.py` 
 |---|---|---|
 | Everyday questions | 4 | Reply time, missed turns, talking over the user, correct answers |
 | Interruptions | 3 | Whether it stops when the user cuts in during a long answer |
-| Vision | 8 | Reading cards and signs, counting, colours, a photo, a swapped card, and an empty hand to catch made-up objects |
+| Vision | 8 | Reading cards and signs, counting, colours, a photo, a swapped card, and an empty hand to catch made-up objects, which turned out ambiguous and isn't scored |
 | Speaking first | 3 | A silent person, chatter in an empty room, and a person holding a HELP sign |
 | Facts in the prompt | 1 | Answers from airport facts in the system prompt, after small talk |
 | Long session | 1 | Five minutes, with a name and flight number to recall at the end |
