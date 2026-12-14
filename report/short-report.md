@@ -10,9 +10,18 @@ This report, written for the LiveX AI take-home assessment, evaluates MiniCPM-o 
 
 I would not use MiniCPM-o 4.5 as the core of the avatar today. Building on the cascade would be more practical, with the ability to switch easily to MiniCPM later if there is a future improvement to that lineup.
 
-Timed end to end in real time, a user waits a median 2.14 seconds for MiniCPM-o to start replying and 1.15 seconds for the cascade. Both replies open with a little silence, and timed to audible speech the numbers are about 2.7 and 1.5 seconds so the gap stays more or less the same. The cascade got every scored answer right, though its prompt made it refuse 3 of 36 fair requests. MiniCPM-o keeps talking when interrupted unless the client stops it, and it needs a whole GPU per conversation. One A100 kept up with two cascade conversations talking at the same instant, and slowed sharply at four.
+Key reasons behind this recommendation:
 
-MiniCPM-o does better in one area that matters a lot for an airport kiosk, which is crowd noise. In crowd chatter the cascade never answered, even with a noise filter in front of it, while MiniCPM-o answered 22 of 24 questions with background chatter 10 dB quieter than the user. It can also speak first when it sees someone, which the cascade as I built it can't, though adding a small person detector on the camera to trigger a greeting would give a cascade the same ability. If its serving got much faster, I'd test it again for kiosks in noisy places.
+1. **Latency.** A user waits a median **2.14 s** for MiniCPM-o to start replying and **1.15 s** for the cascade, on the same A100. Timed to audible speech it's about **2.7 s vs 1.5 s**, so the gap stays more or less the same.
+2. **Accuracy.** On the same clips and prompt the cascade got **19 of 19** scored answers right and MiniCPM-o **16 of 19**. The cascade's prompt made it refuse **3 of 36** fair requests.
+3. **Interruptions.** MiniCPM-o kept talking in **5 of 6** interruption runs unless the client stopped it. The cascade cuts its audio as soon as its voice detector hears the user.
+4. **Cost per user.** MiniCPM-o needs a **whole GPU per conversation**. One A100 kept up with **2 cascade conversations** talking at the same instant and slowed sharply at 4.
+5. **Language.** With the voice sample it ships with, MiniCPM-o started talking in Chinese in **32 of 58** runs. An English voice sample fixed it, **0 of 33**.
+6. **Safety.** A cascade can run a standard text filter on what the user said before the model answers. MiniCPM-o's audio goes straight into the model, so it can only be checked on its output.
+7. **Crowd noise, MiniCPM-o's edge.** With background chatter 10 dB quieter than the user, MiniCPM-o answered **22 of 24** questions and the cascade **0**, even with a noise filter in front of it.
+8. **Speaking first, also MiniCPM-o's edge.** It can greet someone it sees. The cascade as I built it can't, though a small person detector on the camera would add that.
+
+If MiniCPM-o's serving got much faster, I'd test it again for kiosks in noisy places.
 
 | What I measured | MiniCPM-o 4.5 | Cascade |
 |---|---|---|
