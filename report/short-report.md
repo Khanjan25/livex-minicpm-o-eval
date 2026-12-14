@@ -15,7 +15,7 @@ Key reasons behind this recommendation:
 1. **Latency.** A user waits a median **2.14 s** for MiniCPM-o to start replying and **1.15 s** for the cascade, on the same A100. Timed to audible speech it's about **2.7 s vs 1.5 s**, so the gap stays more or less the same.
 2. **Accuracy.** On the same clips and prompt the cascade got **19 of 19** scored answers right and MiniCPM-o **16 of 19**. The cascade's prompt made it refuse **3 of 36** fair requests.
 3. **Interruptions.** MiniCPM-o kept talking in **5 of 6** interruption runs with its own prompt, and stopped **2 to 5 s** late with the cascade's prompt. The cascade cuts its audio as soon as its voice detector hears the user.
-4. **Cost per user.** MiniCPM-o needs a **whole GPU per conversation**. One A100 kept up with **2 cascade conversations** talking at the same instant and slowed sharply at 4.
+4. **Cost per kiosk.** MiniCPM-o needs a **whole A100 per kiosk**. One A100 running the cascade kept up with **2 separate kiosks**, each with its own user and camera, talking at the same instant, and slowed sharply at 4.
 5. **Language.** With the voice sample it ships with, MiniCPM-o started talking in Chinese in **32 of 58** runs. An English voice sample fixed it, **0 of 33**.
 6. **Safety.** A cascade can run a standard text filter on what the user said before the model answers. MiniCPM-o's audio goes straight into the model, so it can only be checked on its output.
 7. **Crowd noise, MiniCPM-o's edge.** With background chatter 10 dB quieter than the user, MiniCPM-o answered **22 of 24** questions and the cascade **0**, even with a noise filter in front of it.
@@ -32,7 +32,7 @@ If MiniCPM-o's serving got much faster, I'd test it again for kiosks in noisy pl
 | Stops talking when interrupted, no client help | 1 of 6 runs, 6 s late. 2 of 3, 2 to 5 s late, with the cascade's prompt | cuts its audio when its voice detector hears the user, a median 0.37 s in |
 | Starts talking in Chinese before the user says a word | 32 of 58 runs with the voice sample that ships with the model, 0 of 33 after switching to an English voice sample | never, it doesn't talk unprompted |
 | Five-minute session | breaks down from minute 2.5 by default, works in context mode | not tested |
-| Conversations per A100 in real time | at most 1 | 2 when everyone talks at once. With all turns sent at the same instant, time to first audio went from 0.48 s alone to 0.82 s with 2, 1.8 s with 4 and 3.3 s with 8 |
+| Kiosks per A100 in real time, each with its own user and camera | 1 | 2 when both users talk at the same instant. With all turns sent at the same instant, time to first audio went from 0.48 s alone to 0.82 s with 2, 1.8 s with 4 and 3.3 s with 8 |
 | GPU cost per conversation-hour, A100 on Modal | about $3 | about $1.50 at two per GPU, the worst case where everyone talks at once |
 
 ![Cascade vs MiniCPM-o](figures/cascade-vs-minicpm.png)
