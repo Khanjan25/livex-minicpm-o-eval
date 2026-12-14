@@ -80,3 +80,7 @@ I tried OpenBMB's public demo with a real webcam from New York on December 13. I
 ## What would change my mind
 
 Faster serving alone wouldn't close the gap. If a speaking chunk took only its 0.29 seconds of real GPU work, the wait would still be about 1.7 seconds, because the 1 second chunk sets the shortest possible wait. MiniCPM-o would need shorter chunks too, and its paper found those hurt answer quality. Real kiosk recordings where the cascade's turn detection keeps failing in crowds would make MiniCPM-o's noise handling worth its cost. The harness in this repo reruns both systems on new clips, so either test is a day's work.
+
+**A closing note.** This was my first time working with a full-duplex model, and I enjoyed it, mostly because it surprised me. I came in expecting the full-duplex model to outperform the cascade on latency at the very least, but it was interesting to get an understanding of the nuances between the two systems.
+
+I haven't used a LiveX kiosk, but I've used airport kiosks, and they're most useful when you're new to a city. Someone without mobile data can still ask for directions and see a map. From the demos I watched online, the product manages to be genuinely helpful whilst still being engaging or entertaining, and I would love to help build this cool tech!
