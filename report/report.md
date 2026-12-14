@@ -13,7 +13,7 @@ I would not use MiniCPM-o 4.5 as the core of the avatar today. Building on the c
 Key reasons behind this recommendation:
 
 1. **Latency.** A user waits a median **2.14 s** for MiniCPM-o to start replying and **1.15 s** for the cascade, on the same A100. Timed to audible speech it's about **2.7 s vs 1.5 s**, so the gap stays more or less the same.
-2. **Accuracy.** On the same clips and prompt the cascade got **19 of 19** scored answers right and MiniCPM-o **16 of 19**. The cascade's prompt made it refuse **3 of 36** fair requests.
+2. **Accuracy.** On the same clips and prompt the cascade got **19 of 19** scored answers right and MiniCPM-o **16 of 19**. The cascade's prompt made it refuse **3 of 36** fair requests. MiniCPM-o ran twice, first with its official prompt, the short phrase "Streaming Omni Conversation." that switches it into duplex mode, and then with the cascade's plain English prompts for a like-for-like comparison. The cascade has no special phrase of its own, so it only needed the plain prompts.
 3. **Interruptions.** MiniCPM-o kept talking in **5 of 6** interruption runs with its own prompt, and stopped **2 to 5 s** late with the cascade's prompt. The cascade cuts its audio as soon as its voice detector hears the user.
 4. **Cost per live conversation.** MiniCPM-o needs a **whole A100 per live conversation** (one user talking to one avatar). One A100 running the cascade kept up with **2 live conversations** happening at the same instant, and slowed sharply at 4.
 5. **Language.** With the voice sample it ships with, MiniCPM-o started talking in Chinese in **32 of 58** runs. An English voice sample fixed it, **0 of 33**.
