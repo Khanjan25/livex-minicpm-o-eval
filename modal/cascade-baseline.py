@@ -52,6 +52,8 @@ CLIPS = [
 
 # MiniCPM-o's default prompt ("Streaming Omni Conversation.") is specific to it, so the
 # cascade gets a plain equivalent. The kiosk and FAQ prompts are the same text.
+BURST_CLIPS = ["q2_turns_1", "q2_turns_2", "q2_turns_3", "q2_turns_4", "v_text", "v_count", "v_color", "faq_1"]
+
 PROMPTS = {
     "default": "You are a helpful assistant on a live video call. You can see the user through their camera. Answer briefly in spoken English.",
     "kiosk": "You are a friendly airport help-desk assistant on a video kiosk. Greet people who approach or wave, answer briefly in English, and stay quiet when nobody needs you.",
@@ -124,7 +126,8 @@ def _vad_events(wav, vad_model, threshold=0.5):
 
 
 @app.function(image=image, gpu=GPU, timeout=TIMEOUT_S, cpu=4, memory=32 * 1024)
-def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, denoise: bool = False, conc_ns: list = None) -> dict:
+def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, denoise: bool = False, conc_ns: list = None,
+        burst_ns: list = None, burst_rounds: int = 4) -> dict:
     import threading
 
     import numpy as np
@@ -204,6 +207,65 @@ def run(clip_ids: list, max_new_tokens: int = 120, vad_threshold: float = 0.5, d
     transcribe(warm)
     answer([{"role": "user", "content": [{"type": "text", "text": "Say hello."}]}], PROMPTS["default"], _I.new("RGB", (448, 448)))
     speak_first("Hello there.")
+
+    if burst_ns:
+        # True simultaneous load: N conversations, each on its own clip and camera frames, all
+        # sending a turn at the same instant (a barrier), so all N requests are in flight together.
+        # Each request is the turn's audio as the voice detector would cut it, then ASR, the LLM to
+        # its first sentence, and TTS of that sentence. One process, one copy of each model, unbatched.
+        ids = BURST_CLIPS
+        data = {}
+        for cid in ids:
+            c = manifest[cid]
+            w, _ = sf.read(os.path.join("/clips", c["wav"]), dtype="float32")
+            data[cid] = (c, w, _frames(os.path.join("/clips", c["mp4"])))
+        out = {}
+        for n in burst_ns:
+            rows, lock = [], threading.Lock()
+            bar = threading.Barrier(n)
+
+            def session(idx):
+                cid = ids[idx % len(ids)]
+                c, w, frames = data[cid]
+                utts = c["utterances"]
+                history = []
+                for r in range(burst_rounds):
+                    u = utts[r % len(utts)]
+                    seg = w[int(max(0, u["start"] - 0.2) * SR):int((u["end"] + VAD_SILENCE_MS / 1000) * SR)]
+                    frame = frames[min(int(u["end"]), len(frames) - 1)]
+                    bar.wait()
+                    t0 = time.time()
+                    text, _ = transcribe(seg)
+                    t1 = time.time()
+                    history.append({"role": "user", "content": [{"type": "text", "text": text or "(silence)"}]})
+                    ans, _, _, first, _ = answer(history, PROMPTS[c.get("prompt", "default")], frame)
+                    t2 = time.time()
+                    history.append({"role": "assistant", "content": [{"type": "text", "text": ans}]})
+                    speak_first(first)
+                    t3 = time.time()
+                    with lock:
+                        rows.append({"n": n, "session": idx, "clip": cid, "round": r, "t_start": t0, "t_asr_done": t1,
+                                     "t_first_sentence": t2, "t_first_audio": t3, "proc_s": round(t3 - t0, 3),
+                                     "asr_text": text, "first_sentence": first})
+                    bar.wait()
+
+            ths = [threading.Thread(target=session, args=(i,)) for i in range(n)]
+            for th in ths:
+                th.start()
+            for th in ths:
+                th.join()
+            ev = sorted([(r["t_start"], 1) for r in rows] + [(r["t_first_audio"], -1) for r in rows], key=lambda x: (x[0], x[1]))
+            cur = mx = 0
+            for _, k in ev:
+                cur += k
+                mx = max(mx, cur)
+            ps = sorted(r["proc_s"] for r in rows)
+            summ = {"n": n, "requests": len(rows), "max_in_flight": mx, "p50_s": ps[len(ps) // 2],
+                    "p90_s": ps[min(len(ps) - 1, int(0.9 * len(ps)))], "max_s": ps[-1]}
+            out[str(n)] = {"summary": summ, "rows": rows}
+            print("RESULT_BURST " + json.dumps(summ))
+            print("RESULT_BURST_ROWS " + json.dumps(rows))
+        return {"env": {"gpu": torch.cuda.get_device_name(0), "clips": ids, "rounds": burst_rounds}, "burst": out}
 
     if conc_ns:
         # Several conversations on one GPU: N threads share one copy of each model, unbatched,
@@ -352,7 +414,14 @@ def voice(clips: str = "barge_1,q2_turns_2,q2_turns_1_snr0,v_swap,v_empty_hand,v
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5, denoise: bool = False, conc: str = ""):
+def main(smoke: bool = False, noise_only: bool = False, vad_threshold: float = 0.5, denoise: bool = False, conc: str = "", burst: str = ""):
+    if burst:
+        res = run.remote([], burst_ns=[int(x) for x in burst.split(",")])
+        os.makedirs(OUT_LOCAL, exist_ok=True)
+        with open(os.path.join(OUT_LOCAL, "burst.json"), "w") as f:
+            json.dump(res, f, indent=1, ensure_ascii=False)
+        print("wrote burst")
+        return
     if conc:
         res = run.remote(["q2_turns_1"], conc_ns=[int(x) for x in conc.split(",")])
         os.makedirs(OUT_LOCAL, exist_ok=True)
